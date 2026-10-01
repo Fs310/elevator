@@ -1,0 +1,90 @@
+
+/* Sana Sanat — product commerce */
+.sana-commerce-page{background:#f4f5f6;min-height:calc(100vh - 80px);padding:54px 0 90px;color:#0a0d12}
+.sana-commerce-container{width:min(1320px,calc(100% - 40px));margin-inline:auto}
+.sana-commerce-hero{display:flex;align-items:end;justify-content:space-between;gap:30px;margin-bottom:30px}
+.sana-commerce-hero__copy{max-width:760px}
+.sana-commerce-kicker{display:inline-flex;align-items:center;gap:9px;color:#f5c400;font-size:11px;font-weight:900;letter-spacing:.16em;text-transform:uppercase}
+.sana-commerce-kicker:before{content:"";width:26px;height:2px;background:#f5c400}
+.sana-commerce-hero h1{margin:12px 0 0;font-size:clamp(32px,4vw,54px);line-height:1.1;letter-spacing:-.04em}
+.sana-commerce-hero p{margin:12px 0 0;color:#6c737b;line-height:2}
+.sana-commerce-cart-link{display:inline-flex;align-items:center;gap:9px;min-height:48px;padding:0 20px;border-radius:999px;background:#0a0d12;color:#fff;text-decoration:none;font-weight:800;white-space:nowrap}
+.sana-commerce-cart-link span{min-width:24px;height:24px;border-radius:50%;display:grid;place-items:center;background:#f5c400;color:#0a0d12;font-size:11px}
+.sana-commerce-filters{display:flex;gap:9px;overflow:auto;scrollbar-width:none;margin-bottom:24px}
+.sana-commerce-filters::-webkit-scrollbar{display:none}
+.sana-commerce-filter{padding:10px 16px;border:1px solid rgba(10,13,18,.11);border-radius:999px;background:#fff;color:#424950;text-decoration:none;font-size:13px;font-weight:700;white-space:nowrap}
+.sana-commerce-filter:hover,.sana-commerce-filter.is-active{background:#0a0d12;color:#f5c400;border-color:#0a0d12}
+.sana-product-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:18px}
+.sana-product-card{background:#fff;border:1px solid rgba(10,13,18,.08);border-radius:22px;overflow:hidden;transition:.25s;position:relative}
+.sana-product-card:hover{transform:translateY(-5px);border-color:rgba(245,196,0,.7);box-shadow:0 20px 45px rgba(10,13,18,.09)}
+.sana-product-card__media{height:250px;background:linear-gradient(145deg,#f3f4f5,#e7e9eb);display:grid;place-items:center;overflow:hidden}
+.sana-product-card__media img{width:100%;height:100%;object-fit:contain;mix-blend-mode:multiply}
+.sana-product-card__placeholder{font-size:58px;color:#f5c400}
+.sana-product-card__body{padding:20px}
+.sana-product-card__category{font-size:10px;color:#8a9198}
+.sana-product-card h2{margin:8px 0 0;font-size:17px;line-height:1.55}
+.sana-product-card__desc{margin:7px 0 0;color:#6c737b;font-size:12px;line-height:1.8;min-height:44px}
+.sana-product-card__bottom{display:flex;align-items:end;justify-content:space-between;gap:12px;margin-top:18px}
+.sana-product-price strong{display:block;font-size:17px}
+.sana-product-price span{color:#8a9198;font-size:10px}
+.sana-product-card__arrow{width:40px;height:40px;border-radius:13px;background:#f5c400;color:#0a0d12;display:grid;place-items:center}
+.sana-product-empty,.sana-cart-empty{padding:70px 24px;background:#fff;border:1px dashed rgba(10,13,18,.14);border-radius:22px;text-align:center}
+.sana-product-empty i,.sana-cart-empty i{font-size:50px;color:#f5c400}
+.sana-product-empty h2,.sana-cart-empty h2{margin:14px 0 0;font-size:25px}
+.sana-product-empty p,.sana-cart-empty p{color:#6c737b}
+
+.sana-product-detail{display:grid;grid-template-columns:1.02fr .98fr;gap:34px;align-items:start}
+.sana-product-detail__media{height:590px;border-radius:26px;overflow:hidden;background:linear-gradient(145deg,#eceeef,#dadde0);display:grid;place-items:center}
+.sana-product-detail__media img{width:100%;height:100%;object-fit:contain;mix-blend-mode:multiply}
+.sana-product-detail__fallback{font-size:90px;color:#f5c400}
+.sana-product-detail__body{padding:16px 0}
+.sana-product-detail__category{color:#7b838c;font-size:11px}
+.sana-product-detail h1{margin:10px 0 0;font-size:clamp(32px,4vw,52px);line-height:1.1}
+.sana-product-detail__lead{margin:15px 0 0;color:#6c737b;line-height:2}
+.sana-product-detail__sku{display:inline-flex;padding:8px 11px;border-radius:10px;background:#eceeef;color:#59616a;font-size:11px;margin-top:18px}
+.sana-product-detail__price{margin-top:28px;padding:20px 0;border-top:1px solid rgba(10,13,18,.08);border-bottom:1px solid rgba(10,13,18,.08)}
+.sana-product-detail__price strong{font-size:30px}
+.sana-product-detail__price span{color:#6c737b;font-size:11px;margin-right:5px}
+.sana-stock{margin-top:16px;font-size:12px;font-weight:800}
+.sana-stock.is-ok{color:#176b3a}.sana-stock.is-out{color:#b42318}
+.sana-add-cart{margin-top:18px;display:flex;align-items:center;gap:10px}
+.sana-add-cart input{width:84px;height:50px;border:1px solid rgba(10,13,18,.12);border-radius:13px;background:#fff;text-align:center}
+.sana-add-cart button{flex:1;height:50px;border:0;border-radius:13px;background:#f5c400;color:#0a0d12;font:inherit;font-weight:900;cursor:pointer}
+.sana-product-description{margin-top:34px;padding-top:26px;border-top:1px solid rgba(10,13,18,.08);line-height:2;color:#454c53}
+
+.sana-cart-layout{display:grid;grid-template-columns:1.45fr .75fr;gap:20px;align-items:start}
+.sana-cart-list,.sana-cart-summary,.sana-checkout-card,.sana-order-card{background:#fff;border:1px solid rgba(10,13,18,.08);border-radius:22px}
+.sana-cart-list{overflow:hidden}
+.sana-cart-row{display:grid;grid-template-columns:110px 1fr auto auto;gap:18px;align-items:center;padding:18px 20px}
+.sana-cart-row+.sana-cart-row{border-top:1px solid rgba(10,13,18,.08)}
+.sana-cart-row__media{width:110px;height:90px;border-radius:15px;background:#f0f1f2;display:grid;place-items:center;overflow:hidden}
+.sana-cart-row__media img{width:100%;height:100%;object-fit:contain;mix-blend-mode:multiply}
+.sana-cart-row h3{margin:0;font-size:15px}.sana-cart-row small{color:#8a9198}
+.sana-cart-row__qty{display:flex;align-items:center;gap:8px}
+.sana-cart-row__qty input{width:60px;height:40px;border:1px solid rgba(10,13,18,.1);border-radius:10px;text-align:center}
+.sana-cart-row__qty button{height:40px;padding:0 12px;border:0;border-radius:10px;background:#0a0d12;color:#fff;font:inherit}
+.sana-cart-row__remove{background:transparent;border:0;color:#9a2c25;cursor:pointer}
+.sana-cart-summary{padding:24px;position:sticky;top:100px}
+.sana-cart-summary h2{margin:0;font-size:20px}
+.sana-summary-line{display:flex;justify-content:space-between;gap:12px;padding:13px 0;color:#666f78}
+.sana-summary-line+.sana-summary-line{border-top:1px solid rgba(10,13,18,.07)}
+.sana-summary-total{display:flex;justify-content:space-between;gap:12px;margin-top:6px;padding-top:16px;border-top:1px solid rgba(10,13,18,.12);font-weight:900}
+.sana-summary-actions{display:grid;gap:9px;margin-top:20px}
+.sana-commerce-btn{min-height:48px;padding:0 18px;border-radius:13px;display:flex;align-items:center;justify-content:center;gap:8px;border:0;text-decoration:none;font:inherit;font-weight:900;cursor:pointer}
+.sana-commerce-btn--yellow{background:#f5c400;color:#0a0d12}.sana-commerce-btn--dark{background:#0a0d12;color:#fff}.sana-commerce-btn--light{background:#eef0f1;color:#0a0d12}
+
+.sana-checkout-layout{display:grid;grid-template-columns:1.2fr .8fr;gap:20px}
+.sana-checkout-card{padding:28px}
+.sana-checkout-card h2,.sana-order-card h2{margin:0 0 20px;font-size:24px}
+.sana-form-grid{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+.sana-form-field{display:grid;gap:7px}.sana-form-field--full{grid-column:1/-1}
+.sana-form-field label{font-size:12px;font-weight:800}.sana-form-field input,.sana-form-field textarea{width:100%;border:1px solid #d8dde1;border-radius:12px;padding:12px 13px;background:#fff;font:inherit;outline:none}.sana-form-field input:focus,.sana-form-field textarea:focus{border-color:#f5c400;box-shadow:0 0 0 3px rgba(245,196,0,.16)}
+.sana-form-field textarea{min-height:115px;resize:vertical}.sana-form-error{color:#b42318;font-size:11px}
+.sana-checkout-items{display:grid;gap:10px}.sana-checkout-item{display:flex;justify-content:space-between;gap:12px;padding:11px 0;border-bottom:1px solid rgba(10,13,18,.07);font-size:12px}.sana-checkout-item:last-child{border-bottom:0}
+.sana-checkout-summary{padding:24px}
+
+.sana-order-card{padding:28px}.sana-order-head{display:flex;justify-content:space-between;gap:18px;align-items:start}.sana-order-number{font-size:12px;color:#6c737b}.sana-order-status{padding:8px 12px;border-radius:999px;background:#eef0f1;font-size:11px;font-weight:900}.sana-order-grid{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin-top:24px}.sana-order-info{padding:16px;border-radius:15px;background:#f6f7f8}.sana-order-info strong{display:block;font-size:11px;color:#8a9198}.sana-order-info span{display:block;margin-top:4px;font-size:13px}.sana-order-items{margin-top:24px;border-top:1px solid rgba(10,13,18,.08)}.sana-order-item{display:grid;grid-template-columns:1fr auto auto;gap:15px;padding:15px 0;border-bottom:1px solid rgba(10,13,18,.07);font-size:12px}.sana-order-total{display:flex;justify-content:space-between;margin-top:16px;font-weight:900;font-size:17px}
+
+@media(max-width:1100px){.sana-product-grid{grid-template-columns:repeat(3,1fr)}.sana-product-detail{grid-template-columns:1fr}.sana-product-detail__media{height:480px}.sana-cart-layout,.sana-checkout-layout{grid-template-columns:1fr}.sana-cart-summary{position:static}}
+@media(max-width:800px){.sana-product-grid{grid-template-columns:repeat(2,1fr)}.sana-commerce-hero{align-items:flex-start;flex-direction:column}.sana-cart-row{grid-template-columns:80px 1fr auto;gap:12px}.sana-cart-row__media{width:80px;height:72px}.sana-cart-row__qty{grid-column:2/-1}.sana-cart-row__remove{grid-column:3;grid-row:1}.sana-form-grid,.sana-order-grid{grid-template-columns:1fr}.sana-form-field--full{grid-column:auto}}
+@media(max-width:520px){.sana-commerce-page{padding:40px 0 65px}.sana-commerce-container{width:min(100% - 24px,520px)}.sana-product-grid{grid-template-columns:1fr}.sana-product-detail__media{height:340px}.sana-add-cart{flex-wrap:wrap}.sana-add-cart input{width:100%}.sana-add-cart button{width:100%}.sana-cart-row{grid-template-columns:72px 1fr}.sana-cart-row__remove{grid-column:2;grid-row:1;justify-self:end}.sana-cart-row__qty{grid-column:1/-1}.sana-cart-row__qty input{flex:1}}
