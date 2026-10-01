@@ -9,6 +9,7 @@ from django.db.models import Avg
 from .models import *
 from .form import *
 from accounts.models import *
+from projects.models import Project
 
 
 def home(request):
@@ -24,14 +25,14 @@ def home(request):
 
     service = Services.objects.all()[:5]
     news = Sub_news.objects.all()[:4]
-    review = Review.objects.filter(is_approved=True).select_related('factor__client_fact', 'service')[:5]
+    projects = Project.objects.filter(is_active=True, is_own_project=True, is_featured=True)[:3]
 
     return render(request, 'Home/home.html', {
         'service': service,
         'form_user': form_user,
         'form_profile': form_profile,
         'news': news,
-        'review': review,
+        'projects': projects,
     })
 
 
