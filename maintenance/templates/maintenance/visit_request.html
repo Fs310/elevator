@@ -1,0 +1,76 @@
+{% extends '_base.html' %}
+
+{% block title %}درخواست بازدید و مشاوره | آسانسور{% endblock %}
+
+{% block body %}
+<section class="visit-request-page">
+    <div class="container">
+        <div class="visit-request-card">
+            <div class="visit-request-card__content">
+                <span class="visit-request-eyebrow">ارتباط با کارشناسان</span>
+                <h1>درخواست بازدید و مشاوره</h1>
+                <p>
+                    اطلاعات تماس خود را ثبت کنید تا کارشناس شرکت با شما تماس بگیرد و
+                    جزئیات پروژه یا سرویس و نگهداری را با شما هماهنگ کند.
+                </p>
+
+                <div class="visit-request-points">
+                    <div>
+                        <i class="bi bi-telephone-forward" aria-hidden="true"></i>
+                        <span>تماس توسط کارشناس شرکت</span>
+                    </div>
+                    <div>
+                        <i class="bi bi-calendar-check" aria-hidden="true"></i>
+                        <span>هماهنگی زمان بازدید</span>
+                    </div>
+                    <div>
+                        <i class="bi bi-building-check" aria-hidden="true"></i>
+                        <span>بررسی پروژه یا قرارداد نگهداری</span>
+                    </div>
+                </div>
+            </div>
+
+            <div class="visit-request-card__form">
+                <form method="post" novalidate>
+                    {% csrf_token %}
+
+                    {% if form.non_field_errors %}
+                        <div class="visit-form-errors">
+                            {{ form.non_field_errors }}
+                        </div>
+                    {% endif %}
+
+                    <div class="visit-form-field">
+                        <label for="{{ form.full_name.id_for_label }}">{{ form.full_name.label }}</label>
+                        {{ form.full_name }}
+                        {% for error in form.full_name.errors %}
+                            <small>{{ error }}</small>
+                        {% endfor %}
+                    </div>
+
+                    <div class="visit-form-field">
+                        <label for="{{ form.mobile.id_for_label }}">{{ form.mobile.label }}</label>
+                        {{ form.mobile }}
+                        {% for error in form.mobile.errors %}
+                            <small>{{ error }}</small>
+                        {% endfor %}
+                    </div>
+
+                    <fieldset class="visit-form-field visit-form-choice">
+                        <legend>{{ form.request_type.label }}</legend>
+                        {{ form.request_type }}
+                        {% for error in form.request_type.errors %}
+                            <small>{{ error }}</small>
+                        {% endfor %}
+                    </fieldset>
+
+                    <button type="submit" class="visit-request-submit">
+                        ثبت درخواست
+                        <i class="bi bi-arrow-left" aria-hidden="true"></i>
+                    </button>
+                </form>
+            </div>
+        </div>
+    </div>
+</section>
+{% endblock %}
