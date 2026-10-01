@@ -21,6 +21,7 @@ INSTALLED_APPS = [
     'projects.apps.ProjectsConfig',
     'maintenance.apps.MaintenanceConfig',
     'products.apps.ProductsConfig',
+    'billing.apps.BillingConfig',
     'taggit',
     'django_filters',
     'jalali_date',
