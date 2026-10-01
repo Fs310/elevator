@@ -72,7 +72,6 @@
                                             <li><a class="dropdown-item" href="{% url 'admin:products_product_changelist' %}">قطعات</a></li>
                                             <li><a class="dropdown-item" href="{% url 'admin:products_order_changelist' %}">سفارش‌ها</a></li>
                                             <li><a class="dropdown-item" href="{% url 'admin:billing_invoice_changelist' %}">فاکتورها</a></li>
-                                            <li><a class="dropdown-item" href="{% url 'home:management_list' 'articles' %}">مقالات</a></li>
                                         </ul>
                                     </li>
                                     <li><a class="dropdown-item" href="{% url 'admin:index' %}">پنل مدیریت</a></li>
@@ -85,7 +84,6 @@
                                    aria-expanded="false" aria-label="منوی کاربری">حساب کاربری</a>
                                 <ul class="dropdown-menu">
                                     <li><a class="dropdown-item" href="{% url 'accounts:profile' %}">اطلاعات شخصی</a></li>
-                                    <li><a class="dropdown-item" href="{% url 'accounts:history' %}">تاریخچه فاکتورها</a></li>
                                     <li><a class="dropdown-item" href="{% url 'products:cart' %}">سبد خرید</a></li>
                                     <li><a class="dropdown-item" href="{% url 'accounts:logout_user' %}">خروج</a></li>
                                 </ul>
