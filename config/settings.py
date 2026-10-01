@@ -18,6 +18,8 @@ INSTALLED_APPS = [
     'Home.apps.HomeConfig',
     'coupon.apps.CouponConfig',
     'accounts.apps.AccountsConfig',
+    'projects.apps.ProjectsConfig',
+    'maintenance.apps.MaintenanceConfig',
     'taggit',
     'django_filters',
     'jalali_date',
