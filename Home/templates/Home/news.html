@@ -1,73 +1,26 @@
 {% extends '_base.html' %}
 {% load static %}
-{% block title %}مجله آچارین{% endblock %}
+{% load jalali_tags %}
+{% block title %}مجله تخصصی سانا صنعت{% endblock %}
 {% block body %}
-
-<header class="blog-hero">
-    <img class="hero-img" src="{% static 'img/service-banner.png' %}"
-         alt="مجله آچارین؛ آموزش تعمیر و نگهداری لوازم خانگی"
-         width="1920" height="320" fetchpriority="high" decoding="async">
-    <div class="container-fluid">
-        <div class="blog-hero-content">
-            <div class="blog-hero-text">
-                <h1>مجله آچارین</h1>
-                <p>آموزش تعمیر، نگهداری و افزایش عمر لوازم خانگی</p>
-            </div>
-        </div>
-   </div>
+<header class="sana-blog-hero">
+  <div class="sana-blog-hero__content"><span class="sana-kicker">SPECIALIST MAGAZINE</span><h1>مجله تخصصی سانا صنعت</h1><p>دانش فنی، راهنماهای انتخاب و تجربه‌های اجرایی صنعت آسانسور.</p></div>
 </header>
-
-<nav class="site-breadcrumb" aria-label="مسیر صفحه">
-    <a href="{% url 'home:homes' %}">خانه</a>
-    <span aria-current="page">مقالات</span>
-</nav>
-
-<main>
-    <section class="blog-grid-section" aria-labelledby="articles-title">
-        <div class="blog-section-heading">
-            <h2 id="articles-title">آخرین مقالات آچارین</h2>
-            <p>راهنمای تعمیر، نگهداری و استفاده بهتر از لوازم خانگی</p>
-        </div>
-
-        <div class="blog-grid" id="articles-container">
-            {% include "Home/partials/news_cards.html" %}
-            {% if not sub_news %}
-                <div class="blog-empty">
-                    <i class="bi bi-journal-x" aria-hidden="true"></i>
-                    <h2>هنوز مقاله‌ای منتشر نشده است.</h2>
-                    <p>به‌زودی مطالب آموزشی جدیدی منتشر خواهیم کرد.</p>
-                </div>
-            {% endif %}
-        </div>
-
-        {% if page_obj.has_next %}
-            <div class="load-more-box">
-                <button type="button" id="load-more-btn"
-                        data-page="{{ page_obj.next_page_number }}"
-                        aria-label="نمایش مقالات بیشتر">
-                    <span>نمایش مقالات بیشتر</span>
-                    <i class="bi bi-chevron-down" aria-hidden="true"></i>
-                </button>
-            </div>
-        {% endif %}
-    </section>
-
-    <section class="blog-cta" aria-labelledby="cta-title">
-        <div class="cta-image">
-            <img src="{% static 'img/order.png' %}" alt="کارشناس آچارین برای ثبت درخواست تعمیر"
-                 loading="lazy" decoding="async" width="290" height="290">
-        </div>
-        <div class="cta-content">
-            <h2 class="cta-title" id="cta-title">خدمات مورد نظر خود را پیدا نکردید؟</h2>
-            <p class="cta-text">با ما تماس بگیرید تا در سریع‌ترین زمان با شما ارتباط بگیریم.</p>
-            <div class="btn-box">
-                <a href="tel:09353593735" class="tel-btn" aria-label="تماس با شماره ۰۹۳۵۳۵۹۳۷۳۵">۰۹۳۵۳۵۹۳۷۳۵ <i class="bi bi-telephone-fill" aria-hidden="true"></i></a>
-                <a class="form-btn" href="{% url 'home:homes' %}#request-form" aria-label="ثبت درخواست تعمیر"><i class="bi bi-chat-right-text-fill" aria-hidden="true"></i> ثبت درخواست تعمیر</a>
-            </div>
-        </div>
-    </section>
-</main>
+<section class="sana-content-page">
+  <div class="sana-content-container">
+    <nav class="sana-content-breadcrumb" aria-label="مسیر صفحه"><a href="{% url 'home:homes' %}">خانه</a><span>‹</span><span>مجله تخصصی</span></nav>
+    <div class="sana-blog-grid" id="articles-container">
+      {% for item in sub_news %}
+        <a class="sana-blog-card" href="{% url 'home:detail_new' item.slug %}">
+          <div class="sana-blog-card__media">{% if item.sub_img %}<img src="{{ item.sub_img.url }}" alt="{{ item.sub_titer }}" loading="lazy">{% endif %}</div>
+          <div class="sana-blog-card__body"><h2>{{ item.sub_titer }}</h2><p>{{ item.sub_summary }}</p><div class="sana-blog-card__meta"><span>{{ item.reading_time }} دقیقه مطالعه</span><time>{{ item.sub_update_date|to_jalali:"%Y/%m/%d" }}</time></div></div>
+        </a>
+      {% empty %}
+        <div class="sana-product-empty"><i class="bi bi-journal-x"></i><h2>هنوز مقاله‌ای منتشر نشده است.</h2><p>به‌زودی مطالب تخصصی آسانسور در این بخش قرار می‌گیرند.</p></div>
+      {% endfor %}
+    </div>
+    {% if page_obj.has_next %}<div style="display:flex;justify-content:center;margin-top:28px"><button type="button" class="sana-commerce-btn sana-commerce-btn--dark" id="load-more-btn" data-page="{{ page_obj.next_page_number }}" style="max-width:240px">نمایش مقالات بیشتر <i class="bi bi-chevron-down"></i></button></div>{% endif %}
+  </div>
+</section>
 {% endblock %}
-{% block script %}
-<script src="{% static 'js/blog-load-more.js' %}"></script>
-{% endblock %}
+{% block script %}<script src="{% static 'js/blog-load-more.js' %}"></script>{% endblock %}
