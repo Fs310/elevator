@@ -1,0 +1,40 @@
+{% extends '_base.html' %}
+{% load humanize %}
+{% block title %}سبد خرید | سانا صنعت{% endblock %}
+{% block body %}
+<section class="sana-commerce-page">
+  <div class="sana-commerce-container">
+    <div class="sana-commerce-hero">
+      <div class="sana-commerce-hero__copy"><span class="sana-commerce-kicker">YOUR CART</span><h1>سبد خرید</h1><p>قطعات انتخاب‌شده را بررسی و سپس اطلاعات ارسال را تکمیل کنید.</p></div>
+    </div>
+    {% if items %}
+      <div class="sana-cart-layout">
+        <div class="sana-cart-list">
+          {% for item in items %}
+            <div class="sana-cart-row">
+              <a class="sana-cart-row__media" href="{% url 'products:detail' item.product.slug %}">
+                {% if item.product.image %}<img src="{{ item.product.image.url }}" alt="{{ item.product.name }}">{% else %}<i class="bi bi-box-seam"></i>{% endif %}
+              </a>
+              <div><h3>{{ item.product.name }}</h3><small>{{ item.unit_price|intcomma }} تومان</small></div>
+              <form class="sana-cart-row__qty" method="post" action="{% url 'products:cart_update' item.product.pk %}">
+                {% csrf_token %}<input type="number" name="quantity" min="1" max="{{ item.product.stock }}" value="{{ item.quantity }}"><button type="submit">به‌روزرسانی</button>
+              </form>
+              <form method="post" action="{% url 'products:cart_remove' item.product.pk %}">
+                {% csrf_token %}<button class="sana-cart-row__remove" type="submit" aria-label="حذف {{ item.product.name }}"><i class="bi bi-trash3"></i></button>
+              </form>
+            </div>
+          {% endfor %}
+        </div>
+        <aside class="sana-cart-summary">
+          <h2>خلاصه سفارش</h2>
+          <div class="sana-summary-line"><span>جمع قطعات</span><strong>{{ subtotal|intcomma }} تومان</strong></div>
+          <div class="sana-summary-total"><span>مبلغ نهایی</span><strong>{{ subtotal|intcomma }} تومان</strong></div>
+          <div class="sana-summary-actions"><a class="sana-commerce-btn sana-commerce-btn--yellow" href="{% url 'products:checkout' %}">ادامه و ثبت سفارش <i class="bi bi-arrow-left"></i></a><a class="sana-commerce-btn sana-commerce-btn--light" href="{% url 'products:list' %}">ادامه خرید</a></div>
+        </aside>
+      </div>
+    {% else %}
+      <div class="sana-cart-empty"><i class="bi bi-bag"></i><h2>سبد خرید شما خالی است.</h2><p>قطعات موردنیاز خود را از فروشگاه انتخاب کنید.</p><a class="sana-commerce-btn sana-commerce-btn--yellow" href="{% url 'products:list' %}">مشاهده فروشگاه</a></div>
+    {% endif %}
+  </div>
+</section>
+{% endblock %}
