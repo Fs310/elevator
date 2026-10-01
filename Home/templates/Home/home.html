@@ -36,48 +36,20 @@
                 </div>
 
                 <div class="hero-form">
-                    <form method="post" action="{% url 'home:clients' %}" autocomplete="on">
-                        {% csrf_token %}
-                        <h2>ثبت درخواست تعمیر</h2>
-                        <p>اطلاعات خود را وارد کنید؛ کارشناسان ما در کوتاه‌ترین زمان با شما تماس می‌گیرند.</p>
-                        <label for="client-name">نام و نام خانوادگی
-                            <input id="client-name" type="text" name="Cname" autocomplete="name" value="
-
-                                    {% if form_user %}{{ form_user.instance.first_name }} {{ form_user.instance.last_name }}{% endif %}"
-                                   placeholder="نام و نام خانوادگی" required>
-                        </label>
-                        <label for="client-phone">شماره تماس
-                            <input id="client-phone" type="tel" name="tel" autocomplete="tel" inputmode="tel"
-                                   value="{% if form_profile %}{{ form_profile.instance.tel }}{% endif %}"
-                                   placeholder="شماره تماس" required>
-                        </label>
-                        <label for="device-type">نوع دستگاه
-                            <select id="device-type" name="device_type" required>
-                                <option value="">انتخاب کنید</option>
-                                <option value="ref and freez">یخچال و فریزر</option>
-                                <option value="laundry">ماشین لباسشویی</option>
-                                <option value="dishwasher">ماشین ظرفشویی</option>
-                                <option value="food procs">غذاساز</option>
-                                <option value="coffe maker">قهوه ساز</option>
-                                <option value="others">سایر</option>
-                            </select>
-                        </label>
-                        <label for="client-description">توضیح مشکل
-                            <textarea id="client-description" name="information" rows="4"
-                                      placeholder="شرح مختصر مشکل پیش آمده"></textarea>
-                        </label>
-                        <div class="btn-box">
-                            <button type="submit" aria-label="ارسال درخواست تعمیر"><i class="bi bi-send-fill"
-                                                                                      aria-hidden="true"></i> ارسال
-                                درخواست
-                            </button>
-                        </div>
-                    </form>
+                    <div class="hero-request-card">
+                        <span class="hero-request-card__eyebrow">درخواست همکاری</span>
+                        <h2>بازدید، مشاوره یا سرویس آسانسور</h2>
+                        <p>برای پروژه جدید یا قرارداد سرویس و نگهداری، اطلاعات تماس خود را ثبت کنید تا کارشناسان ما با شما تماس بگیرند.</p>
+                        <a class="hero-request-card__button" href="{% url 'maintenance:visit_request' %}"
+                           aria-label="ثبت درخواست بازدید و سرویس">
+                            <i class="bi bi-arrow-left-circle-fill" aria-hidden="true"></i>
+                            ثبت درخواست
+                        </a>
+                    </div>
                 </div>
             </div>
         </div>
     </section>
-
     <section class="main about_section" aria-labelledby="about-title">
         <div class="container-fluid">
             <div class="about-wrapper">
@@ -249,8 +221,8 @@
     <section class="main order_section" aria-labelledby="order-title">
         <div class="container-fluid">
             <div class="order-wrapper">
-                <div class="heading_2"><h2 id="order-title">مراحل ثبت درخواست تا تعمیر</h2>
-                    <p>در کمتر از چند دقیقه درخواست خود را ثبت کنید تا تعمیرکار متخصص با شما تماس بگیرد.</p></div>
+                <div class="heading_2"><h2 id="order-title">مراحل ثبت درخواست تا شروع همکاری</h2>
+                    <p>درخواست خود را ثبت کنید؛ کارشناسان ما برای هماهنگی بازدید، مشاوره یا سرویس با شما تماس می‌گیرند.</p></div>
                 <div class="box-process">
                     <ol class="box-line">
                         <li class="detail-box">
@@ -261,23 +233,23 @@
                             <h3>تماس با شما</h3></li>
                         <li class="detail-box">
                             <div class="circle" aria-hidden="true">3</div>
-                            <h3>اعزام تعمیرکار</h3></li>
+                            <h3>هماهنگی بازدید</h3></li>
                         <li class="detail-box">
                             <div class="circle" aria-hidden="true">4</div>
-                            <h3>تعمیر در محل</h3></li>
+                            <h3>ارائه پیشنهاد</h3></li>
                         <li class="detail-box">
                             <div class="circle" aria-hidden="true">5</div>
-                            <h3>تست و ضمانت</h3></li>
+                            <h3>شروع همکاری</h3></li>
                     </ol>
                 </div>
-                <div class="btn-box"><p class="cta-text">همین حالا با ما تماس بگیرید یا درخواست تعمیر خود را ثبت
+                <div class="btn-box"><p class="cta-text">همین حالا با ما تماس بگیرید یا درخواست بازدید و سرویس خود را ثبت
                     کنید.</p>
                     <div class="action-btn"><a href="tel:09353593735" class="tel-btn"
                                                aria-label="تماس با شماره ۰۹۳۵۳۵۹۳۷۳۵">۰۹۳۵۳۵۹۳۷۳۵ <i
                             class="bi bi-telephone-fill" aria-hidden="true"></i></a><a class="form-btn"
-                                                                                       href="{% url 'home:homes' %}#request-form"
-                                                                                       aria-label="ثبت درخواست تعمیر"><i
-                            class="bi bi-chat-right-text-fill" aria-hidden="true"></i> ثبت درخواست تعمیر</a></div>
+                                                                                       href="{% url 'maintenance:visit_request' %}"
+                                                                                       aria-label="ثبت درخواست بازدید و سرویس"><i
+                            class="bi bi-chat-right-text-fill" aria-hidden="true"></i> ثبت درخواست بازدید و سرویس</a></div>
                 </div>
             </div>
         </div>
