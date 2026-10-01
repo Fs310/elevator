@@ -8,29 +8,38 @@ from django.db.models import Avg
 from .models import *
 from accounts.models import *
 from projects.models import Project
+from elevator_packages.models import ElevatorPackage
+from products.models import Product
 
 
 def home(request):
-    user = request.user
-
-    if user.is_authenticated:
-        profiles, _ = Profile.objects.get_or_create(user=user)
-        form_profile = FormProfile(instance=profiles)
-        form_user = FormUser(instance=user)
-    else:
-        form_profile = None
-        form_user = None
-
-    service = Services.objects.all()[:5]
-    news = Sub_news.objects.all()[:4]
-    projects = Project.objects.filter(is_active=True, is_own_project=True, is_featured=True)[:3]
+    packages = (
+        ElevatorPackage.objects
+        .filter(is_active=True)
+        .order_by('sort_order', '-created_at')[:5]
+    )
+    parts = (
+        Product.objects
+        .filter(is_active=True, stock__gt=0)
+        .select_related('category')
+        .order_by('-created_at')[:6]
+    )
+    projects = (
+        Project.objects
+        .filter(is_active=True, is_own_project=True, is_featured=True)
+        .order_by('-completion_date', '-created_at')[:3]
+    )
+    news = (
+        Sub_news.objects
+        .filter(is_published=True)
+        .order_by('-sub_update_date')[:3]
+    )
 
     return render(request, 'Home/home.html', {
-        'service': service,
-        'form_user': form_user,
-        'form_profile': form_profile,
-        'news': news,
+        'packages': packages,
+        'parts': parts,
         'projects': projects,
+        'news': news,
     })
 
 
