@@ -2,7 +2,7 @@
 {% load static %}
 {% load humanize %}
 
-{% block title %}پروفایل من{% endblock %}
+{% block title %}حساب کاربری | سانا صنعت{% endblock %}
 
 {% block body %}
 
@@ -30,7 +30,7 @@
                         <i class="bi bi-person-fill" aria-hidden="true"></i>
                     </div>
                     <h2>{{ form_user.instance.first_name }} {{ form_user.instance.last_name }}</h2>
-                    <span>عضو آچارین</span>
+                    <span>عضو سانا صنعت</span>
                     <span class="profile-username">{{ form_user.instance.username }}</span>
                 </div>
 
@@ -156,57 +156,18 @@
                     </section>
                 </form>
 
-                <section class="profile-card profile-orders" id="orders" aria-labelledby="orders-title">
+                <section class="profile-card" aria-labelledby="account-note-title">
                     <header class="profile-card-header">
                         <div>
-                            <h2 id="orders-title">سفارش‌های اخیر</h2>
-                            <p>آخرین درخواست‌های ثبت‌شده شما</p>
+                            <h2 id="account-note-title">دسترسی‌های حساب</h2>
+                            <p>مدیریت خرید قطعات و اطلاعات حساب از مسیرهای اصلی سایت.</p>
                         </div>
-                        <i class="bi bi-receipt" aria-hidden="true"></i>
+                        <i class="bi bi-grid" aria-hidden="true"></i>
                     </header>
-
-                    <div class="orders-table-wrapper">
-                        <table class="orders-table">
-                            <thead>
-                            <tr>
-                                <th>شماره فاکتور</th>
-                                <th>تاریخ ثبت</th>
-                                <th>مبلغ</th>
-                                <th>عملیات</th>
-                            </tr>
-                            </thead>
-                            <tbody>
-                            {% for list in list_order|slice:":3" %}
-                                <tr>
-                                    <td><span class="invoice-number">#{{ list.id }}</span></td>
-                                    <td>{{ list.date_created.date }}</td>
-                                    <td>{{ list.total_with_tax|intcomma }} تومان</td>
-                                    <td>
-                                        <div class="order-actions">
-                                            <a href="{% url 'accounts:detail_history' list.id %}" class="order-detail">جزئیات</a>
-                                        </div>
-                                    </td>
-                                </tr>
-                            {% empty %}
-                                <tr>
-                                    <td colspan="4" class="orders-empty">
-                                        <i class="bi bi-inbox" aria-hidden="true"></i>
-                                        <span>هنوز سفارشی ثبت نکرده‌اید.</span>
-                                    </td>
-                                </tr>
-                            {% endfor %}
-                            </tbody>
-                        </table>
+                    <div class="profile-actions" style="display:flex;gap:10px;flex-wrap:wrap;">
+                        <a href="{% url 'products:list' %}" style="display:inline-flex;align-items:center;gap:8px;padding:11px 16px;border-radius:12px;background:#f5c400;color:#0a0d12;font-weight:800;text-decoration:none;">فروشگاه قطعات</a>
+                        <a href="{% url 'products:cart' %}" style="display:inline-flex;align-items:center;gap:8px;padding:11px 16px;border-radius:12px;background:#0a0d12;color:#fff;font-weight:800;text-decoration:none;">سبد خرید</a>
                     </div>
-
-                    {% if list_order|length > 3 %}
-                        <div class="orders-footer">
-                            <a href="{% url 'accounts:history' %}" class="orders-more">
-                                مشاهده همه سفارش‌ها
-                                <i class="bi bi-arrow-left" aria-hidden="true"></i>
-                            </a>
-                        </div>
-                    {% endif %}
                 </section>
 
             </main>
