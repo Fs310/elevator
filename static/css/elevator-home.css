@@ -35,7 +35,7 @@ body {
 }
 
 .header_section .navbar {
-    min-height: 68px;
+    min-height: 70px;
 }
 
 .navbar-brand {
@@ -44,7 +44,7 @@ body {
 }
 
 .navbar-brand img {
-    max-height: 68px;
+    max-height: 70px;
     width: auto;
     object-fit: contain;
 }
