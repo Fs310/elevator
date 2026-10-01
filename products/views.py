@@ -2,7 +2,6 @@ from django.contrib import messages
 from django.contrib.auth.decorators import login_required
 from django.db import transaction
 from django.shortcuts import get_object_or_404, redirect, render
-from django.db import models
 from coupon.models import Coupons
 from Home.models import Client
 
@@ -210,11 +209,8 @@ def checkout(request):
                     for product, quantity in fresh_items
                 ])
 
-            # موجودی را فقط پس از ثبت قطعی سفارش کم می‌کنیم.
-            # پرداخت آنلاین در مرحله بعد به این نقطه متصل خواهد شد.
-            for product, quantity in fresh_items:
-                Product.objects.filter(pk=product.pk).update(stock=models.F('stock') - quantity)
-
+            # سفارش فعلاً در وضعیت «در انتظار پرداخت» ایجاد می‌شود.
+            # کاهش موجودی باید در مرحله تأیید پرداخت و داخل تراکنش انجام شود.
             cart.clear()
             return redirect('products:order_detail', pk=order.pk)
 
