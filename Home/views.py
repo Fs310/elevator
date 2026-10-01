@@ -1,39 +1,33 @@
-from django.contrib import messages
-from django.shortcuts import render, redirect, get_object_or_404
 from django.core.paginator import Paginator
-from django.template.loader import render_to_string
 from django.http import JsonResponse
-from django.db.models import Avg
+from django.shortcuts import get_object_or_404, render
+from django.template.loader import render_to_string
 
-from .models import *
-from accounts.models import *
-from projects.models import Project
+from .models import Services, Sub_news
 from elevator_packages.models import ElevatorPackage
 from products.models import Product
+from projects.models import Project
 
 
 def home(request):
-    packages = (
-        ElevatorPackage.objects
-        .filter(is_active=True)
-        .order_by('sort_order', '-created_at')[:5]
-    )
-    parts = (
-        Product.objects
-        .filter(is_active=True, stock__gt=0)
-        .select_related('category')
-        .order_by('-created_at')[:6]
-    )
-    projects = (
-        Project.objects
-        .filter(is_active=True, is_own_project=True, is_featured=True)
-        .order_by('-completion_date', '-created_at')[:3]
-    )
-    news = (
-        Sub_news.objects
-        .filter(is_published=True)
-        .order_by('-sub_update_date')[:3]
-    )
+    packages = ElevatorPackage.objects.filter(
+        is_active=True
+    ).order_by('sort_order', '-created_at')[:5]
+
+    parts = Product.objects.filter(
+        is_active=True,
+        stock__gt=0,
+    ).select_related('category').order_by('-created_at')[:6]
+
+    projects = Project.objects.filter(
+        is_active=True,
+        is_own_project=True,
+        is_featured=True,
+    ).order_by('-completion_date', '-created_at')[:3]
+
+    news = Sub_news.objects.filter(
+        is_published=True
+    ).order_by('-sub_update_date')[:3]
 
     return render(request, 'Home/home.html', {
         'packages': packages,
@@ -79,7 +73,7 @@ def detail_service(request, id):
 
 
 def new(request):
-    sub_news = Sub_news.objects.all()
+    sub_news = Sub_news.objects.filter(is_published=True)
 
     width = int(request.GET.get("width", 1920))
 
@@ -114,8 +108,12 @@ def new(request):
 
 def detail_new(request, slug):
     new_detail = get_object_or_404(Sub_news, slug=slug)
-    related_articles = Sub_news.objects.exclude(pk=new_detail.pk)[:5]
-    all_articles = Sub_news.objects.exclude(pk=new_detail.pk)[:10]
+    related_articles = Sub_news.objects.filter(
+        is_published=True
+    ).exclude(pk=new_detail.pk)[:5]
+    all_articles = Sub_news.objects.filter(
+        is_published=True
+    ).exclude(pk=new_detail.pk)[:10]
 
     description = new_detail.sub_description or ""
     lines = description.splitlines()
@@ -133,17 +131,6 @@ def detail_new(request, slug):
 
 def search_results(request):
     return None
-
-
-def comments(request):
-    comment = Review.objects.filter(is_approved=True).select_related('factor__client_fact', 'service').order_by('-created_at')
-    avg_rating = comment.aggregate(average=Avg('rating'))['average']
-    paginator = Paginator(comment, 6)
-    page_obj = paginator.get_page(request.GET.get('page'))
-    return render(request, 'Home/comment.html', {
-        'page_obj': page_obj,
-        'avg_rating': avg_rating,
-    })
 
 
 def about(request):
