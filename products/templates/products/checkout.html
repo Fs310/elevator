@@ -1,0 +1,33 @@
+{% extends '_base.html' %}
+{% load humanize %}
+{% block title %}ثبت سفارش قطعات | سانا صنعت{% endblock %}
+{% block body %}
+<section class="sana-commerce-page">
+  <div class="sana-commerce-container">
+    <div class="sana-commerce-hero"><div class="sana-commerce-hero__copy"><span class="sana-commerce-kicker">CHECKOUT</span><h1>تکمیل سفارش</h1><p>اطلاعات گیرنده و آدرس ارسال را وارد کنید.</p></div></div>
+    <div class="sana-checkout-layout">
+      <form class="sana-checkout-card" method="post">
+        {% csrf_token %}
+        <h2>اطلاعات ارسال</h2>
+        {% if form.non_field_errors %}<div class="sana-form-error">{{ form.non_field_errors }}</div>{% endif %}
+        <div class="sana-form-grid">
+          {% for field in form %}
+            <div class="sana-form-field {% if field.name == 'address' or field.name == 'note' %}sana-form-field--full{% endif %}">
+              <label for="{{ field.id_for_label }}">{{ field.label }}</label>{{ field }}
+              {% for error in field.errors %}<small class="sana-form-error">{{ error }}</small>{% endfor %}
+            </div>
+          {% endfor %}
+        </div>
+        <button class="sana-commerce-btn sana-commerce-btn--yellow" type="submit" style="width:100%;margin-top:20px">ثبت سفارش و ادامه <i class="bi bi-arrow-left"></i></button>
+      </form>
+      <aside class="sana-cart-summary sana-checkout-summary">
+        <h2>اقلام سفارش</h2>
+        <div class="sana-checkout-items">
+          {% for item in items %}<div class="sana-checkout-item"><span>{{ item.product.name }} × {{ item.quantity }}</span><strong>{{ item.total_price|intcomma }}</strong></div>{% endfor %}
+        </div>
+        <div class="sana-summary-total"><span>جمع سفارش</span><strong>{{ subtotal|intcomma }} تومان</strong></div>
+      </aside>
+    </div>
+  </div>
+</section>
+{% endblock %}
