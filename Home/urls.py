@@ -10,7 +10,6 @@ urlpatterns = [
     path('new', views.new, name='new'),
     path('detail_new/<str:slug>', views.detail_new, name='detail_new'),
     path('search', views.search_results, name='search_results'),
-    path('repair', views.clients, name='clients'),
     path('comments', views.comments, name='comments'),
     path('about', views.about, name='about'),
     path('contact', views.contact, name='contact'),
