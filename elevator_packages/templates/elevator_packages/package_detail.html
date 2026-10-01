@@ -1,0 +1,85 @@
+{% extends '_base.html' %}
+
+{% block title %}{{ package.title }} | انواع آسانسور{% endblock %}
+
+{% block body %}
+<section class="package-detail-page">
+    <div class="container-fluid">
+        <nav class="package-breadcrumb" aria-label="مسیر صفحه">
+            <a href="/">خانه</a>
+            <span>/</span>
+            <a href="{% url 'elevator_packages:list' %}">انواع آسانسور</a>
+            <span>/</span>
+            <span aria-current="page">{{ package.title }}</span>
+        </nav>
+
+        <div class="package-detail-hero">
+            <div class="package-detail-hero__content">
+                <span class="packages-eyebrow">{{ package.get_elevator_type_display }}</span>
+                <h1>{{ package.title }}</h1>
+
+                {% if package.short_description %}
+                    <p>{{ package.short_description }}</p>
+                {% endif %}
+
+                {% if package.suitable_for %}
+                    <div class="package-suitable">
+                        <strong>مناسب برای:</strong>
+                        <span>{{ package.suitable_for }}</span>
+                    </div>
+                {% endif %}
+            </div>
+
+            <div class="package-detail-hero__image">
+                {% if package.image %}
+                    <img src="{{ package.image.url }}" alt="{{ package.title }}" loading="eager">
+                {% else %}
+                    <div class="package-card__placeholder" aria-hidden="true">
+                        <i class="bi bi-arrow-up-square"></i>
+                    </div>
+                {% endif %}
+            </div>
+        </div>
+
+        <div class="package-detail-layout">
+            <main>
+                {% if package.description %}
+                    <section class="package-content-section">
+                        <h2>معرفی</h2>
+                        <div class="package-description">{{ package.description|linebreaks }}</div>
+                    </section>
+                {% endif %}
+
+                {% if package.features.all %}
+                    <section class="package-content-section">
+                        <h2>ویژگی‌های فنی</h2>
+                        <div class="package-features">
+                            {% for feature in package.features.all %}
+                                {% if feature.is_active %}
+                                    <div class="package-feature">
+                                        <span>{{ feature.title }}</span>
+                                        {% if feature.value %}<strong>{{ feature.value }}</strong>{% endif %}
+                                    </div>
+                                {% endif %}
+                            {% endfor %}
+                        </div>
+                    </section>
+                {% endif %}
+            </main>
+
+            <aside class="package-spec-panel">
+                <h2>مشخصات</h2>
+                <dl>
+                    <div><dt>نوع</dt><dd>{{ package.get_elevator_type_display }}</dd></div>
+                    {% if package.capacity %}<div><dt>ظرفیت</dt><dd>{{ package.capacity }}</dd></div>{% endif %}
+                    {% if package.speed %}<div><dt>سرعت</dt><dd>{{ package.speed }}</dd></div>{% endif %}
+                    {% if package.drive_system %}<div><dt>سیستم محرکه</dt><dd>{{ package.drive_system }}</dd></div>{% endif %}
+                </dl>
+                <a href="{% url 'maintenance:visit_request' %}" class="package-contact-btn">
+                    درخواست مشاوره
+                </a>
+            </aside>
+        </div>
+    </div>
+</section>
+{% endblock %}
