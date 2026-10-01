@@ -1,0 +1,14 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 520 210" role="img" aria-labelledby="title desc">
+  <title id="title">سانا صنعت</title>
+  <desc id="desc">لوگوی سانا صنعت</desc>
+  <g transform="translate(8 8)">
+    <path d="M100 8 178 156 142 156 121 116 84 116 62 156 25 156Z" fill="#f5c400"/>
+    <path d="M173 8 252 156 215 156 194 116 157 116 136 156 100 156Z" fill="#f5c400" opacity=".94"/>
+    <path d="M110 82 150 156 77 156Z" fill="#0a0d12"/>
+    <path d="M101 138h38v-8h-26v-18h22v-8h-22V96l25 25 6-6-33-33-10 10v46Z" fill="#f5c400"/>
+  </g>
+  <g transform="translate(284 42)" fill="#fff">
+    <text x="0" y="50" font-family="Tahoma, Arial, sans-serif" font-size="34" font-weight="700">سانا صنعت</text>
+    <text x="0" y="86" font-family="Tahoma, Arial, sans-serif" font-size="12" fill="#f5c400">شماره ثبت: ۴۶۴۹۸</text>
+  </g>
+</svg>
