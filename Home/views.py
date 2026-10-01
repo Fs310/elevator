@@ -1,13 +1,11 @@
 from django.contrib import messages
 from django.shortcuts import render, redirect, get_object_or_404
-from django.utils import timezone
 from django.core.paginator import Paginator
 from django.template.loader import render_to_string
 from django.http import JsonResponse
 from django.db.models import Avg
 
 from .models import *
-from .form import *
 from accounts.models import *
 from projects.models import Project
 
@@ -126,49 +124,6 @@ def detail_new(request, slug):
 
 def search_results(request):
     return None
-
-
-def clients(request):
-    if request.method == 'POST':
-        client_form = ClientForm(request.POST)
-        request_form = ServiceRequestForm(request.POST)
-
-        if client_form.is_valid() and request_form.is_valid():
-            tel = client_form.cleaned_data['tel']
-            cname = client_form.cleaned_data['Cname']
-            today = timezone.localdate()
-
-            client = Client.objects.filter(tel=tel).first()
-
-            if client is None:
-                client = Client.objects.create(
-                    Cname=cname,
-                    tel=tel,
-                    user=request.user if request.user.is_authenticated else None
-                )
-            elif request.user.is_authenticated and client.user is None:
-                client.user = request.user
-                client.save(update_fields=['user'])
-
-            if ServiceRequest.objects.filter(client=client, request_date=today).exists():
-                messages.error(request, 'شما امروز قبلاً یک درخواست ثبت کرده‌اید.')
-                return redirect('home:homes')
-
-            service_request = request_form.save(commit=False)
-            service_request.client = client
-            service_request.save()
-
-            messages.success(request, 'درخواست شما با موفقیت ثبت شد.')
-            return redirect('home:homes')
-
-    else:
-        client_form = ClientForm()
-        request_form = ServiceRequestForm()
-
-    return render(request, 'Home/home.html', {
-        'client_form': client_form,
-        'request_form': request_form,
-    })
 
 
 def comments(request):
