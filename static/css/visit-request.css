@@ -1,0 +1,161 @@
+.visit-request-page {
+    min-height: 65vh;
+    padding: 64px 0 88px;
+}
+
+.visit-request-card {
+    display: grid;
+    grid-template-columns: 1fr 420px;
+    gap: 48px;
+    align-items: center;
+    max-width: 1080px;
+    margin: 0 auto;
+    padding: 48px;
+    border: 1px solid rgba(0, 0, 0, .08);
+    border-radius: 28px;
+    background: #fff;
+}
+
+.visit-request-card__content h1 {
+    margin: 10px 0 14px;
+    font-weight: 800;
+}
+
+.visit-request-card__content p {
+    max-width: 620px;
+    margin: 0;
+    line-height: 2;
+    opacity: .75;
+}
+
+.visit-request-eyebrow {
+    font-size: .9rem;
+    font-weight: 700;
+}
+
+.visit-request-points {
+    display: grid;
+    gap: 12px;
+    margin-top: 28px;
+}
+
+.visit-request-points div {
+    display: flex;
+    align-items: center;
+    gap: 11px;
+}
+
+.visit-request-points i {
+    font-size: 1.15rem;
+}
+
+.visit-request-points span {
+    opacity: .75;
+}
+
+.visit-request-card__form {
+    padding: 28px;
+    border-radius: 22px;
+    background: #f7f8fa;
+}
+
+.visit-form-field {
+    margin-bottom: 18px;
+}
+
+.visit-form-field label,
+.visit-form-choice legend {
+    display: block;
+    margin-bottom: 8px;
+    font-size: .88rem;
+    font-weight: 700;
+}
+
+.visit-form-field input:not([type="radio"]) {
+    width: 100%;
+    padding: 12px 14px;
+    border: 1px solid rgba(0, 0, 0, .12);
+    border-radius: 12px;
+    background: #fff;
+    outline: none;
+}
+
+.visit-form-field input:not([type="radio"]):focus {
+    border-color: currentColor;
+}
+
+.visit-form-field small,
+.visit-form-errors {
+    display: block;
+    margin-top: 6px;
+    font-size: .78rem;
+    line-height: 1.7;
+}
+
+.visit-form-choice {
+    border: 0;
+    padding: 0;
+}
+
+.visit-form-choice ul {
+    display: grid;
+    gap: 9px;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+}
+
+.visit-form-choice li {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+}
+
+.visit-form-choice input[type="radio"] {
+    margin: 0;
+}
+
+.visit-request-submit {
+    width: 100%;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    padding: 13px 16px;
+    border: 0;
+    border-radius: 12px;
+    background: #111827;
+    color: #fff;
+    font-weight: 700;
+    cursor: pointer;
+}
+
+.visit-request-submit i {
+    transition: transform .2s ease;
+}
+
+.visit-request-submit:hover i {
+    transform: translateX(-3px);
+}
+
+@media (max-width: 991.98px) {
+    .visit-request-card {
+        grid-template-columns: 1fr;
+        padding: 34px;
+    }
+}
+
+@media (max-width: 575.98px) {
+    .visit-request-page {
+        padding: 36px 0 56px;
+    }
+
+    .visit-request-card {
+        padding: 22px;
+        border-radius: 20px;
+    }
+
+    .visit-request-card__form {
+        padding: 20px;
+    }
+}
