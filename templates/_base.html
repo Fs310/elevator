@@ -17,6 +17,7 @@
     <link href='{% static "css/mobile-nav-fixes.css" %}' rel="stylesheet">
     <link href='{% static "css/projects.css" %}' rel="stylesheet">
     <link href='{% static "css/elevator-packages.css" %}' rel="stylesheet">
+    <link href='{% static "css/visit-request.css" %}' rel="stylesheet">
     <link rel="preconnect" href="https://fonts.gstatic.com">
     <title>{% block title %}آچارین | تعمیر لوازم خانگی در مشهد{% endblock %}</title>
 </head>
@@ -43,6 +44,7 @@
                         <li class="nav-item"><a class="nav-link" href="{% url 'home:services' %}">خدمات</a></li>
                         <li class="nav-item"><a class="nav-link" href="{% url 'projects:list' %}">پروژه‌های اجراشده</a></li>
                         <li class="nav-item"><a class="nav-link" href="{% url 'elevator_packages:list' %}">انواع آسانسور</a></li>
+                        <li class="nav-item"><a class="nav-link" href="{% url 'maintenance:visit_request' %}">درخواست بازدید</a></li>
                         <li class="nav-item"><a class="nav-link" href="{% url 'home:new' %}">مجله خبری</a></li>
                         <li class="nav-item"><a class="nav-link" href="{% url 'home:about' %}">درباره ما</a></li>
                         <li class="nav-item"><a class="nav-link" href="{% url 'home:contact' %}">تماس با ما</a></li>
