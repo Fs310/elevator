@@ -1,0 +1,133 @@
+{% extends '_base.html' %}
+
+{% block title %}{{ project.title }} | پروژه‌های اجراشده{% endblock %}
+
+{% block body %}
+<section class="project-detail-page">
+    <div class="container-fluid">
+        <nav class="project-breadcrumb" aria-label="مسیر صفحه">
+            <a href="/">خانه</a>
+            <span>/</span>
+            <a href="{% url 'projects:list' %}">پروژه‌های اجراشده</a>
+            <span>/</span>
+            <span aria-current="page">{{ project.title }}</span>
+        </nav>
+
+        <div class="project-detail-hero">
+            <div class="project-detail-hero__content">
+                <span class="projects-eyebrow">{{ project.get_project_type_display }}</span>
+                <h1>{{ project.title }}</h1>
+                {% if project.short_description %}
+                    <p>{{ project.short_description }}</p>
+                {% endif %}
+                {% if project.location %}
+                    <div class="project-location">
+                        <i class="bi bi-geo-alt-fill" aria-hidden="true"></i>
+                        {{ project.location }}
+                    </div>
+                {% endif %}
+            </div>
+
+            <div class="project-detail-hero__image">
+                {% if project.main_image %}
+                    <img src="{{ project.main_image.url }}" alt="{{ project.title }}" loading="eager">
+                {% else %}
+                    <div class="project-card__placeholder" aria-hidden="true">
+                        <i class="bi bi-buildings"></i>
+                    </div>
+                {% endif %}
+            </div>
+        </div>
+
+        <div class="project-detail-layout">
+            <main class="project-detail-content">
+                {% if project.description %}
+                    <section class="project-content-section">
+                        <h2>درباره پروژه</h2>
+                        <div class="project-description">{{ project.description|linebreaks }}</div>
+                    </section>
+                {% endif %}
+
+                {% if project.images.all %}
+                    <section class="project-content-section">
+                        <h2>گالری پروژه</h2>
+                        <div class="project-gallery">
+                            {% for image in project.images.all %}
+                                {% if image.is_active %}
+                                    <figure>
+                                        <img src="{{ image.image.url }}"
+                                             alt="{{ image.alt_text|default:project.title }}"
+                                             loading="lazy"
+                                             decoding="async">
+                                    </figure>
+                                {% endif %}
+                            {% endfor %}
+                        </div>
+                    </section>
+                {% endif %}
+            </main>
+
+            <aside class="project-spec-panel">
+                <h2>مشخصات پروژه</h2>
+                <dl>
+                    {% if project.get_project_type_display %}
+                        <div><dt>کاربری ساختمان</dt><dd>{{ project.get_project_type_display }}</dd></div>
+                    {% endif %}
+                    {% if project.elevator_type %}
+                        <div><dt>نوع آسانسور</dt><dd>{{ project.elevator_type }}</dd></div>
+                    {% endif %}
+                    {% if project.capacity %}
+                        <div><dt>ظرفیت</dt><dd>{{ project.capacity }} نفر</dd></div>
+                    {% endif %}
+                    {% if project.floors %}
+                        <div><dt>تعداد طبقات</dt><dd>{{ project.floors }}</dd></div>
+                    {% endif %}
+                    {% if project.elevator_count %}
+                        <div><dt>تعداد دستگاه</dt><dd>{{ project.elevator_count }}</dd></div>
+                    {% endif %}
+                    {% if project.speed %}
+                        <div><dt>سرعت</dt><dd>{{ project.speed }}</dd></div>
+                    {% endif %}
+                    {% if project.drive_system %}
+                        <div><dt>سیستم محرکه</dt><dd>{{ project.drive_system }}</dd></div>
+                    {% endif %}
+                    {% if project.door_type %}
+                        <div><dt>نوع درب</dt><dd>{{ project.door_type }}</dd></div>
+                    {% endif %}
+                    {% if project.completion_date %}
+                        <div><dt>تاریخ اجرا</dt><dd>{{ project.completion_date }}</dd></div>
+                    {% endif %}
+                </dl>
+            </aside>
+        </div>
+
+        {% if related_projects %}
+            <section class="related-projects">
+                <div class="related-projects__head">
+                    <h2>پروژه‌های مرتبط</h2>
+                    <a href="{% url 'projects:list' %}">مشاهده همه</a>
+                </div>
+                <div class="projects-grid projects-grid--related">
+                    {% for item in related_projects %}
+                        <article class="project-card">
+                            <a href="{% url 'projects:detail' item.slug %}" class="project-card__link">
+                                <div class="project-card__media">
+                                    {% if item.main_image %}
+                                        <img src="{{ item.main_image.url }}" alt="{{ item.title }}" loading="lazy">
+                                    {% else %}
+                                        <div class="project-card__placeholder"><i class="bi bi-buildings"></i></div>
+                                    {% endif %}
+                                </div>
+                                <div class="project-card__body">
+                                    <h3>{{ item.title }}</h3>
+                                    {% if item.location %}<span>{{ item.location }}</span>{% endif %}
+                                </div>
+                            </a>
+                        </article>
+                    {% endfor %}
+                </div>
+            </section>
+        {% endif %}
+    </div>
+</section>
+{% endblock %}
