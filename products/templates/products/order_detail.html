@@ -1,0 +1,26 @@
+{% extends '_base.html' %}
+{% load humanize %}
+{% block title %}سفارش #{{ order.pk }} | سانا صنعت{% endblock %}
+{% block body %}
+<section class="sana-commerce-page">
+  <div class="sana-commerce-container">
+    <div class="sana-order-card">
+      <div class="sana-order-head"><div><span class="sana-commerce-kicker">ORDER</span><h1>سفارش #{{ order.pk }}</h1><span class="sana-order-number">ثبت‌شده در {{ order.created_at|date:"Y/m/d H:i" }}</span></div><span class="sana-order-status">{{ order.get_status_display }}</span></div>
+      <div class="sana-order-grid">
+        <div class="sana-order-info"><strong>گیرنده</strong><span>{{ order.recipient_name }}</span></div>
+        <div class="sana-order-info"><strong>موبایل</strong><span>{{ order.mobile }}</span></div>
+        <div class="sana-order-info"><strong>شهر</strong><span>{{ order.city }}</span></div>
+        <div class="sana-order-info"><strong>کد پستی</strong><span>{{ order.postal_code|default:"—" }}</span></div>
+        <div class="sana-order-info" style="grid-column:1/-1"><strong>آدرس</strong><span>{{ order.address }}</span></div>
+      </div>
+      <div class="sana-order-items">
+        {% for item in order.items.all %}
+          <div class="sana-order-item"><span>{{ item.product_name }}</span><span>{{ item.quantity }} عدد</span><strong>{{ item.total_price|intcomma }} تومان</strong></div>
+        {% endfor %}
+      </div>
+      <div class="sana-order-total"><span>مبلغ نهایی</span><strong>{{ order.total_amount|intcomma }} تومان</strong></div>
+      <div style="margin-top:22px"><a class="sana-commerce-btn sana-commerce-btn--light" href="{% url 'products:list' %}">بازگشت به فروشگاه</a></div>
+    </div>
+  </div>
+</section>
+{% endblock %}
