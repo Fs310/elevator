@@ -1,87 +1,31 @@
 {% extends '_base.html' %}
-{% load static %}
-
-{% block title %}تماس با ما{% endblock %}
-
+{% block title %}تماس با سانا صنعت{% endblock %}
 {% block body %}
-    <section class="contact-hero">
-        <div class="container-fluid">
-            <div class="contact-hero-content">
-                <div class="contact-hero-text">
-                    <h1>تماس با ما</h1>
-                    <p>آماده پاسخگویی به سوالات شما هستیم</p>
-                </div>
-            </div>
+<section class="sana-content-page">
+  <div class="sana-content-container">
+    <nav class="sana-content-breadcrumb" aria-label="مسیر صفحه"><a href="{% url 'home:homes' %}">خانه</a><span>‹</span><span>تماس با ما</span></nav>
+    <div class="sana-contact-grid">
+      <section class="sana-contact-card">
+        <span class="sana-commerce-kicker">CONTACT</span><h1>با سانا صنعت در ارتباط باشید</h1>
+        <p>برای مشاوره پروژه، نوسازی، قرارداد سرویس و نگهداری یا خرید قطعات، اطلاعات خود را ارسال کنید.</p>
+        <form class="sana-contact-form">
+          <div><label for="name">نام و نام خانوادگی</label><input id="name" name="name" autocomplete="name"></div>
+          <div><label for="phone">شماره تماس</label><input id="phone" name="phone" type="tel" autocomplete="tel" dir="ltr"></div>
+          <div><label for="message">پیام</label><textarea id="message" name="message"></textarea></div>
+          <button type="submit"><i class="bi bi-send"></i> ارسال پیام</button>
+        </form>
+      </section>
+      <aside class="sana-contact-card">
+        <span class="sana-commerce-kicker">SANA SANAT</span><h2>اطلاعات تماس</h2>
+        <p>برای هماهنگی مستقیم با مجموعه از راه‌های زیر استفاده کنید.</p>
+        <div class="sana-contact-list">
+          <a class="sana-contact-item" href="tel:09353593735"><i class="bi bi-phone"></i><span><strong>موبایل</strong><span dir="ltr">۰۹۳۵۳۵۹۳۷۳۵</span></span></a>
+          <div class="sana-contact-item"><i class="bi bi-geo-alt"></i><span><strong>آدرس</strong><span>مشهد</span></span></div>
+          <a class="sana-contact-item" href="mailto:info@example.com"><i class="bi bi-envelope"></i><span><strong>ایمیل</strong><span>info@example.com</span></span></a>
+          <a class="sana-contact-item" href="{% url 'maintenance:visit_request' %}"><i class="bi bi-calendar-check"></i><span><strong>درخواست بازدید</strong><span>ثبت آنلاین درخواست و هماهنگی تماس</span></span></a>
         </div>
-    </section>
-
-    <nav class="site-breadcrumb" aria-label="مسیر صفحه">
-        <a href="{% url 'home:homes' %}">خانه</a>
-        <span aria-current="page">تماس با ما</span>
-    </nav>
-
-    <section class="contact-page">
-        <div class="contact-wrapper">
-            <section class="contact-form" aria-labelledby="contact-form-title">
-                <header class="contact-card-header">
-                    <h2 id="contact-form-title">ارسال پیام</h2>
-                    <p>سوال یا درخواست خود را برای ما ارسال کنید.</p>
-                </header>
-                <form>
-                    <div class="form-group">
-                        <label for="contact-name">نام و نام خانوادگی</label>
-                        <input id="contact-name" type="text" name="name" placeholder="نام و نام خانوادگی" autocomplete="name">
-                    </div>
-                    <div class="form-group">
-                        <label for="contact-phone">شماره تماس</label>
-                        <input id="contact-phone" type="tel" name="phone" placeholder="شماره تماس" autocomplete="tel" dir="ltr">
-                    </div>
-                    <div class="form-group">
-                        <label for="contact-message">پیام شما</label>
-                        <textarea id="contact-message" name="message" placeholder="پیام خود را بنویسید..."></textarea>
-                    </div>
-                    <button type="submit"><i class="bi bi-send" aria-hidden="true"></i> ارسال پیام</button>
-                </form>
-            </section>
-
-            <section class="contact-info" aria-labelledby="contact-info-title">
-                <header class="contact-card-header">
-                    <h2 id="contact-info-title">اطلاعات تماس</h2>
-                    <p>برای دریافت مشاوره و ثبت درخواست با ما در ارتباط باشید.</p>
-                </header>
-                <div class="info-list">
-                    <a class="info-box" href="tel:05112345678">
-                        <span class="info-icon"><i class="bi bi-telephone" aria-hidden="true"></i></span>
-                        <span class="info-content"><strong>تلفن ثابت</strong><span dir="ltr">051-12345678</span></span>
-                    </a>
-                    <a class="info-box" href="tel:09354393735">
-                        <span class="info-icon"><i class="bi bi-phone" aria-hidden="true"></i></span>
-                        <span class="info-content"><strong>شماره موبایل</strong><span dir="ltr">09354393735</span></span>
-                    </a>
-                    <div class="info-box">
-                        <span class="info-icon"><i class="bi bi-geo-alt" aria-hidden="true"></i></span>
-                        <span class="info-content"><strong>آدرس</strong><span>مشهد - بلوار جانباز</span></span>
-                    </div>
-                    <a class="info-box" href="mailto:info@example.com">
-                        <span class="info-icon"><i class="bi bi-envelope" aria-hidden="true"></i></span>
-                        <span class="info-content"><strong>ایمیل</strong><span>info@example.com</span></span>
-                    </a>
-                </div>
-            </section>
-        </div>
-    </section>
-
-    <section class="service-cta" aria-labelledby="cta-title">
-        <div class="cta-image">
-            <img src="{% static 'img/order.png' %}" alt="کارشناس آچارین" loading="lazy" decoding="async" width="250" height="250">
-        </div>
-        <div class="cta-content">
-            <h2 id="cta-title">همین حالا با ما تماس بگیرید</h2>
-            <p>با ما تماس بگیرید تا در سریع‌ترین زمان با شما ارتباط بگیریم.</p>
-            <div class="btn-box">
-                <a href="{% url 'home:homes' %}#request-form" class="form-btn"><i class="bi bi-chat-right-text-fill" aria-hidden="true"></i> ثبت درخواست تعمیر</a>
-                <a href="tel:09354393735" class="tel-btn" dir="ltr"><i class="bi bi-telephone-fill" aria-hidden="true"></i> 09354393735</a>
-            </div>
-        </div>
-    </section>
+      </aside>
+    </div>
+  </div>
+</section>
 {% endblock %}
