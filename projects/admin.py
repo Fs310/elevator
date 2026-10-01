@@ -10,11 +10,15 @@ class ProjectImageInline(admin.TabularInline):
 @admin.register(Project)
 class ProjectAdmin(admin.ModelAdmin):
     list_display = (
-        'title', 'client', 'project_type', 'is_own_project',
-        'completion_date', 'is_featured', 'is_active',
+        'title', 'client', 'project_type', 'elevator_type',
+        'elevator_count', 'completion_date', 'is_own_project',
+        'is_featured', 'is_active',
     )
-    list_filter = ('project_type', 'is_own_project', 'is_featured', 'is_active')
-    search_fields = ('title', 'location', 'client__Cname', 'client__tel')
+    list_filter = ('project_type', 'elevator_type', 'is_own_project', 'is_featured', 'is_active')
+    search_fields = (
+        'title', 'location', 'client__Cname', 'client__tel',
+        'elevator_type', 'drive_system', 'door_type',
+    )
     prepopulated_fields = {'slug': ('title',)}
     inlines = [ProjectImageInline]
 
