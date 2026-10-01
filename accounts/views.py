@@ -17,10 +17,6 @@ from .models import *
 User = get_user_model()
 
 
-class EmailToken(default_token_generator.__class__):
-    pass
-
-
 def user_registration(request):
     if request.method == 'POST':
         form = UserRegisterForm(request.POST)
