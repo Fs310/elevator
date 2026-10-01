@@ -27,5 +27,6 @@ urlpatterns = [
                   path('products/', include('products.urls', namespace='products')),
                   path('maintenance/', include('maintenance.urls', namespace='maintenance')),
                   path('projects/', include('projects.urls', namespace='projects')),
+                  path('elevator-packages/', include('elevator_packages.urls', namespace='elevator_packages')),
               ] + static(settings.STATIC_URL, document_root=settings.STATIC_ROOT) + static(settings.MEDIA_URL,
                                                                                            document_root=settings.MEDIA_ROOT)
