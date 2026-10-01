@@ -5,10 +5,10 @@
     <meta charset="UTF-8">
     <meta http-equiv="X-UA-Compatible" content="IE=edge">
     <meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no">
-    <meta name="keywords" content="تعمیر لوازم خانگی، تعمیرات لوازم خانگی، آچارین، مشهد">
+    <meta name="keywords" content="سانا صنعت، آسانسور، نصب آسانسور، سرویس و نگهداری آسانسور، فروش قطعات آسانسور، مشهد">
     <meta name="description"
-          content="آچارین؛ خدمات تخصصی تعمیر لوازم خانگی در مشهد و خراسان رضوی با اعزام سریع تعمیرکار و ضمانت خدمات.">
-    <meta name="author" content="آچارین">
+          content="سانا صنعت؛ طراحی، نصب، نوسازی، سرویس و نگهداری آسانسور و فروش آنلاین قطعات تخصصی آسانسور.">
+    <meta name="author" content="سانا صنعت">
     <link rel="stylesheet" type="text/css" href='{% static "css/bootstrap.rtl.min.css" %}'>
     <link rel="stylesheet" type="text/css" href='{% static "css/bootstrap-icons.css" %}'>
     <link rel="stylesheet" type="text/css" href='{% static "css/bootstrap-icons.min.css" %}'>
@@ -18,8 +18,9 @@
     <link href='{% static "css/projects.css" %}' rel="stylesheet">
     <link href='{% static "css/elevator-packages.css" %}' rel="stylesheet">
     <link href='{% static "css/visit-request.css" %}' rel="stylesheet">
+    <link href='{% static "css/elevator-home.css" %}' rel="stylesheet">
     <link rel="preconnect" href="https://fonts.gstatic.com">
-    <title>{% block title %}آچارین | تعمیر لوازم خانگی در مشهد{% endblock %}</title>
+    <title>{% block title %}سانا صنعت | طراحی، نصب و نگهداری آسانسور{% endblock %}</title>
 </head>
 <body>
 
@@ -27,10 +28,11 @@
     <header class="header_section">
         <div class="container-fluid">
             <nav class="navbar navbar-expand-lg custom_nav-container w-100" aria-label="منوی اصلی سایت">
-                <a class="navbar-brand" href="{% url 'home:homes' %}" title="آچارین | صفحه اصلی"
+                <a class="navbar-brand" href="{% url 'home:homes' %}" title="سانا صنعت | صفحه اصلی"
                    aria-label="بازگشت به صفحه اصلی">
-                    <img src="{% static 'img/logo.png' %}" alt="لوگوی آچارین">
+                    <img src="{% static 'img/sana-sanat-logo.svg' %}" alt="لوگوی سانا صنعت، شماره ثبت ۴۶۴۹۸">
                 </a>
+
                 <button class="navbar-toggler" type="button" data-bs-toggle="collapse"
                         data-bs-target="#navbarSupportedContent" aria-controls="navbarSupportedContent"
                         aria-expanded="false" aria-label="باز کردن منوی سایت">
@@ -38,15 +40,18 @@
                     <span class="s-2" aria-hidden="true"></span>
                     <span class="s-3" aria-hidden="true"></span>
                 </button>
+
                 <div class="collapse navbar-collapse nav-coll justify-content-center" id="navbarSupportedContent">
                     <ul class="navbar-nav">
                         <li class="nav-item"><a class="nav-link" href="{% url 'home:homes' %}">خانه</a></li>
-                        <li class="nav-item"><a class="nav-link" href="{% url 'home:services' %}">خدمات</a></li>
+                        <li class="nav-item"><a class="nav-link" href="{% url 'elevator_packages:list' %}">آسانسورها</a></li>
+                        <li class="nav-item"><a class="nav-link" href="{% url 'products:list' %}">فروش قطعات</a></li>
+                        <li class="nav-item"><a class="nav-link" href="{% url 'maintenance:visit_request' %}">سرویس و نگهداری</a></li>
                         <li class="nav-item"><a class="nav-link" href="{% url 'projects:list' %}">پروژه‌های اجراشده</a></li>
-                        <li class="nav-item"><a class="nav-link" href="{% url 'elevator_packages:list' %}">انواع آسانسور</a></li>
-                        <li class="nav-item"><a class="nav-link" href="{% url 'home:new' %}">مجله خبری</a></li>
+                        <li class="nav-item"><a class="nav-link" href="{% url 'home:new' %}">مجله تخصصی</a></li>
                         <li class="nav-item"><a class="nav-link" href="{% url 'home:about' %}">درباره ما</a></li>
                         <li class="nav-item"><a class="nav-link" href="{% url 'home:contact' %}">تماس با ما</a></li>
+
                         {% if user.is_staff %}
                             <li class="nav-item dropdown">
                                 <a class="nav-link dropdown-toggle" href="#" role="button" data-bs-toggle="dropdown"
@@ -54,16 +59,19 @@
                                 <ul class="dropdown-menu">
                                     <li class="admin-menu-item">
                                         <button type="button" class="dropdown-item admin-menu-toggle"
-                                                aria-expanded="false">مدیریت سایت <i class="bi bi-chevron-left"
-                                                                                     aria-hidden="true"></i></button>
+                                                aria-expanded="false">
+                                            مدیریت سایت
+                                            <i class="bi bi-chevron-left" aria-hidden="true"></i>
+                                        </button>
                                         <ul class="admin-submenu">
-                                            <li><a class="dropdown-item" href="{% url 'home:management_list' 'services' %}">خدمات</a></li>
+                                            <li><a class="dropdown-item" href="{% url 'admin:projects_project_changelist' %}">پروژه‌ها</a></li>
+                                            <li><a class="dropdown-item" href="{% url 'admin:elevator_packages_elevatorpackage_changelist' %}">انواع آسانسور</a></li>
+                                            <li><a class="dropdown-item" href="{% url 'admin:maintenance_visitrequest_changelist' %}">درخواست‌ها</a></li>
+                                            <li><a class="dropdown-item" href="{% url 'admin:maintenance_maintenancecontract_changelist' %}">قراردادهای نگهداری</a></li>
+                                            <li><a class="dropdown-item" href="{% url 'admin:products_product_changelist' %}">قطعات</a></li>
+                                            <li><a class="dropdown-item" href="{% url 'admin:products_order_changelist' %}">سفارش‌ها</a></li>
+                                            <li><a class="dropdown-item" href="{% url 'admin:billing_invoice_changelist' %}">فاکتورها</a></li>
                                             <li><a class="dropdown-item" href="{% url 'home:management_list' 'articles' %}">مقالات</a></li>
-                                            <li><a class="dropdown-item" href="{% url 'home:management_list' 'reviews' %}">نظرات</a></li>
-                                            <li><a class="dropdown-item" href="{% url 'home:management_list' 'service-requests' %}">درخواست‌های تعمیر</a></li>
-                                            <li><a class="dropdown-item" href="{% url 'home:management_list' 'clients' %}">مشتریان</a></li>
-                                            <li><a class="dropdown-item" href="{% url 'home:management_list' 'factors' %}">فاکتورها</a></li>
-                                            <li><a class="dropdown-item" href="{% url 'home:management_list' 'parts' %}">قطعات</a></li>
                                         </ul>
                                     </li>
                                     <li><a class="dropdown-item" href="{% url 'admin:index' %}">پنل مدیریت</a></li>
@@ -73,25 +81,33 @@
                         {% elif user.is_authenticated %}
                             <li class="nav-item dropdown">
                                 <a class="nav-link dropdown-toggle" href="#" role="button" data-bs-toggle="dropdown"
-                                   aria-expanded="false" aria-label="منوی کاربری">کاربر ({{ user.username }})</a>
+                                   aria-expanded="false" aria-label="منوی کاربری">حساب کاربری</a>
                                 <ul class="dropdown-menu">
                                     <li><a class="dropdown-item" href="{% url 'accounts:profile' %}">اطلاعات شخصی</a></li>
                                     <li><a class="dropdown-item" href="{% url 'accounts:history' %}">تاریخچه فاکتورها</a></li>
+                                    <li><a class="dropdown-item" href="{% url 'products:cart' %}">سبد خرید</a></li>
                                     <li><a class="dropdown-item" href="{% url 'accounts:logout_user' %}">خروج</a></li>
                                 </ul>
                             </li>
                         {% else %}
-                            <li class="nav-item"><a class="nav-link" href="{% url 'accounts:login' %}"
-                                                    aria-label="ورود یا ایجاد حساب کاربری">ورود / ایجاد حساب کاربری</a></li>
+                            <li class="nav-item">
+                                <a class="nav-link" href="{% url 'accounts:login' %}" aria-label="ورود یا ایجاد حساب کاربری">
+                                    ورود / ایجاد حساب
+                                </a>
+                            </li>
                         {% endif %}
                     </ul>
+
                     <div class="mobile-nav-footer d-lg-none">
-                        <a class="btn btn-warning w-100 text-white py-3" href="{% url 'maintenance:visit_request' %}"
-                           aria-label="درخواست بازدید و سرویس">درخواست بازدید و سرویس</a>
+                        <a class="btn btn-warning w-100 py-3" href="{% url 'maintenance:visit_request' %}"
+                           aria-label="درخواست بازدید و مشاوره">درخواست بازدید و مشاوره</a>
                     </div>
                 </div>
+
                 <div class="btn-box d-none d-lg-block">
-                    <a href="{% url 'maintenance:visit_request' %}" aria-label="درخواست بازدید و سرویس">درخواست بازدید و سرویس</a>
+                    <a href="{% url 'maintenance:visit_request' %}" aria-label="درخواست بازدید و مشاوره">
+                        درخواست بازدید و مشاوره
+                    </a>
                 </div>
             </nav>
         </div>
@@ -104,54 +120,55 @@
 <footer class="footer_section">
     <div class="container-fluid">
         <div class="footer-grid">
-            <section class="footer-titer information">
-                <h4>اطلاعات تماس</h4>
-                <address class="icons">
-                    <div class="icon"><i class="bi bi-phone" aria-hidden="true"></i><a href="tel:09123456789"
-                                                                                       aria-label="تماس با شماره 09123456789">09123456789</a></div>
-                    <div class="icon"><i class="bi bi-telephone" aria-hidden="true"></i><a href="tel:05131234567"
-                                                                                           aria-label="تماس با شماره 05131234567">0513-1234567</a></div>
-                    <div class="icon"><i class="bi bi-pin-map" aria-hidden="true"></i><a href="https://maps.google.com/"
-                                                                                         target="_blank" rel="noopener noreferrer"
-                                                                                         aria-label="نمایش آدرس روی نقشه">مشهد - بلوار جانباز</a></div>
-                    <div class="icon"><i class="bi bi-envelope-paper" aria-hidden="true"></i><a
-                            href="mailto:info@example.com" aria-label="ارسال ایمیل">info@example.com</a></div>
-                </address>
+            <section>
+                <a class="footer-brand" href="{% url 'home:homes' %}" aria-label="سانا صنعت">
+                    <img src="{% static 'img/sana-sanat-logo.svg' %}" alt="سانا صنعت">
+                    <span class="footer-brand__copy">طراحی، نصب، نوسازی و سرویس آسانسور؛ همراه با تأمین قطعات تخصصی و راهکارهای نگهداری.</span>
+                    <span class="footer-reg">شماره ثبت: ۴۶۴۹۸</span>
+                </a>
+                <div class="footer-socials" aria-label="شبکه‌های اجتماعی">
+                    <a href="#" aria-label="اینستاگرام سانا صنعت"><i class="bi bi-instagram"></i></a>
+                    <a href="#" aria-label="لینکدین سانا صنعت"><i class="bi bi-linkedin"></i></a>
+                    <a href="#" aria-label="تلگرام سانا صنعت"><i class="bi bi-telegram"></i></a>
+                    <a href="#" aria-label="واتساپ سانا صنعت"><i class="bi bi-whatsapp"></i></a>
+                </div>
             </section>
-            <nav class="footer-titer service" aria-label="خدمات">
+
+            <nav aria-label="خدمات">
                 <h4>خدمات</h4>
                 <ul>
-                    <li><a href="{% url 'home:services' %}">تعمیر یخچال و فریزر</a></li>
-                    <li><a href="{% url 'home:services' %}">تعمیر لباسشویی</a></li>
-                    <li><a href="{% url 'home:services' %}">تعمیر ظرفشویی</a></li>
-                    <li><a href="{% url 'home:services' %}">تعمیر کولر گازی</a></li>
-                    <li><a href="{% url 'home:services' %}">سایر خدمات</a></li>
+                    <li><a href="{% url 'elevator_packages:list' %}">طراحی و انتخاب آسانسور</a></li>
+                    <li><a href="{% url 'maintenance:visit_request' %}">سرویس و نگهداری</a></li>
+                    <li><a href="{% url 'maintenance:visit_request' %}">نوسازی آسانسور</a></li>
+                    <li><a href="{% url 'products:list' %}">فروش قطعات</a></li>
+                    <li><a href="{% url 'projects:list' %}">پروژه‌های اجراشده</a></li>
                 </ul>
             </nav>
-            <nav class="footer-titer menus" aria-label="دسترسی سریع">
+
+            <nav aria-label="دسترسی سریع">
                 <h4>دسترسی سریع</h4>
                 <ul>
                     <li><a href="{% url 'home:homes' %}">خانه</a></li>
-                    <li><a href="{% url 'home:services' %}">خدمات</a></li>
-                    <li><a href="{% url 'home:about' %}">درباره ما</a></li>
-                    <li><a href="{% url 'home:contact' %}">تماس با ما</a></li>
-                    <li><a href="{% url 'maintenance:visit_request' %}">درخواست بازدید و سرویس</a></li>
+                    <li><a href="{% url 'elevator_packages:list' %}">انواع آسانسور</a></li>
+                    <li><a href="{% url 'products:list' %}">فروشگاه قطعات</a></li>
+                    <li><a href="{% url 'home:new' %}">مجله تخصصی</a></li>
+                    <li><a href="{% url 'maintenance:visit_request' %}">درخواست بازدید و مشاوره</a></li>
                 </ul>
             </nav>
-            <section class="footer-titer social">
-                <h4>آچارین</h4>
-                <p>ارائه خدمات تخصصی تعمیر لوازم خانگی در خراسان رضوی با اعزام سریع تعمیرکار و ضمانت خدمات.</p>
-                <div class="social-box">
-                    <div class="box">
-                        <a href="#" aria-label="اینستاگرام آچارین"><i class="bi bi-instagram" aria-hidden="true"></i></a>
-                        <a href="#" aria-label="تلگرام آچارین"><i class="bi bi-telegram" aria-hidden="true"></i></a>
-                        <a href="#" aria-label="واتساپ آچارین"><i class="bi bi-whatsapp" aria-hidden="true"></i></a>
-                        <a href="#" aria-label="گوگل"><i class="bi bi-google" aria-hidden="true"></i></a>
-                    </div>
-                </div>
+
+            <section>
+                <h4>تماس با ما</h4>
+                <address class="footer_contact-list">
+                    <div class="icon"><i class="bi bi-phone"></i><a href="tel:09353593735">۰۹۳۵۳۵۹۳۷۳۵</a></div>
+                    <div class="icon"><i class="bi bi-pin-map"></i><span>مشهد</span></div>
+                    <div class="icon"><i class="bi bi-clock"></i><span>پاسخگویی و هماهنگی در ساعات کاری</span></div>
+                </address>
             </section>
         </div>
-        <div class="footer-bottom"><small>© تمامی حقوق این وب‌سایت برای آچارین محفوظ است.</small></div>
+
+        <div class="footer-bottom">
+            <small>© تمامی حقوق این وب‌سایت برای سانا صنعت محفوظ است.</small>
+        </div>
     </div>
 </footer>
 
@@ -169,6 +186,7 @@
                 toggle.setAttribute("aria-expanded", String(isOpen));
             });
         });
+
         document.addEventListener("click", (event) => {
             document.querySelectorAll(".admin-menu-item.is-open").forEach((item) => {
                 if (!item.contains(event.target)) {
