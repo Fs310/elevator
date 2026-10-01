@@ -44,7 +44,6 @@
                         <li class="nav-item"><a class="nav-link" href="{% url 'home:services' %}">خدمات</a></li>
                         <li class="nav-item"><a class="nav-link" href="{% url 'projects:list' %}">پروژه‌های اجراشده</a></li>
                         <li class="nav-item"><a class="nav-link" href="{% url 'elevator_packages:list' %}">انواع آسانسور</a></li>
-                        <li class="nav-item"><a class="nav-link" href="{% url 'maintenance:visit_request' %}">درخواست بازدید</a></li>
                         <li class="nav-item"><a class="nav-link" href="{% url 'home:new' %}">مجله خبری</a></li>
                         <li class="nav-item"><a class="nav-link" href="{% url 'home:about' %}">درباره ما</a></li>
                         <li class="nav-item"><a class="nav-link" href="{% url 'home:contact' %}">تماس با ما</a></li>
@@ -87,12 +86,12 @@
                         {% endif %}
                     </ul>
                     <div class="mobile-nav-footer d-lg-none">
-                        <a class="btn btn-warning w-100 text-white py-3" href="{% url 'home:homes' %}#request-form"
-                           aria-label="ثبت درخواست تعمیر">درخواست تعمیر</a>
+                        <a class="btn btn-warning w-100 text-white py-3" href="{% url 'maintenance:visit_request' %}"
+                           aria-label="درخواست بازدید و سرویس">درخواست بازدید و سرویس</a>
                     </div>
                 </div>
                 <div class="btn-box d-none d-lg-block">
-                    <a href="{% url 'home:homes' %}#request-form" aria-label="ثبت درخواست تعمیر">درخواست تعمیر</a>
+                    <a href="{% url 'maintenance:visit_request' %}" aria-label="درخواست بازدید و سرویس">درخواست بازدید و سرویس</a>
                 </div>
             </nav>
         </div>
