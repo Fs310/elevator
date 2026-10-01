@@ -1,6 +1,6 @@
-from django.urls import path, reverse_lazy
+from django.urls import path
+
 from . import views
-from django.contrib.auth import views as auth_views
 
 app_name = 'accounts'
 
@@ -13,7 +13,4 @@ urlpatterns = [
     path('activate/<uidb64>/<token>/', views.activate, name='activate'),
     path('password_reset/', views.custom_password_reset_request, name='password_rest'),
     path('reset/<uidb64>/<token>/', views.password_reset_confirm, name='password_reset_confirm'),
-    path("history/", views.history, name='history'),
-    path('detail_history/<int:id>', views.detail_history, name='detail_history'),
-    path('submit_review/<int:factor_id>/<int:service_id>', views.submit_review, name='submit_review'),
 ]
