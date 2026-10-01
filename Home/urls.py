@@ -1,5 +1,6 @@
 from django.urls import path
-from . import views, management_views
+
+from . import views
 
 app_name = 'home'
 
@@ -10,13 +11,6 @@ urlpatterns = [
     path('new', views.new, name='new'),
     path('detail_new/<str:slug>', views.detail_new, name='detail_new'),
     path('search', views.search_results, name='search_results'),
-    path('comments', views.comments, name='comments'),
     path('about', views.about, name='about'),
     path('contact', views.contact, name='contact'),
-
-    path('management/', management_views.management_dashboard, name='management_dashboard'),
-    path('management/<str:section>/', management_views.management_list, name='management_list'),
-    path('management/<str:section>/add/', management_views.management_form, name='management_create'),
-    path('management/<str:section>/<int:pk>/edit/', management_views.management_form, name='management_edit'),
-    path('management/<str:section>/<int:pk>/delete/', management_views.management_delete, name='management_delete'),
 ]
