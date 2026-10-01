@@ -1,0 +1,67 @@
+{% extends '_base.html' %}
+
+{% block title %}انواع آسانسور | پکیج‌های آسانسور{% endblock %}
+
+{% block body %}
+<section class="packages-page">
+    <div class="container-fluid">
+        <div class="packages-hero">
+            <span class="packages-eyebrow">انواع آسانسور</span>
+            <h1>راهکارهای متناسب با هر ساختمان</h1>
+            <p>با انواع آسانسور و ویژگی‌های هر سیستم آشنا شوید و برای انتخاب راهکار مناسب با کارشناسان ما مشورت کنید.</p>
+        </div>
+
+        {% if packages %}
+            <div class="packages-grid">
+                {% for package in packages %}
+                    <article class="package-card">
+                        <a href="{% url 'elevator_packages:detail' package.slug %}" class="package-card__link">
+                            <div class="package-card__media">
+                                {% if package.image %}
+                                    <img src="{{ package.image.url }}"
+                                         alt="{{ package.title }}"
+                                         loading="lazy"
+                                         decoding="async">
+                                {% else %}
+                                    <div class="package-card__placeholder" aria-hidden="true">
+                                        <i class="bi bi-arrow-up-square"></i>
+                                    </div>
+                                {% endif %}
+                            </div>
+
+                            <div class="package-card__body">
+                                <span class="package-card__type">{{ package.get_elevator_type_display }}</span>
+                                <h2>{{ package.title }}</h2>
+
+                                {% if package.short_description %}
+                                    <p>{{ package.short_description }}</p>
+                                {% endif %}
+
+                                <div class="package-card__specs">
+                                    {% if package.capacity %}
+                                        <span><strong>ظرفیت</strong>{{ package.capacity }}</span>
+                                    {% endif %}
+                                    {% if package.speed %}
+                                        <span><strong>سرعت</strong>{{ package.speed }}</span>
+                                    {% endif %}
+                                </div>
+
+                                <span class="package-card__more">
+                                    مشاهده مشخصات
+                                    <i class="bi bi-arrow-left" aria-hidden="true"></i>
+                                </span>
+                            </div>
+                        </a>
+                    </article>
+                {% endfor %}
+            </div>
+        {% else %}
+            <div class="packages-empty">
+                <i class="bi bi-arrow-up-square" aria-hidden="true"></i>
+                <h2>پکیجی برای نمایش ثبت نشده است.</h2>
+                <p>به‌زودی انواع آسانسور در این بخش معرفی می‌شوند.</p>
+            </div>
+        {% endif %}
+    </div>
+</section>
+{% endblock %}
