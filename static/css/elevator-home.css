@@ -411,16 +411,7 @@ body {
     background: #fff;
     border: 1px solid var(--sana-line);
     border-radius: var(--sana-radius);
-    text-decoration: none;
     box-shadow: 0 10px 30px rgba(9,15,22,.035);
-    transition: transform .25s ease, box-shadow .25s ease, border-color .25s ease;
-}
-
-.sana-solution-card:hover {
-    transform: translateY(-5px);
-    color: inherit;
-    border-color: rgba(245,196,0,.65);
-    box-shadow: var(--sana-shadow);
 }
 
 .sana-solution-card__icon {
@@ -448,16 +439,6 @@ body {
     line-height: 1.9;
 }
 
-.sana-solution-card__arrow {
-    position: absolute;
-    left: 22px;
-    bottom: 20px;
-    color: var(--sana-ink);
-}
-
-.sana-solution-card:hover .sana-solution-card__arrow {
-    color: var(--sana-yellow);
-}
 
 .sana-showroom {
     position: relative;
