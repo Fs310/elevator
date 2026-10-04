@@ -113,26 +113,39 @@
         <div class="sana-container">
             <div class="sana-section-heading">
                 <div class="sana-section-heading__copy">
-                    <span class="sana-kicker">ELEVATOR TYPES</span>
-                    <h2 id="showroom-title">انواع آسانسور بر اساس کاربری</h2>
-                    <p>هر کاربری، نیاز فنی و معماری متفاوتی دارد. در ادامه با رایج‌ترین راهکارهای آسانسور آشنا شوید.</p>
+                    <span class="sana-kicker">ELEVATOR SHOWROOM</span>
+                    <h2 id="showroom-title">نمایشگاه آسانسورها</h2>
+                    <p>راهکارهای آسانسور را بر اساس کاربری ببینید و با گزینه‌ای متناسب با ساختمان و نیاز پروژه آشنا شوید.</p>
                 </div>
-                <a class="sana-section-heading__link" href="{% url 'elevator_packages:list' %}">مشاهده نمایشگاه</a>
+                <a class="sana-section-heading__link" href="{% url 'elevator_packages:list' %}">مشاهده همه انواع آسانسور</a>
             </div>
 
-            <div class="sana-usage-grid">
-                {% for elevator in usage_elevators %}
-                    <article class="sana-usage-card">
-                        <div class="sana-usage-card__top">
-                            <span class="sana-usage-card__icon" aria-hidden="true">
-                                <i class="bi {{ elevator.icon }}"></i>
-                            </span>
-                            <span class="sana-usage-card__number">0{{ forloop.counter }}</span>
-                        </div>
-                        <h3>{{ elevator.title }}</h3>
-                        <p>{{ elevator.description }}</p>
-                    </article>
-                {% endfor %}
+            <div class="sana-showroom__inner">
+                <div class="sana-showroom__visual">
+                    <img src="{% static 'img/Golden Hour Glass Elevator Atrium.png' %}"
+                         alt="آسانسور شیشه‌ای در یک فضای معماری مدرن"
+                         loading="lazy"
+                         decoding="async">
+                    <div class="sana-showroom__visual-caption">
+                        <span>SHOWROOM</span>
+                        <strong>طراحی، کاربری و تجربه</strong>
+                    </div>
+                </div>
+
+                <div class="sana-showroom__types">
+                    {% for elevator in usage_elevators %}
+                        <article class="sana-showroom__type">
+                            <div class="sana-showroom__type-head">
+                                <span class="sana-showroom__type-icon" aria-hidden="true">
+                                    <i class="bi {{ elevator.icon }}"></i>
+                                </span>
+                                <span class="sana-showroom__type-number">0{{ forloop.counter }}</span>
+                            </div>
+                            <h3>{{ elevator.title }}</h3>
+                            <p>{{ elevator.description }}</p>
+                        </article>
+                    {% endfor %}
+                </div>
             </div>
         </div>
     </section>
