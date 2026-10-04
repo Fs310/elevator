@@ -683,6 +683,7 @@ body {
     bottom: 17px;
     z-index: 3;
     display: flex;
+    flex-direction: row-reverse;
     gap: 7px;
 }
 
