@@ -110,42 +110,79 @@
     </section>
 
     <section class="sana-section sana-showroom" aria-labelledby="showroom-title">
-        <div class="sana-container">
-            <div class="sana-section-heading">
-                <div class="sana-section-heading__copy">
-                    <span class="sana-kicker">ELEVATOR SHOWROOM</span>
-                    <h2 id="showroom-title">نمایشگاه آسانسورها</h2>
-                    <p>راهکارهای آسانسور را بر اساس کاربری ببینید و با گزینه‌ای متناسب با ساختمان و نیاز پروژه آشنا شوید.</p>
-                </div>
-                <a class="sana-section-heading__link" href="{% url 'elevator_packages:list' %}">مشاهده همه انواع آسانسور</a>
-            </div>
+        <div class="sana-showroom__frame">
+            <aside class="sana-showroom__nav">
+                <span class="sana-kicker">ELEVATOR SHOWROOM</span>
+                <h2 id="showroom-title">نمایشگاه انواع آسانسور</h2>
+                <p>ترکیبی از طراحی، تکنولوژی و تجربه؛ برای آشنایی با راهکارهای مناسب هر کاربری.</p>
 
-            <div class="sana-showroom__inner">
-                <div class="sana-showroom__visual">
-                    <img src="{% static 'img/Golden Hour Glass Elevator Atrium.png' %}"
-                         alt="آسانسور شیشه‌ای در یک فضای معماری مدرن"
-                         loading="lazy"
-                         decoding="async">
-                    <div class="sana-showroom__visual-caption">
-                        <span>SHOWROOM</span>
-                        <strong>طراحی، کاربری و تجربه</strong>
-                    </div>
-                </div>
+                <a class="sana-showroom__all" href="{% url 'elevator_packages:list' %}">
+                    مشاهده همه انواع آسانسور
+                    <i class="bi bi-arrow-left" aria-hidden="true"></i>
+                </a>
 
-                <div class="sana-showroom__types">
-                    {% for elevator in usage_elevators %}
-                        <article class="sana-showroom__type">
-                            <div class="sana-showroom__type-head">
-                                <span class="sana-showroom__type-icon" aria-hidden="true">
-                                    <i class="bi {{ elevator.icon }}"></i>
-                                </span>
-                                <span class="sana-showroom__type-number">0{{ forloop.counter }}</span>
-                            </div>
-                            <h3>{{ elevator.title }}</h3>
-                            <p>{{ elevator.description }}</p>
-                        </article>
+                <div class="sana-showroom__menu" role="tablist" aria-label="انتخاب نوع آسانسور">
+                    {% for item in showroom_items %}
+                        <button
+                            type="button"
+                            class="sana-showroom__menu-item{% if forloop.first %} is-active{% endif %}"
+                            data-showroom-index="{{ forloop.counter0 }}"
+                            role="tab"
+                            aria-selected="{% if forloop.first %}true{% else %}false{% endif %}">
+                            <i class="bi {{ item.icon }}" aria-hidden="true"></i>
+                            <span>{{ item.nav_title }}</span>
+                        </button>
                     {% endfor %}
                 </div>
+            </aside>
+
+            <div class="sana-showroom__visual" aria-live="polite">
+                {% for item in showroom_items %}
+                    <div class="sana-showroom__slide{% if forloop.first %} is-active{% endif %}"
+                         data-showroom-slide="{{ forloop.counter0 }}"
+                         aria-hidden="{% if forloop.first %}false{% else %}true{% endif %}">
+                        <img src="{% static item.image %}"
+                             alt="{{ item.title }}"
+                             loading="{% if forloop.first %}eager{% else %}lazy{% endif %}"
+                             decoding="async">
+                    </div>
+                {% endfor %}
+
+                <div class="sana-showroom__counter">
+                    <span class="sana-showroom__current">01</span>
+                    <span>/</span>
+                    <span>{{ showroom_items|length|stringformat:"02d" }}</span>
+                </div>
+
+                <div class="sana-showroom__arrows">
+                    <button type="button" class="sana-showroom__arrow" data-showroom-prev aria-label="مورد قبلی">
+                        <i class="bi bi-arrow-right"></i>
+                    </button>
+                    <button type="button" class="sana-showroom__arrow" data-showroom-next aria-label="مورد بعدی">
+                        <i class="bi bi-arrow-left"></i>
+                    </button>
+                </div>
+            </div>
+
+            <div class="sana-showroom__detail">
+                {% for item in showroom_items %}
+                    <article class="sana-showroom__panel{% if forloop.first %} is-active{% endif %}"
+                             data-showroom-panel="{{ forloop.counter0 }}"
+                             aria-hidden="{% if forloop.first %}false{% else %}true{% endif %}">
+                        <span class="sana-showroom__panel-kicker">راهکار سانا صنعت</span>
+                        <h3>{{ item.title }}</h3>
+                        <p>{{ item.description }}</p>
+
+                        <div class="sana-showroom__features">
+                            {% for feature in item.features %}
+                                <div class="sana-showroom__feature">
+                                    <i class="bi bi-check2" aria-hidden="true"></i>
+                                    <span>{{ feature }}</span>
+                                </div>
+                            {% endfor %}
+                        </div>
+                    </article>
+                {% endfor %}
             </div>
         </div>
     </section>
@@ -299,4 +336,8 @@
     </section>
 
 </main>
+{% block script %}
+<script src="{% static 'js/elevator-showroom.js' %}"></script>
+{% endblock %}
+
 {% endblock %}
