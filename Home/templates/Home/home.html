@@ -113,65 +113,27 @@
         <div class="sana-container">
             <div class="sana-section-heading">
                 <div class="sana-section-heading__copy">
-                    <span class="sana-kicker">ELEVATOR SHOWROOM</span>
-                    <h2 id="showroom-title">نمایشگاه انواع آسانسور</h2>
-                    <p>ترکیبی از طراحی، فناوری و جزئیات فنی؛ برای انتخاب راهکاری که با معماری پروژه شما هماهنگ باشد.</p>
+                    <span class="sana-kicker">ELEVATOR TYPES</span>
+                    <h2 id="showroom-title">انواع آسانسور بر اساس کاربری</h2>
+                    <p>هر کاربری، نیاز فنی و معماری متفاوتی دارد. در ادامه با رایج‌ترین راهکارهای آسانسور آشنا شوید.</p>
                 </div>
-                <a class="sana-section-heading__link" href="{% url 'elevator_packages:list' %}">مشاهده همه انواع آسانسور</a>
+                <a class="sana-section-heading__link" href="{% url 'elevator_packages:list' %}">مشاهده نمایشگاه</a>
             </div>
 
-            {% if packages %}
-                {% with featured=packages.0 %}
-                    <div class="sana-showroom__featured">
-                        <div class="sana-showroom__visual {% if not featured.image %}sana-showroom__visual--fallback{% endif %}">
-                            {% if featured.image %}
-                                <img src="{{ featured.image.url }}" alt="{{ featured.title }}" loading="lazy" decoding="async">
-                            {% endif %}
+            <div class="sana-usage-grid">
+                {% for elevator in usage_elevators %}
+                    <article class="sana-usage-card">
+                        <div class="sana-usage-card__top">
+                            <span class="sana-usage-card__icon" aria-hidden="true">
+                                <i class="bi {{ elevator.icon }}"></i>
+                            </span>
+                            <span class="sana-usage-card__number">0{{ forloop.counter }}</span>
                         </div>
-
-                        <div class="sana-showroom__copy">
-                            <small>{{ featured.get_elevator_type_display }}</small>
-                            <h3>{{ featured.title }}</h3>
-                            <p>{{ featured.short_description|default:"راهکاری متناسب با طراحی، ابعاد و کاربری ساختمان شما." }}</p>
-
-                            <div class="sana-spec-list">
-                                {% if featured.capacity %}
-                                    <div><span>ظرفیت</span><strong>{{ featured.capacity }}</strong></div>
-                                {% endif %}
-                                {% if featured.speed %}
-                                    <div><span>سرعت</span><strong>{{ featured.speed }}</strong></div>
-                                {% endif %}
-                                {% if featured.drive_system %}
-                                    <div><span>سیستم محرکه</span><strong>{{ featured.drive_system }}</strong></div>
-                                {% endif %}
-                                {% if featured.suitable_for %}
-                                    <div><span>مناسب برای</span><strong>{{ featured.suitable_for }}</strong></div>
-                                {% endif %}
-                            </div>
-
-                            <div class="sana-actions">
-                                <a class="sana-btn sana-btn--primary" href="{% url 'elevator_packages:detail' featured.slug %}">
-                                    مشاهده جزئیات
-                                    <i class="bi bi-arrow-left"></i>
-                                </a>
-                                <a class="sana-btn sana-btn--ghost" href="{% url 'maintenance:visit_request' %}">
-                                    درخواست مشاوره
-                                </a>
-                            </div>
-                        </div>
-                    </div>
-
-                    <nav class="sana-showroom__tabs" aria-label="انواع آسانسور">
-                        {% for package in packages %}
-                            <a href="{% url 'elevator_packages:detail' package.slug %}">
-                                {{ package.get_elevator_type_display }}
-                            </a>
-                        {% endfor %}
-                    </nav>
-                {% endwith %}
-            {% else %}
-                <div class="sana-empty">انواع آسانسور به‌زودی در نمایشگاه آنلاین سانا صنعت اضافه می‌شوند.</div>
-            {% endif %}
+                        <h3>{{ elevator.title }}</h3>
+                        <p>{{ elevator.description }}</p>
+                    </article>
+                {% endfor %}
+            </div>
         </div>
     </section>
 
