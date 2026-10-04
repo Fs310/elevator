@@ -29,8 +29,48 @@ def home(request):
         is_published=True
     ).order_by('-sub_update_date')[:3]
 
+    usage_elevators = [
+        {
+            'key': 'passenger',
+            'title': 'آسانسور مسافربر',
+            'description': 'برای جابه‌جایی روزمره افراد در ساختمان‌های مسکونی، اداری و تجاری.',
+            'icon': 'bi-people',
+        },
+        {
+            'key': 'home',
+            'title': 'آسانسور خانگی',
+            'description': 'راهکاری مناسب برای خانه‌ها و ساختمان‌هایی با محدودیت فضا یا نبود آسانسور.',
+            'icon': 'bi-house',
+        },
+        {
+            'key': 'car',
+            'title': 'آسانسور خودروبر',
+            'description': 'برای انتقال خودرو میان طبقات در پارکینگ‌ها و ساختمان‌های دارای محدودیت فضا.',
+            'icon': 'bi-car-front',
+        },
+        {
+            'key': 'hospital',
+            'title': 'آسانسور بیمارستانی',
+            'description': 'برای جابه‌جایی تخت، بیمار و تجهیزات در مراکز درمانی با نیازهای خاص.',
+            'icon': 'bi-heart-pulse',
+        },
+        {
+            'key': 'freight',
+            'title': 'آسانسور حمل بار',
+            'description': 'برای جابه‌جایی ایمن و منظم کالا، تجهیزات و بار در ساختمان‌های مختلف.',
+            'icon': 'bi-box-seam',
+        },
+        {
+            'key': 'industrial',
+            'title': 'آسانسور صنعتی',
+            'description': 'برای محیط‌های صنعتی و پروژه‌هایی که ظرفیت، دوام و شرایط کاری ویژه اهمیت دارد.',
+            'icon': 'bi-buildings',
+        },
+    ]
+
     return render(request, 'Home/home.html', {
         'packages': packages,
+        'usage_elevators': usage_elevators,
         'parts': parts,
         'projects': projects,
         'news': news,
