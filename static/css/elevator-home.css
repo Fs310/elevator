@@ -234,6 +234,7 @@ body {
     min-height: 660px;
     display: flex;
     align-items: center;
+    direction: ltr;
 }
 
 .sana-hero__copy {
@@ -329,14 +330,15 @@ body {
 
 .sana-hero__scroll {
     position: absolute;
-    bottom: 30px;
+    bottom: 26px;
     right: 50%;
     z-index: 3;
     transform: translateX(50%);
-    color: rgba(255,255,255,.72);
+    color: rgba(255, 255, 255, .55);
     writing-mode: vertical-rl;
-    font-size: 11px;
-    letter-spacing: .14em;
+    font-size: 9px;
+    font-weight: 500;
+    letter-spacing: .18em;
     text-transform: uppercase;
 }
 
@@ -355,41 +357,55 @@ body {
 }
 
 .sana-trust__item {
-    min-height: 112px;
+     min-height: 112px;
     padding: 22px 24px;
     display: flex;
+    flex-direction: column;
     align-items: center;
-    gap: 16px;
+    justify-content: center!important; /* وسط‌چین افقی */
+    gap: 10px;
     color: #fff;
     border-inline-start: 1px solid rgba(255,255,255,.08);
+    text-align: center;
+    box-sizing: border-box;
 }
 
 .sana-trust__item:first-child {
     border-inline-start: 0;
 }
-
+.sana-trust__item > div {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+}
 .sana-trust__icon {
     width: 48px;
     height: 48px;
     flex: 0 0 auto;
-    display: grid;
     place-items: center;
     border: 1px solid rgba(245,196,0,.35);
     border-radius: 15px;
-    color: var(--sana-yellow);
-    font-size: 21px;
+    color: var(--sana-yellow)!important;
+    font-size: 21px!important;
+    display: flex!important;
+    justify-content: center;
+    align-items: center;
 }
 
 .sana-trust__item strong {
     display: block;
     font-size: 15px;
+    text-align: center;
 }
 
 .sana-trust__item span {
     display: block;
-    margin-top: 4px;
+    margin-top: 0;
     color: rgba(255,255,255,.55);
     font-size: 12px;
+    text-align: center;
 }
 
 .sana-solutions {

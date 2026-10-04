@@ -10,11 +10,8 @@
 
     <section class="sana-hero" aria-labelledby="hero-title">
         <div class="sana-hero__media" aria-hidden="true">
-            {% if projects.0.main_image %}
-                <img src="{{ projects.0.main_image.url }}" alt="" fetchpriority="high" decoding="async">
-            {% else %}
-                <div class="sana-hero__fallback"></div>
-            {% endif %}
+                <img src="{% static 'img/Golden Skyline Elevator Terrace.png' %}" alt="" fetchpriority="high" decoding="async">
+{#                <div class="sana-hero__fallback"></div>#}
         </div>
 
         <div class="sana-container sana-hero__content">
@@ -78,7 +75,7 @@
         <div class="sana-container">
             <div class="sana-section-heading">
                 <div class="sana-section-heading__copy">
-                    <span class="sana-kicker">راهکارهای ما</span>
+                    <span class="sana-kicker">خدمات ما</span>
                     <h2 id="solutions-title">از ایده تا بهره‌برداری، کنار شما هستیم.</h2>
                     <p>ساختار خدمات سانا صنعت بر اساس نیاز واقعی پروژه‌های آسانسور طراحی شده است.</p>
                 </div>
