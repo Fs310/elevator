@@ -516,145 +516,73 @@ body {
     color: #fff;
 }
 
-.sana-showroom__featured {
-    min-height: 500px;
+.sana-usage-grid {
     display: grid;
-    grid-template-columns: 1.15fr .85fr;
-    overflow: hidden;
-    background: #0b1117;
-    border: 1px solid rgba(255,255,255,.08);
-    box-shadow: 0 22px 60px rgba(0,0,0,.26);
+    grid-template-columns: repeat(3, 1fr);
+    gap: 14px;
 }
 
-.sana-showroom__visual {
+.sana-usage-card {
+    min-height: 220px;
+    padding: 26px 24px 24px;
     position: relative;
-    min-height: 500px;
+    display: flex;
+    flex-direction: column;
+    background: rgba(255,255,255,.045);
+    border: 1px solid rgba(255,255,255,.1);
+    border-radius: 12px;
     overflow: hidden;
-    background:
-        radial-gradient(circle at 50% 45%, rgba(245,196,0,.22), transparent 29%),
-        linear-gradient(160deg, #25394b, #0b1117 62%);
 }
 
-.sana-showroom__visual img {
-    width: 100%;
-    height: 100%;
-    display: block;
-    object-fit: cover;
-}
-
-.sana-showroom__visual::after {
+.sana-usage-card::before {
     content: "";
     position: absolute;
-    inset: 0;
-    background: linear-gradient(90deg, transparent 55%, rgba(5,8,12,.55));
+    top: 0;
+    right: 0;
+    width: 72px;
+    height: 3px;
+    background: var(--sana-yellow);
 }
 
-.sana-showroom__visual--fallback::before {
-    content: "SANA";
-    position: absolute;
-    left: 8%;
-    bottom: 8%;
-    font-size: clamp(74px, 10vw, 170px);
-    line-height: .8;
-    color: rgba(255,255,255,.07);
+.sana-usage-card__top {
+    display: flex;
+    align-items: flex-start;
+    justify-content: space-between;
+    gap: 18px;
+}
+
+.sana-usage-card__icon {
+    width: 48px;
+    height: 48px;
+    display: grid;
+    place-items: center;
+    border: 1px solid rgba(245,196,0,.35);
+    border-radius: 10px;
+    color: var(--sana-yellow);
+    font-size: 22px;
+}
+
+.sana-usage-card__number {
+    color: rgba(255,255,255,.18);
+    font-size: 34px;
+    line-height: 1;
     font-weight: 900;
     letter-spacing: -.06em;
 }
 
-.sana-showroom__copy {
-    padding: 54px 46px;
-    display: flex;
-    flex-direction: column;
-    justify-content: center;
+.sana-usage-card h3 {
+    margin: 28px 0 0;
+    color: #fff;
+    font-size: 19px;
+    line-height: 1.55;
 }
 
-.sana-showroom__copy small {
-    color: var(--sana-yellow);
-    font-size: 11px;
-    letter-spacing: .18em;
-    text-transform: uppercase;
-    font-weight: 800;
-}
-
-.sana-showroom__copy h3 {
-    margin: 12px 0 0;
-    font-size: clamp(30px, 4vw, 52px);
-    line-height: 1.1;
-}
-
-.sana-showroom__copy p {
-    margin: 16px 0 0;
-    color: rgba(255,255,255,.65);
-    font-size: 14px;
-    line-height: 2;
-}
-
-.sana-spec-list {
-    display: grid;
-    grid-template-columns: repeat(2, 1fr);
-    margin-top: 30px;
-    border-top: 1px solid rgba(255,255,255,.1);
-    border-bottom: 1px solid rgba(255,255,255,.1);
-}
-
-.sana-spec-list div {
-    padding: 13px 0;
-    border-bottom: 1px solid rgba(255,255,255,.07);
-}
-
-.sana-spec-list div:nth-child(odd) {
-    border-inline-end: 1px solid rgba(255,255,255,.07);
-    padding-inline-end: 18px;
-}
-
-.sana-spec-list div:nth-child(even) {
-    padding-inline-start: 18px;
-}
-
-.sana-spec-list div:nth-last-child(-n+2) {
-    border-bottom: 0;
-}
-
-.sana-spec-list span {
-    display: block;
-    color: rgba(255,255,255,.42);
-    font-size: 11px;
-}
-
-.sana-spec-list strong {
-    display: block;
-    margin-top: 2px;
+.sana-usage-card p {
+    margin: 9px 0 0;
+    max-width: 360px;
+    color: rgba(255,255,255,.62);
     font-size: 13px;
-}
-
-.sana-showroom__tabs {
-    display: flex;
-    gap: 9px;
-    overflow-x: auto;
-    padding-top: 18px;
-    scrollbar-width: none;
-}
-
-.sana-showroom__tabs::-webkit-scrollbar {
-    display: none;
-}
-
-.sana-showroom__tabs a {
-    min-width: 125px;
-    padding: 12px 14px;
-    border: 1px solid rgba(255,255,255,.13);
-    border-radius: 14px;
-    color: rgba(255,255,255,.7);
-    text-decoration: none;
-    text-align: center;
-    background: rgba(255,255,255,.03);
-}
-
-.sana-showroom__tabs a:first-child,
-.sana-showroom__tabs a:hover {
-    color: var(--sana-yellow);
-    border-color: rgba(245,196,0,.55);
-    background: rgba(245,196,0,.08);
+    line-height: 2;
 }
 
 .sana-parts {
