@@ -1,4 +1,5 @@
 from django.db import migrations, models
+from django.utils.text import slugify
 import django.db.models.deletion
 
 
@@ -148,27 +149,46 @@ CATEGORY_TREE = {
 def seed_categories(apps, schema_editor):
     ProductCategory = apps.get_model("products", "ProductCategory")
 
-    for parent_name, children in CATEGORY_TREE.items():
-        parent, _ = ProductCategory.objects.get_or_create(
-            name=parent_name,
-            defaults={"is_active": True},
-        )
-        for child_name, grand_children in children.items():
-            child, _ = ProductCategory.objects.get_or_create(
-                name=child_name,
-                defaults={"is_active": True},
+    def unique_slug(name, current_id=None):
+        base = slugify(name, allow_unicode=True) or "category"
+        candidate = base
+        suffix = 2
+        while ProductCategory.objects.filter(slug=candidate).exclude(pk=current_id).exists():
+            candidate = f"{base}-{suffix}"
+            suffix += 1
+        return candidate
+
+    def get_or_create_category(name, parent=None):
+        category = ProductCategory.objects.filter(name=name).first()
+
+        if category is None:
+            category = ProductCategory.objects.create(
+                name=name,
+                slug=unique_slug(name),
+                is_active=True,
+                parent_id=parent.id if parent else None,
             )
-            if child.parent_id != parent.id:
-                child.parent = parent
-                child.save(update_fields=["parent"])
+        else:
+            updates = []
+            if not category.slug:
+                category.slug = unique_slug(name, category.id)
+                updates.append("slug")
+            if category.parent_id != (parent.id if parent else None):
+                category.parent_id = parent.id if parent else None
+                updates.append("parent")
+            if updates:
+                category.save(update_fields=updates)
+
+        return category
+
+    for parent_name, children in CATEGORY_TREE.items():
+        parent = get_or_create_category(parent_name)
+
+        for child_name, grand_children in children.items():
+            child = get_or_create_category(child_name, parent)
+
             for grand_child_name in grand_children:
-                grand_child, _ = ProductCategory.objects.get_or_create(
-                    name=grand_child_name,
-                    defaults={"is_active": True},
-                )
-                if grand_child.parent_id != child.id:
-                    grand_child.parent = child
-                    grand_child.save(update_fields=["parent"])
+                get_or_create_category(grand_child_name, child)
 
 
 def unseed_categories(apps, schema_editor):
