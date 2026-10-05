@@ -4,17 +4,17 @@ from django.db import migrations, models
 def mark_home_categories(apps, schema_editor):
     ProductCategory = apps.get_model('products', 'ProductCategory')
 
-    home_slugs = [
-        'mechanical',
-        'motor',
-        'rail',
-        'door',
-        'cabin',
-        'control-panel',
+    home_names = [
+        'مکانیکال آسانسور',
+        'موتور آسانسور',
+        'ریل آسانسور',
+        'درب آسانسور',
+        'کابین آسانسور',
+        'تابلو آسانسور',
     ]
 
     ProductCategory.objects.filter(parent__isnull=True).update(is_featured=False)
-    ProductCategory.objects.filter(slug__in=home_slugs, parent__isnull=True).update(
+    ProductCategory.objects.filter(name__in=home_names, parent__isnull=True).update(
         is_featured=True
     )
 
