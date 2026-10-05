@@ -15,7 +15,9 @@
 
         <div class="package-detail-hero">
             <div class="package-detail-hero__content">
-                <span class="packages-eyebrow">{{ package.get_elevator_type_display }}</span>
+                {% if package.usage_category %}
+                    <span class="packages-eyebrow">{{ package.usage_category.title }}</span>
+                {% endif %}
                 <h1>{{ package.title }}</h1>
 
                 {% if package.short_description %}
@@ -70,7 +72,8 @@
             <aside class="package-spec-panel">
                 <h2>مشخصات</h2>
                 <dl>
-                    <div><dt>نوع</dt><dd>{{ package.get_elevator_type_display }}</dd></div>
+                    {% if package.usage_category %}<div><dt>کاربری</dt><dd>{{ package.usage_category.title }}</dd></div>{% endif %}
+                    {% if package.system_category %}<div><dt>سیستم</dt><dd>{{ package.system_category.title }}</dd></div>{% endif %}
                     {% if package.capacity %}<div><dt>ظرفیت</dt><dd>{{ package.capacity }}</dd></div>{% endif %}
                     {% if package.speed %}<div><dt>سرعت</dt><dd>{{ package.speed }}</dd></div>{% endif %}
                     {% if package.drive_system %}<div><dt>سیستم محرکه</dt><dd>{{ package.drive_system }}</dd></div>{% endif %}
