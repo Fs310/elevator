@@ -30,7 +30,9 @@
                             </div>
 
                             <div class="package-card__body">
-                                <span class="package-card__type">{{ package.get_elevator_type_display }}</span>
+                                {% if package.usage_category %}
+                                    <span class="package-card__type">{{ package.usage_category.title }}</span>
+                                {% endif %}
                                 <h2>{{ package.title }}</h2>
 
                                 {% if package.short_description %}
@@ -38,6 +40,9 @@
                                 {% endif %}
 
                                 <div class="package-card__specs">
+                                    {% if package.system_category %}
+                                        <span><strong>سیستم</strong>{{ package.system_category.title }}</span>
+                                    {% endif %}
                                     {% if package.capacity %}
                                         <span><strong>ظرفیت</strong>{{ package.capacity }}</span>
                                     {% endif %}
