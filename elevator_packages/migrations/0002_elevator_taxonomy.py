@@ -220,38 +220,40 @@ def seed_elevator_taxonomy(apps, schema_editor):
 
     category_map = {}
 
-    for data in usage_categories + system_categories:
-        parent = None
-        if data.get('parent'):
-            parent = category_map[data['parent']]
+    for category_rows, category_type in (
+        (usage_categories, 'usage'),
+        (system_categories, 'system'),
+    ):
+        for data in category_rows:
+            parent = None
+            if data.get('parent'):
+                parent = category_map[data['parent']]
 
-        category, _ = ElevatorCategory.objects.update_or_create(
-            slug=data['slug'],
-            defaults={
-                'category_type': 'usage' if 'parent' not in data or data['slug'] in {
-                    'home', 'passenger', 'hospital', 'freight', 'car', 'industrial'
-                } else 'system',
-                'title': data['title'],
-                'parent': parent,
-                'short_description': data['short_description'],
-                'description': data['description'],
-                'icon': data['icon'],
-                'is_featured': data.get('is_featured', False),
-                'is_active': True,
-                'sort_order': data['sort_order'],
-            },
-        )
-        category_map[data['slug']] = category
-
-        ElevatorCategoryFeature.objects.filter(category=category).delete()
-        for index, (title, value) in enumerate(data.get('features', []), start=1):
-            ElevatorCategoryFeature.objects.create(
-                category=category,
-                title=title,
-                value=value,
-                sort_order=index,
-                is_active=True,
+            category, _ = ElevatorCategory.objects.update_or_create(
+                slug=data['slug'],
+                defaults={
+                    'category_type': category_type,
+                    'title': data['title'],
+                    'parent': parent,
+                    'short_description': data['short_description'],
+                    'description': data['description'],
+                    'icon': data['icon'],
+                    'is_featured': data.get('is_featured', False),
+                    'is_active': True,
+                    'sort_order': data['sort_order'],
+                },
             )
+            category_map[data['slug']] = category
+
+            ElevatorCategoryFeature.objects.filter(category=category).delete()
+            for index, (title, value) in enumerate(data.get('features', []), start=1):
+                ElevatorCategoryFeature.objects.create(
+                    category=category,
+                    title=title,
+                    value=value,
+                    sort_order=index,
+                    is_active=True,
+                )
 
     # Backfill packages created under the previous single-type field.
     usage_map = {
