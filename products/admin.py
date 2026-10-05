@@ -5,11 +5,12 @@ from .models import Order, OrderItem, Product, ProductCategory
 
 @admin.register(ProductCategory)
 class ProductCategoryAdmin(admin.ModelAdmin):
-    list_display = ('name', 'parent', 'is_active', 'created_at')
-    list_filter = ('is_active',)
+    list_display = ('name', 'parent', 'is_featured', 'is_active', 'created_at')
+    list_filter = ('is_featured', 'is_active')
     search_fields = ('name', 'description', 'parent__name')
     prepopulated_fields = {'slug': ('name',)}
     autocomplete_fields = ('parent',)
+    list_editable = ('is_featured', 'is_active')
 
 
 @admin.register(Product)
