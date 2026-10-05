@@ -6,6 +6,14 @@ from django.db import models
 class ProductCategory(models.Model):
     name = models.CharField(max_length=100, unique=True, verbose_name='نام دسته‌بندی')
     slug = models.SlugField(max_length=120, unique=True, allow_unicode=True, blank=True)
+    parent = models.ForeignKey(
+        'self',
+        on_delete=models.SET_NULL,
+        null=True,
+        blank=True,
+        related_name='children',
+        verbose_name='دسته‌بندی والد',
+    )
     description = models.TextField(blank=True, verbose_name='توضیحات')
     is_active = models.BooleanField(default=True, verbose_name='فعال')
     created_at = models.DateTimeField(auto_now_add=True, verbose_name='تاریخ ایجاد')
