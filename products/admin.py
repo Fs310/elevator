@@ -5,10 +5,11 @@ from .models import Order, OrderItem, Product, ProductCategory
 
 @admin.register(ProductCategory)
 class ProductCategoryAdmin(admin.ModelAdmin):
-    list_display = ('name', 'is_active', 'created_at')
+    list_display = ('name', 'parent', 'is_active', 'created_at')
     list_filter = ('is_active',)
-    search_fields = ('name', 'description')
+    search_fields = ('name', 'description', 'parent__name')
     prepopulated_fields = {'slug': ('name',)}
+    autocomplete_fields = ('parent',)
 
 
 @admin.register(Product)
