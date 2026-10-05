@@ -4,7 +4,7 @@ from django.shortcuts import get_object_or_404, render
 from django.template.loader import render_to_string
 
 from .models import Sub_news
-from elevator_packages.models import ElevatorPackage
+from elevator_packages.models import ElevatorCategory, ElevatorPackage
 from products.models import Product
 from projects.models import Project
 
@@ -29,98 +29,11 @@ def home(request):
         is_published=True
     ).order_by('-sub_update_date')[:3]
 
-    showroom_items = [
-        {
-            'key': 'residential',
-            'nav_title': 'مسکونی',
-            'title': 'آسانسور مسکونی',
-            'description': 'طراحی متناسب با معماری ساختمان و نیازهای روزمره ساکنان، با تمرکز بر آسایش، ایمنی و '
-                           'هماهنگی با فضای داخلی.',
-            'icon': 'bi-house',
-            'image': 'img/home lift.jpg',
-            'features': [
-                'طراحی متناسب با معماری ساختمان',
-                'ظرفیت متناسب با نیاز پروژه',
-                'تنوع طرح و متریال کابین',
-                'امکان انتخاب سیستم محرکه',
-            ],
-        },
-        {
-            'key': 'commercial',
-            'nav_title': 'تجاری ',
-            'title': 'آسانسور تجاری',
-            'description': 'راهکاری برای ساختمان‌های تجاری و مراکز پرتردد با توجه به حجم تردد، سرعت جابه‌جایی و تجربه '
-                           'کاربران.',
-            'icon': 'bi-shop',
-            'image': 'img/commercial lift.png',
-            'features': [
-                'مناسب برای ساختمان‌های پرتردد',
-                'تمرکز بر جابه‌جایی روان و سریع',
-                'طراحی متناسب با فضای تجاری  ',
-                'امکان انتخاب تجهیزات متناسب با کاربری',
-            ],
-        },
-        {
-            'key': 'office',
-            'nav_title': ' اداری',
-            'title': 'آسانسور اداری',
-            'description': 'راهکاری برای ساختمان‌های تجاری و مراکز پرتردد با توجه به حجم تردد، سرعت جابه‌جایی و تجربه '
-                           'کاربران.',
-            'icon': 'bi-building',
-            'image': 'img/office lift.webp',
-            'features': [
-                'مناسب برای ساختمان‌های پرتردد',
-                'تمرکز بر جابه‌جایی روان و سریع',
-                'طراحی متناسب با فضای اداری',
-                'امکان انتخاب تجهیزات متناسب با کاربری',
-            ],
-        },
-        {
-            'key': 'hospital',
-            'nav_title': 'بیمارستانی',
-            'title': 'آسانسور بیمارستانی',
-            'description': 'برای مراکز درمانی و فضاهایی که جابه‌جایی تخت، بیمار و تجهیزات به طراحی و ابعاد متناسب '
-                           'نیاز دارد.',
-            'icon': 'bi-heart-pulse',
-            'image': 'img/hospital lift.webp',
-            'features': [
-                'فضای مناسب برای تخت و تجهیزات',
-                'حرکت نرم و کنترل‌شده',
-                'طراحی متناسب با محیط درمانی',
-                'امکان پیش‌بینی نیازهای ویژه پروژه',
-            ],
-        },
-        {
-            'key': 'freight',
-            'nav_title': 'باربر',
-            'title': 'آسانسور باربر',
-            'description': 'برای جابه‌جایی کالا، تجهیزات و بار در پروژه‌هایی که ظرفیت، دوام و سهولت بارگیری اهمیت '
-                           'بیشتری دارد.',
-            'icon': 'bi-box-seam',
-            'image': 'img/freight lift.webp',
-            'features': [
-                'مناسب برای جابه‌جایی کالا و تجهیزات',
-                'طراحی با توجه به ابعاد و وزن بار',
-                'توجه به دوام در بهره‌برداری مداوم',
-                'امکان تطبیق با شرایط پروژه',
-            ],
-        },
-        {
-            'key': 'car',
-            'nav_title': 'خودروبر',
-            'title': 'آسانسور خودروبر',
-            'description': 'این نوع آسانسورها با امکانات و ویژگی‌های خاص خود، فرآیند پارک و خروج خودروها را آسان‌تر '
-                           'نموده و امنیت و کارایی را ارتقاء می‌دهند.',
-            'icon': 'bi-car-front',
-            'image': 'img/car lift.webp',
-            'features': [
-                ' دارای درب اتوماتیک با سیستم محرکه مجزا ',
-                'استفاده از چشم الکترونیکی پرده‌ای دوبعدی یا سه بعدی ',
-                'توجه به دوام در بهره‌برداری مداوم',
-                'امکان تطبیق با شرایط پروژه',
-            ],
-        },
-    ]
+    showroom_items = ElevatorCategory.objects.filter(
+        category_type='usage',
+        is_active=True,
+        is_featured=True,
+    ).prefetch_related('features').order_by('sort_order', 'title')[:6]
 
     return render(request, 'Home/home.html', {
         'packages': packages,
@@ -129,7 +42,6 @@ def home(request):
         'projects': projects,
         'news': news,
     })
-
 
 
 def new(request):
