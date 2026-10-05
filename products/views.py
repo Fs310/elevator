@@ -18,9 +18,30 @@ def product_list(request):
 
     category_slug = request.GET.get('category')
     if category_slug:
-        products = products.filter(category__slug=category_slug, category__is_active=True)
+        selected_category = get_object_or_404(
+            ProductCategory,
+            slug=category_slug,
+            is_active=True,
+        )
+        category_ids = [selected_category.pk]
+        current_level = [selected_category.pk]
 
-    categories = ProductCategory.objects.filter(is_active=True)
+        while current_level:
+            children = list(
+                ProductCategory.objects.filter(
+                    parent_id__in=current_level,
+                    is_active=True,
+                ).values_list('pk', flat=True)
+            )
+            category_ids.extend(children)
+            current_level = children
+
+        products = products.filter(category_id__in=category_ids)
+
+    categories = ProductCategory.objects.filter(
+        parent__isnull=True,
+        is_active=True,
+    ).prefetch_related('children')
     return render(request, 'products/product_list.html', {
         'products': products,
         'categories': categories,
