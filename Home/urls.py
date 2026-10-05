@@ -6,8 +6,6 @@ app_name = 'home'
 
 urlpatterns = [
     path('', views.home, name='homes'),
-    path('service', views.service, name='services'),
-    path('detail_service/<int:id>', views.detail_service, name='detail_service'),
     path('new', views.new, name='new'),
     path('detail_new/<str:slug>', views.detail_new, name='detail_new'),
     path('search', views.search_results, name='search_results'),

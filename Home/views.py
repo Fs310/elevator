@@ -3,7 +3,7 @@ from django.http import JsonResponse
 from django.shortcuts import get_object_or_404, render
 from django.template.loader import render_to_string
 
-from .models import Services, Sub_news
+from .models import Sub_news
 from elevator_packages.models import ElevatorPackage
 from products.models import Product
 from projects.models import Project
@@ -130,40 +130,6 @@ def home(request):
         'news': news,
     })
 
-
-def service(request):
-    services = Services.objects.all()
-    width = int(request.GET.get("width", 1920))
-
-    if width >= 1400:
-        per_page = 8
-    elif width >= 992:
-        per_page = 6
-    elif width >= 768:
-        per_page = 4
-    else:
-        per_page = 4
-
-    paginator = Paginator(services, per_page)
-    page_obj = paginator.get_page(request.GET.get('page'))
-
-    if request.headers.get("x-requested-with") == "XMLHttpRequest":
-        html = render_to_string(
-            "Home/partials/service_cards.html",
-            {'page_obj': page_obj},
-            request=request
-        )
-        return JsonResponse({
-            "html": html,
-            "has_next": page_obj.has_next()
-        })
-
-    return render(request, 'Home/service.html', {'page_obj': page_obj})
-
-
-def detail_service(request, id):
-    service_detail = get_object_or_404(Services, id=id)
-    return render(request, 'Home/detail_service.html', {'service': service_detail})
 
 
 def new(request):

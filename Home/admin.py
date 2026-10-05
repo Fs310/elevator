@@ -1,23 +1,6 @@
 from django.contrib import admin
 
-from .models import Client, ServiceItem, Services, Sub_news
-
-
-class ServiceItemInline(admin.TabularInline):
-    model = ServiceItem
-    extra = 3
-    fields = ('title',)
-
-
-@admin.register(Services)
-class ServicesAdmin(admin.ModelAdmin):
-    list_display = ('title', 'description')
-    inlines = [ServiceItemInline]
-
-
-@admin.register(ServiceItem)
-class ServiceItemAdmin(admin.ModelAdmin):
-    list_display = ('title', 'service')
+from .models import Client, Sub_news
 
 
 @admin.register(Sub_news)
