@@ -15,6 +15,7 @@ class ProductCategory(models.Model):
         verbose_name='دسته‌بندی والد',
     )
     description = models.TextField(blank=True, verbose_name='توضیحات')
+    is_featured = models.BooleanField(default=False, verbose_name='نمایش در صفحه اصلی')
     is_active = models.BooleanField(default=True, verbose_name='فعال')
     created_at = models.DateTimeField(auto_now_add=True, verbose_name='تاریخ ایجاد')
     updated_at = models.DateTimeField(auto_now=True, verbose_name='آخرین ویرایش')
