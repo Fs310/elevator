@@ -114,75 +114,101 @@
             <aside class="sana-showroom__nav">
                 <span class="sana-kicker">ELEVATOR SHOWROOM</span>
                 <h2 id="showroom-title">نمایشگاه انواع آسانسور</h2>
-                <p>ترکیبی از طراحی، تکنولوژی و تجربه؛ برای آشنایی با راهکارهای مناسب هر کاربری.</p>
+                <p>آشنایی با راهکارهای آسانسور بر اساس نوع کاربری؛ جزئیات سیستم و مشخصات فنی در صفحه کامل آسانسورها ارائه می‌شود.</p>
 
                 <a class="sana-showroom__all" href="{% url 'elevator_packages:list' %}">
                     مشاهده همه انواع آسانسور
                     <i class="bi bi-arrow-left" aria-hidden="true"></i>
                 </a>
 
-                <div class="sana-showroom__menu" role="tablist" aria-label="انتخاب نوع آسانسور">
-                    {% for item in showroom_items %}
-                        <button
-                            type="button"
-                            class="sana-showroom__menu-item{% if forloop.first %} is-active{% endif %}"
-                            data-showroom-index="{{ forloop.counter0 }}"
-                            role="tab"
-                            aria-selected="{% if forloop.first %}true{% else %}false{% endif %}">
-                            <i class="bi {{ item.icon }}" aria-hidden="true"></i>
-                            <span>{{ item.nav_title }}</span>
-                        </button>
-                    {% endfor %}
-                </div>
+                {% if showroom_items %}
+                    <div class="sana-showroom__menu" role="tablist" aria-label="انتخاب کاربری آسانسور">
+                        {% for item in showroom_items %}
+                            <button
+                                type="button"
+                                class="sana-showroom__menu-item{% if forloop.first %} is-active{% endif %}"
+                                data-showroom-index="{{ forloop.counter0 }}"
+                                role="tab"
+                                aria-selected="{% if forloop.first %}true{% else %}false{% endif %}">
+                                <i class="bi {{ item.icon|default:'bi-arrow-up-square' }}" aria-hidden="true"></i>
+                                <span>{{ item.title }}</span>
+                            </button>
+                        {% endfor %}
+                    </div>
+                {% endif %}
             </aside>
 
             <div class="sana-showroom__visual" aria-live="polite">
-                {% for item in showroom_items %}
-                    <div class="sana-showroom__slide{% if forloop.first %} is-active{% endif %}"
-                         data-showroom-slide="{{ forloop.counter0 }}"
-                         aria-hidden="{% if forloop.first %}false{% else %}true{% endif %}">
-                        <img src="{% static item.image %}"
-                             alt="{{ item.title }}"
-                             loading="{% if forloop.first %}eager{% else %}lazy{% endif %}"
-                             decoding="async">
+                {% if showroom_items %}
+                    {% for item in showroom_items %}
+                        <div class="sana-showroom__slide{% if forloop.first %} is-active{% endif %}"
+                             data-showroom-slide="{{ forloop.counter0 }}"
+                             aria-hidden="{% if forloop.first %}false{% else %}true{% endif %}">
+                            {% if item.image %}
+                                <img src="{{ item.image.url }}"
+                                     alt="{{ item.title }}"
+                                     loading="{% if forloop.first %}eager{% else %}lazy{% endif %}"
+                                     decoding="async">
+                            {% else %}
+                                <div class="sana-showroom__placeholder" aria-hidden="true">
+                                    <i class="bi {{ item.icon|default:'bi-arrow-up-square' }}"></i>
+                                </div>
+                            {% endif %}
+                        </div>
+                    {% endfor %}
+
+                    <div class="sana-showroom__counter">
+                        <span class="sana-showroom__current">01</span>
+                        <span>/</span>
+                        <span>{{ showroom_items|length|stringformat:"02d" }}</span>
                     </div>
-                {% endfor %}
 
-                <div class="sana-showroom__counter">
-                    <span class="sana-showroom__current">01</span>
-                    <span>/</span>
-                    <span>{{ showroom_items|length|stringformat:"02d" }}</span>
-                </div>
-
-                <div class="sana-showroom__arrows">
-                    <button type="button" class="sana-showroom__arrow" data-showroom-prev aria-label="مورد قبلی">
-                        <i class="bi bi-arrow-right"></i>
-                    </button>
-                    <button type="button" class="sana-showroom__arrow" data-showroom-next aria-label="مورد بعدی">
-                        <i class="bi bi-arrow-left"></i>
-                    </button>
-                </div>
+                    <div class="sana-showroom__arrows">
+                        <button type="button" class="sana-showroom__arrow" data-showroom-prev aria-label="مورد قبلی">
+                            <i class="bi bi-arrow-right"></i>
+                        </button>
+                        <button type="button" class="sana-showroom__arrow" data-showroom-next aria-label="مورد بعدی">
+                            <i class="bi bi-arrow-left"></i>
+                        </button>
+                    </div>
+                {% else %}
+                    <div class="sana-showroom__placeholder">
+                        <i class="bi bi-arrow-up-square" aria-hidden="true"></i>
+                        <span>دسته‌بندی‌های آسانسور هنوز ثبت نشده‌اند.</span>
+                    </div>
+                {% endif %}
             </div>
 
             <div class="sana-showroom__detail">
-                {% for item in showroom_items %}
-                    <article class="sana-showroom__panel{% if forloop.first %} is-active{% endif %}"
-                             data-showroom-panel="{{ forloop.counter0 }}"
-                             aria-hidden="{% if forloop.first %}false{% else %}true{% endif %}">
-                        <span class="sana-showroom__panel-kicker">راهکار سانا صنعت</span>
-                        <h3>{{ item.title }}</h3>
-                        <p>{{ item.description }}</p>
+                {% if showroom_items %}
+                    {% for item in showroom_items %}
+                        <article class="sana-showroom__panel{% if forloop.first %} is-active{% endif %}"
+                                 data-showroom-panel="{{ forloop.counter0 }}"
+                                 aria-hidden="{% if forloop.first %}false{% else %}true{% endif %}">
+                            <span class="sana-showroom__panel-kicker">کاربری آسانسور</span>
+                            <h3>{{ item.title }}</h3>
+                            <p>{{ item.short_description|default:item.description }}</p>
 
-                        <div class="sana-showroom__features">
-                            {% for feature in item.features %}
-                                <div class="sana-showroom__feature">
-                                    <i class="bi bi-check2" aria-hidden="true"></i>
-                                    <span>{{ feature }}</span>
-                                </div>
-                            {% endfor %}
-                        </div>
-                    </article>
-                {% endfor %}
+                            {% with active_features=item.features.all|slice:":4" %}
+                                {% if active_features %}
+                                    <div class="sana-showroom__features">
+                                        {% for feature in active_features %}
+                                            {% if feature.is_active %}
+                                                <div class="sana-showroom__feature">
+                                                    <i class="bi bi-check2" aria-hidden="true"></i>
+                                                    <span>
+                                                        {{ feature.title }}
+                                                        {% if feature.value %}<strong>{{ feature.value }}</strong>{% endif %}
+                                                    </span>
+                                                </div>
+                                            {% endif %}
+                                        {% endfor %}
+                                    </div>
+                                {% endif %}
+                            {% endwith %}
+                        </article>
+                    {% endfor %}
+                {% endif %}
             </div>
         </div>
     </section>
