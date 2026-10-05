@@ -5,7 +5,7 @@ from django.template.loader import render_to_string
 
 from .models import Sub_news
 from elevator_packages.models import ElevatorCategory, ElevatorPackage
-from products.models import Product
+from products.models import Product, ProductCategory
 from projects.models import Project
 
 
@@ -14,10 +14,11 @@ def home(request):
         is_active=True
     ).order_by('sort_order', '-created_at')[:5]
 
-    parts = Product.objects.filter(
+    part_categories = ProductCategory.objects.filter(
+        parent__isnull=True,
         is_active=True,
-        stock__gt=0,
-    ).select_related('category').order_by('-created_at')[:6]
+        is_featured=True,
+    ).order_by('name')[:6]
 
     projects = Project.objects.filter(
         is_active=True,
@@ -38,7 +39,7 @@ def home(request):
     return render(request, 'Home/home.html', {
         'packages': packages,
         'showroom_items': showroom_items,
-        'parts': parts,
+        'part_categories': part_categories,
         'projects': projects,
         'news': news,
     })
