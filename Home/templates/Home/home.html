@@ -219,7 +219,7 @@
                 <div class="sana-parts__copy">
                     <span class="sana-kicker">ELEVATOR PARTS</span>
                     <h2 id="parts-title">فروش قطعات آسانسور</h2>
-                    <p>قطعات اصلی با مشخصات فنی، موجودی و قیمت برای خرید آنلاین؛ از قطعات مکانیکی تا تجهیزات کنترل و ایمنی.</p>
+                    <p>دسته‌بندی‌های اصلی قطعات را ببینید؛ جزئیات و زیر‌دسته‌ها در فروشگاه در دسترس هستند.</p>
                     <a class="sana-btn sana-btn--primary" href="{% url 'products:list' %}">
                         ورود به فروشگاه
                         <i class="bi bi-arrow-left"></i>
@@ -227,25 +227,26 @@
                 </div>
 
                 <div class="sana-parts__grid">
-                    {% for part in parts %}
-                        <a class="sana-part-card" href="{% url 'products:detail' part.slug %}">
+                    {% for category in part_categories %}
+                        <a class="sana-part-card sana-part-card--category"
+                           href="{% url 'products:list' %}?category={{ category.slug }}">
                             <div class="sana-part-card__media">
-                                {% if part.image %}
-                                    <img src="{{ part.image.url }}" alt="{{ part.name }}" loading="lazy" decoding="async">
+                                {% if category.image %}
+                                    <img src="{{ category.image.url }}"
+                                         alt="{{ category.name }}"
+                                         loading="lazy"
+                                         decoding="async">
                                 {% else %}
-                                    <span class="sana-part-card__placeholder"><i class="bi bi-box-seam"></i></span>
+                                    <span class="sana-part-card__placeholder">
+                                        <i class="bi {{ category.icon|default:'bi-box-seam' }}"></i>
+                                    </span>
                                 {% endif %}
                             </div>
-                            <h3>{{ part.name }}</h3>
-                            <span>{{ part.price|intcomma }} تومان</span>
+                            <h3>{{ category.name }}</h3>
+                            <span>مشاهده زیر‌دسته‌ها</span>
                         </a>
                     {% empty %}
-                        <div class="sana-part-card"><div class="sana-part-card__media"><span class="sana-part-card__placeholder"><i class="bi bi-gear-wide-connected"></i></span></div><h3>قطعات مکانیکی</h3><span>مشاهده محصولات</span></div>
-                        <div class="sana-part-card"><div class="sana-part-card__media"><span class="sana-part-card__placeholder"><i class="bi bi-cpu"></i></span></div><h3>تابلو فرمان</h3><span>مشاهده محصولات</span></div>
-                        <div class="sana-part-card"><div class="sana-part-card__media"><span class="sana-part-card__placeholder"><i class="bi bi-door-open"></i></span></div><h3>درب آسانسور</h3><span>مشاهده محصولات</span></div>
-                        <div class="sana-part-card"><div class="sana-part-card__media"><span class="sana-part-card__placeholder"><i class="bi bi-toggle2-on"></i></span></div><h3>شستی و پنل</h3><span>مشاهده محصولات</span></div>
-                        <div class="sana-part-card"><div class="sana-part-card__media"><span class="sana-part-card__placeholder"><i class="bi bi-shield-check"></i></span></div><h3>تجهیزات ایمنی</h3><span>مشاهده محصولات</span></div>
-                        <div class="sana-part-card"><div class="sana-part-card__media"><span class="sana-part-card__placeholder"><i class="bi bi-gear"></i></span></div><h3>موتور و گیربکس</h3><span>مشاهده محصولات</span></div>
+                        <div class="sana-empty">دسته‌بندی قطعات هنوز ثبت نشده است.</div>
                     {% endfor %}
                 </div>
             </div>
