@@ -45,7 +45,7 @@ class Client(models.Model):
         verbose_name='کاربر',
     )
     Cname = models.CharField(max_length=100, verbose_name='نام و نام خانوادگی مشتری')
-    tel = models.CharField(max_length=11, unique=True, verbose_name='شماره تماس')
+    tel = models.CharField(max_length=11, unique=True, blank=True, null=True, verbose_name='شماره تماس')
 
     class Meta:
         verbose_name = 'مشتری'
