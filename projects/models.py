@@ -23,6 +23,8 @@ class Project(models.Model):
     short_description = models.TextField(max_length=300, blank=True, verbose_name='شرح کوتاه')
     description = models.TextField(blank=True, verbose_name='شرح پروژه')
     location = models.CharField(max_length=250, blank=True, verbose_name='موقعیت پروژه')
+    full_address = models.TextField(blank=True, verbose_name='آدرس کامل')
+    public_location = models.CharField(max_length=250, blank=True, verbose_name='موقعیت قابل نمایش')
     project_type = models.CharField(
         max_length=20,
         choices=PROJECT_TYPES,
