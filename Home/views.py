@@ -23,8 +23,7 @@ def home(request):
     projects = Project.objects.filter(
         is_active=True,
         is_own_project=True,
-        is_featured=True,
-    ).order_by('-completion_date', '-created_at')[:3]
+    ).order_by( '-is_featured','-completion_date', '-created_at')[:3]
 
     news = Sub_news.objects.filter(
         is_published=True
