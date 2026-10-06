@@ -77,64 +77,34 @@
                             </div>
                         {% endif %}
                         {% if project.get_project_type_display %}
-                            <div>
-                                <dt>کاربری ساختمان</dt>
-                                <dd>{{ project.get_project_type_display }}</dd>
-                            </div>
+                            <div><dt>کاربری ساختمان</dt><dd>{{ project.get_project_type_display }}</dd></div>
                         {% endif %}
                         {% if project.elevator_type %}
-                            <div>
-                                <dt>نوع آسانسور</dt>
-                                <dd>{{ project.elevator_type }}</dd>
-                            </div>
+                            <div><dt>نوع آسانسور</dt><dd>{{ project.elevator_type }}</dd></div>
                         {% endif %}
                         {% if project.capacity %}
-                            <div>
-                                <dt>ظرفیت</dt>
-                                <dd>{{ project.capacity }} نفر</dd>
-                            </div>
+                            <div><dt>ظرفیت</dt><dd>{{ project.capacity }} نفر</dd></div>
                         {% endif %}
                         {% if project.floors %}
-                            <div>
-                                <dt>تعداد طبقات</dt>
-                                <dd>{{ project.floors }}</dd>
-                            </div>
+                            <div><dt>تعداد طبقات</dt><dd>{{ project.floors }}</dd></div>
                         {% endif %}
                         {% if project.elevator_count %}
-                            <div>
-                                <dt>تعداد دستگاه</dt>
-                                <dd>{{ project.elevator_count }}</dd>
-                            </div>
+                            <div><dt>تعداد دستگاه</dt><dd>{{ project.elevator_count }}</dd></div>
                         {% endif %}
                         {% if project.speed %}
-                            <div>
-                                <dt>سرعت</dt>
-                                <dd>{{ project.speed }}</dd>
-                            </div>
+                            <div><dt>سرعت</dt><dd>{{ project.speed }}</dd></div>
                         {% endif %}
                         {% if project.drive_system %}
-                            <div>
-                                <dt>سیستم محرکه</dt>
-                                <dd>{{ project.drive_system }}</dd>
-                            </div>
+                            <div><dt>سیستم محرکه</dt><dd>{{ project.drive_system }}</dd></div>
                         {% endif %}
                         {% if project.door_type %}
-                            <div>
-                                <dt>نوع درب</dt>
-                                <dd>{{ project.door_type }}</dd>
-                            </div>
+                            <div><dt>نوع درب</dt><dd>{{ project.door_type }}</dd></div>
                         {% endif %}
                         {% if project.completion_date %}
-                            <div>
-                                <dt>تاریخ اجرا</dt>
-                                <dd>{{ project.completion_date }}</dd>
-                            </div>
+                            <div><dt>تاریخ اجرا</dt><dd>{{ project.completion_date }}</dd></div>
                         {% endif %}
                         {% if project.construction_year %}
-                            <div>
-                                <dt>سال ساخت</dt>
-                                <dd>{{ project.construction_year }}</dd>
-                            </div>
+                            <div><dt>سال ساخت</dt><dd>{{ project.construction_year }}</dd></div>
                         {% endif %}
                     </dl>
                 </aside>
@@ -159,7 +129,7 @@
                                     </div>
                                     <div class="project-card__body">
                                         <h3>{{ item.title }}</h3>
-                                        {% if item.location %}<span>{{ item.location }}</span>{% endif %}
+                                        {% if item.public_location %}<span>{{ item.public_location }}</span>{% endif %}
                                     </div>
                                 </a>
                             </article>
