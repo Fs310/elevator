@@ -125,7 +125,12 @@ class Command(BaseCommand):
             public_location = self.public_location(full_address)
             raw_year = row.get(header_map['سال ساخت'], '')
             try:
-                construction_year = int(float(raw_year)) if raw_year not in (None, '') else None
+                if raw_year in (None, '') or str(raw_year).strip() in {'0', '0.0'}:
+                    construction_year = None
+                else:
+                    construction_year = int(float(raw_year))
+                    if construction_year <= 0:
+                        construction_year = None
             except (TypeError, ValueError):
                 construction_year = None
 
