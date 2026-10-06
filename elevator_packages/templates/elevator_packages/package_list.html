@@ -1,72 +1,275 @@
 {% extends '_base.html' %}
+{% load jalali_tags %}
 
-{% block title %}انواع آسانسور | پکیج‌های آسانسور{% endblock %}
+{% block title %}آسانسورها | سانا صنعت{% endblock %}
 
 {% block body %}
-<section class="packages-page">
-    <div class="container-fluid">
-        <div class="packages-hero">
-            <span class="packages-eyebrow">انواع آسانسور</span>
-            <h1>راهکارهای متناسب با هر ساختمان</h1>
-            <p>با انواع آسانسور و ویژگی‌های هر سیستم آشنا شوید و برای انتخاب راهکار مناسب با کارشناسان ما مشورت کنید.</p>
+<main class="elevator-page">
+
+    <section class="elevator-page__hero">
+        <div class="container-fluid elevator-page__container">
+            <div class="elevator-page__hero-copy">
+                <span class="sana-kicker">ELEVATOR SOLUTIONS</span>
+                <h1>انتخاب آسانسور از کاربری تا سیستم فنی</h1>
+                <p>
+                    هر پروژه آسانسور یک نسخه یکسان ندارد. انتخاب درست از شناخت نوع کاربری شروع می‌شود
+                    و با بررسی سیستم محرکه، ظرفیت، سرعت و شرایط ساختمان کامل می‌شود.
+                </p>
+                <div class="elevator-page__hero-actions">
+                    <a class="sana-btn sana-btn--primary" href="{% url 'maintenance:visit_request' %}">
+                        درخواست بازدید و مشاوره
+                        <i class="bi bi-arrow-left"></i>
+                    </a>
+                </div>
+            </div>
+            <div class="elevator-page__hero-meta">
+                <span>USAGE</span>
+                <strong>کاربری</strong>
+                <span>SYSTEM</span>
+                <strong>سیستم فنی</strong>
+            </div>
         </div>
+    </section>
 
-        {% if packages %}
-            <div class="packages-grid">
-                {% for package in packages %}
-                    <article class="package-card">
-                        <a href="{% url 'elevator_packages:detail' package.slug %}" class="package-card__link">
-                            <div class="package-card__media">
-                                {% if package.image %}
-                                    <img src="{{ package.image.url }}"
-                                         alt="{{ package.title }}"
-                                         loading="lazy"
-                                         decoding="async">
+    <section class="elevator-page__section elevator-page__usage">
+        <div class="container-fluid elevator-page__container">
+            <div class="elevator-page__heading">
+                <div>
+                    <span class="sana-kicker">BY USAGE</span>
+                    <h2>آسانسور مناسب هر کاربری</h2>
+                    <p>نوع استفاده، ابعاد و شرایط بهره‌برداری، نقطه شروع انتخاب آسانسور است.</p>
+                </div>
+            </div>
+
+            {% if usage_categories %}
+                <div class="elevator-usage-grid">
+                    {% for category in usage_categories %}
+                        <article class="elevator-usage-card">
+                            <div class="elevator-usage-card__media">
+                                {% if category.image %}
+                                    <img src="{{ category.image.url }}" alt="{{ category.title }}" loading="lazy">
                                 {% else %}
-                                    <div class="package-card__placeholder" aria-hidden="true">
-                                        <i class="bi bi-arrow-up-square"></i>
-                                    </div>
+                                    <span><i class="bi {{ category.icon|default:'bi-building' }}"></i></span>
                                 {% endif %}
                             </div>
-
-                            <div class="package-card__body">
-                                {% if package.usage_category %}
-                                    <span class="package-card__type">{{ package.usage_category.title }}</span>
-                                {% endif %}
-                                <h2>{{ package.title }}</h2>
-
-                                {% if package.short_description %}
-                                    <p>{{ package.short_description }}</p>
-                                {% endif %}
-
-                                <div class="package-card__specs">
-                                    {% if package.system_category %}
-                                        <span><strong>سیستم</strong>{{ package.system_category.title }}</span>
+                            <div class="elevator-usage-card__body">
+                                <span class="elevator-usage-card__number">{{ forloop.counter|stringformat:"02d" }}</span>
+                                <h3>{{ category.title }}</h3>
+                                <p>{{ category.short_description|default:category.description }}</p>
+                                {% with active_features=category.features.all|slice:":3" %}
+                                    {% if active_features %}
+                                        <div class="elevator-usage-card__features">
+                                            {% for feature in active_features %}
+                                                {% if feature.is_active %}
+                                                    <span>
+                                                        <i class="bi bi-check2"></i>
+                                                        {{ feature.title }}{% if feature.value %}: {{ feature.value }}{% endif %}
+                                                    </span>
+                                                {% endif %}
+                                            {% endfor %}
+                                        </div>
                                     {% endif %}
-                                    {% if package.capacity %}
-                                        <span><strong>ظرفیت</strong>{{ package.capacity }}</span>
-                                    {% endif %}
-                                    {% if package.speed %}
-                                        <span><strong>سرعت</strong>{{ package.speed }}</span>
-                                    {% endif %}
-                                </div>
-
-                                <span class="package-card__more">
-                                    مشاهده مشخصات
-                                    <i class="bi bi-arrow-left" aria-hidden="true"></i>
-                                </span>
+                                {% endwith %}
                             </div>
-                        </a>
+                        </article>
+                    {% endfor %}
+                </div>
+            {% else %}
+                <div class="packages-empty">
+                    دسته‌بندی‌های کاربری هنوز ثبت نشده‌اند.
+                </div>
+            {% endif %}
+        </div>
+    </section>
+
+    <section class="elevator-page__section elevator-page__systems">
+        <div class="container-fluid elevator-page__container">
+            <div class="elevator-page__heading elevator-page__heading--light">
+                <div>
+                    <span class="sana-kicker">TECHNICAL SYSTEMS</span>
+                    <h2>سیستم فنی آسانسور</h2>
+                    <p>پس از تعیین کاربری، سیستم محرکه بر اساس شرایط پروژه انتخاب می‌شود.</p>
+                </div>
+            </div>
+
+            <div class="elevator-systems">
+                {% for system in system_categories %}
+                    <article class="elevator-system">
+                        <div class="elevator-system__head">
+                            <span class="elevator-system__icon"><i class="bi {{ system.icon|default:'bi-cpu' }}"></i></span>
+                            <div>
+                                <span>سیستم اصلی</span>
+                                <h3>{{ system.title }}</h3>
+                            </div>
+                        </div>
+
+                        {% if system.short_description %}
+                            <p>{{ system.short_description }}</p>
+                        {% endif %}
+
+                        {% if system.children.all %}
+                            <div class="elevator-system__children">
+                                {% for child in system.children.all %}
+                                    {% if child.is_active %}
+                                        <div class="elevator-system__child">
+                                            <strong>{{ child.title }}</strong>
+                                            {% if child.short_description %}
+                                                <span>{{ child.short_description }}</span>
+                                            {% endif %}
+                                        </div>
+                                    {% endif %}
+                                {% endfor %}
+                            </div>
+                        {% endif %}
                     </article>
                 {% endfor %}
             </div>
-        {% else %}
-            <div class="packages-empty">
-                <i class="bi bi-arrow-up-square" aria-hidden="true"></i>
-                <h2>پکیجی برای نمایش ثبت نشده است.</h2>
-                <p>به‌زودی انواع آسانسور در این بخش معرفی می‌شوند.</p>
+        </div>
+    </section>
+
+    {% if packages %}
+        <section class="elevator-page__section elevator-page__packages">
+            <div class="container-fluid elevator-page__container">
+                <div class="elevator-page__heading">
+                    <div>
+                        <span class="sana-kicker">FEATURED SOLUTIONS</span>
+                        <h2>راهکارهای پیشنهادی سانا صنعت</h2>
+                        <p>نمونه‌هایی از پکیج‌های معرفی‌شده؛ مشخصات کامل هر مورد در صفحه اختصاصی آن قرار دارد.</p>
+                    </div>
+                </div>
+
+                <div class="packages-grid">
+                    {% for package in packages %}
+                        <article class="package-card">
+                            <a href="{% url 'elevator_packages:detail' package.slug %}" class="package-card__link">
+                                <div class="package-card__media">
+                                    {% if package.image %}
+                                        <img src="{{ package.image.url }}" alt="{{ package.title }}" loading="lazy">
+                                    {% else %}
+                                        <div class="package-card__placeholder">
+                                            <i class="bi bi-arrow-up-square"></i>
+                                        </div>
+                                    {% endif %}
+                                </div>
+                                <div class="package-card__body">
+                                    {% if package.usage_category %}
+                                        <span class="package-card__type">{{ package.usage_category.title }}</span>
+                                    {% endif %}
+                                    <h3>{{ package.title }}</h3>
+                                    {% if package.short_description %}<p>{{ package.short_description }}</p>{% endif %}
+                                    <div class="package-card__specs">
+                                        {% if package.system_category %}
+                                            <span><strong>سیستم</strong>{{ package.system_category.title }}</span>
+                                        {% endif %}
+                                        {% if package.capacity %}
+                                            <span><strong>ظرفیت</strong>{{ package.capacity }}</span>
+                                        {% endif %}
+                                    </div>
+                                    <span class="package-card__more">مشاهده مشخصات <i class="bi bi-arrow-left"></i></span>
+                                </div>
+                            </a>
+                        </article>
+                    {% endfor %}
+                </div>
             </div>
-        {% endif %}
-    </div>
-</section>
+        </section>
+    {% endif %}
+
+    <section class="elevator-page__section elevator-page__maintenance">
+        <div class="container-fluid elevator-page__container">
+            <div class="elevator-page__heading">
+                <div>
+                    <span class="sana-kicker">SERVICE &amp; MAINTENANCE</span>
+                    <h2>نگهداری؛ بخش جدایی‌ناپذیر عملکرد آسانسور</h2>
+                    <p>
+                        سرویس منظم، بازدید فنی و رسیدگی به خرابی‌ها فقط برای زمان بروز مشکل نیست؛
+                        هدف، حفظ عملکرد ایمن و کاهش توقف‌های ناگهانی در طول بهره‌برداری است.
+                    </p>
+                </div>
+                <a class="sana-section-heading__link" href="{% url 'maintenance:visit_request' %}">درخواست سرویس و نگهداری</a>
+            </div>
+
+            {% if maintenance_services %}
+                <div class="elevator-services-grid">
+                    {% for service in maintenance_services %}
+                        <article class="elevator-service-card">
+                            <span class="elevator-service-card__icon">
+                                <i class="bi {{ service.icon|default:'bi-wrench-adjustable' }}"></i>
+                            </span>
+                            <span class="elevator-service-card__number">{{ forloop.counter|stringformat:"02d" }}</span>
+                            <h3>{{ service.title }}</h3>
+                            <p>{{ service.short_description }}</p>
+                        </article>
+                    {% endfor %}
+                </div>
+            {% endif %}
+
+            <div class="elevator-maintenance-note">
+                <span><i class="bi bi-shield-check"></i></span>
+                <p>
+                    در برنامه نگهداری، مواردی مثل وضعیت تجهیزات ایمنی، عملکرد درها، روشنایی و علائم هشدار،
+                    وضعیت چاه و بخش‌هایی که در اثر استفاده فرسوده می‌شوند باید به‌صورت منظم بررسی شوند.
+                </p>
+            </div>
+        </div>
+    </section>
+
+    <section class="elevator-page__section elevator-page__magazine">
+        <div class="container-fluid elevator-page__container">
+            <div class="sana-section-heading">
+                <div class="sana-section-heading__copy">
+                    <span class="sana-kicker">SPECIALIST MAGAZINE</span>
+                    <h2>دانشنامه آسانسور</h2>
+                    <p>مطالب تخصصی برای انتخاب، بهره‌برداری، نگهداری و شناخت فناوری‌های آسانسور.</p>
+                </div>
+                <a class="sana-section-heading__link" href="{% url 'home:new' %}">مشاهده همه مقالات</a>
+            </div>
+
+            {% if articles %}
+                <div class="sana-magazine__grid">
+                    {% for article in articles %}
+                        <a class="sana-article-card" href="{% url 'home:detail_new' article.slug %}">
+                            <div class="sana-article-card__media">
+                                {% if article.sub_img %}
+                                    <img src="{{ article.sub_img.url }}" alt="{{ article.sub_titer }}" loading="lazy">
+                                {% else %}
+                                    <div class="sana-article-card__fallback">
+                                        <i class="bi bi-journal-text"></i>
+                                    </div>
+                                {% endif %}
+                            </div>
+                            <div class="sana-article-card__body">
+                                <h3>{{ article.sub_titer }}</h3>
+                                <p>{{ article.sub_summary }}</p>
+                                <div class="sana-article-card__meta">
+                                    <span><i class="bi bi-clock"></i> {{ article.reading_time }} دقیقه</span>
+                                    <time datetime="{{ article.sub_update_date|date:'Y-m-d' }}">
+                                        {{ article.sub_update_date|to_jalali:"%Y/%m/%d" }}
+                                    </time>
+                                </div>
+                            </div>
+                        </a>
+                    {% endfor %}
+                </div>
+            {% else %}
+                <div class="sana-empty">مقالات تخصصی سانا صنعت به‌زودی منتشر می‌شوند.</div>
+            {% endif %}
+        </div>
+    </section>
+
+    <section class="elevator-page__cta">
+        <div class="container-fluid elevator-page__container">
+            <div>
+                <span class="sana-kicker">LET'S TALK</span>
+                <h2>برای پروژه‌تان، انتخاب را از نیاز واقعی شروع کنید.</h2>
+                <p>مشخصات ساختمان و نوع کاربری را با ما مطرح کنید تا راهکار مناسب بررسی شود.</p>
+            </div>
+            <a class="sana-btn sana-btn--primary" href="{% url 'maintenance:visit_request' %}">
+                درخواست بازدید و مشاوره
+                <i class="bi bi-arrow-left"></i>
+            </a>
+        </div>
+    </section>
+
+</main>
 {% endblock %}
