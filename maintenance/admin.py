@@ -1,5 +1,5 @@
 from django.contrib import admin
-from .models import VisitRequest, Elevator, MaintenanceContract, ServiceRecord
+from .models import VisitRequest, Elevator, MaintenanceContract, ServiceRecord, MaintenanceService
 
 
 @admin.register(VisitRequest)
@@ -40,3 +40,11 @@ class ServiceRecordAdmin(admin.ModelAdmin):
         'elevator__name', 'contract__contract_number',
         'technician_name',
     )
+
+@admin.register(MaintenanceService)
+class MaintenanceServiceAdmin(admin.ModelAdmin):
+    list_display = ('title', 'is_featured', 'is_active', 'sort_order', 'updated_at')
+    list_filter = ('is_featured', 'is_active')
+    search_fields = ('title', 'short_description', 'description')
+    prepopulated_fields = {'slug': ('title',)}
+    list_editable = ('is_featured', 'is_active', 'sort_order')
