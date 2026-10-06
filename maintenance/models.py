@@ -186,3 +186,30 @@ class ServiceRecord(models.Model):
 
     def __str__(self):
         return f'{self.elevator} - {self.service_date}'
+
+class MaintenanceService(models.Model):
+    title = models.CharField(max_length=150, verbose_name='عنوان خدمت')
+    slug = models.SlugField(max_length=180, unique=True, allow_unicode=True, blank=True)
+    short_description = models.TextField(max_length=300, blank=True, verbose_name='شرح کوتاه')
+    description = models.TextField(blank=True, verbose_name='توضیحات کامل')
+    icon = models.CharField(max_length=80, blank=True, verbose_name='آیکون Bootstrap')
+    image = models.ImageField(upload_to='maintenance_services', null=True, blank=True, verbose_name='تصویر')
+    is_featured = models.BooleanField(default=False, verbose_name='نمایش ویژه')
+    is_active = models.BooleanField(default=True, verbose_name='فعال')
+    sort_order = models.PositiveSmallIntegerField(default=0, verbose_name='ترتیب نمایش')
+    created_at = models.DateTimeField(auto_now_add=True, verbose_name='تاریخ ایجاد')
+    updated_at = models.DateTimeField(auto_now=True, verbose_name='آخرین ویرایش')
+
+    class Meta:
+        verbose_name = 'خدمت نگهداری'
+        verbose_name_plural = 'خدمات نگهداری'
+        ordering = ['sort_order', 'title']
+
+    def save(self, *args, **kwargs):
+        if not self.slug:
+            from django.utils.text import slugify
+            self.slug = slugify(self.title, allow_unicode=True)
+        super().save(*args, **kwargs)
+
+    def __str__(self):
+        return self.title
