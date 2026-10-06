@@ -25,6 +25,9 @@ class Project(models.Model):
     location = models.CharField(max_length=250, blank=True, verbose_name='موقعیت پروژه')
     full_address = models.TextField(blank=True, verbose_name='آدرس کامل')
     public_location = models.CharField(max_length=250, blank=True, verbose_name='موقعیت قابل نمایش')
+    source_row_number = models.PositiveIntegerField(null=True, blank=True, unique=True, verbose_name='ردیف منبع')
+    source_request_date = models.CharField(max_length=10, blank=True, verbose_name='تاریخ درخواست منبع')
+    construction_year = models.PositiveSmallIntegerField(null=True, blank=True, verbose_name='سال ساخت')
     project_type = models.CharField(
         max_length=20,
         choices=PROJECT_TYPES,
