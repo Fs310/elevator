@@ -1,17 +1,21 @@
 import re
+import zipfile
 from pathlib import Path
+from xml.etree import ElementTree as ET
 
 import jdatetime
 from django.conf import settings
 from django.core.management.base import BaseCommand, CommandError
-from openpyxl import load_workbook
 
 from Home.models import Client
 from projects.models import Project
 
 
+NS = {'main': 'http://schemas.openxmlformats.org/spreadsheetml/2006/main'}
+
+
 class Command(BaseCommand):
-    help = 'Import project records from the Sana project Excel file.'
+    help = 'Import project records from the Sana project Excel file without external Excel packages.'
 
     def add_arguments(self, parser):
         parser.add_argument(
@@ -26,18 +30,12 @@ class Command(BaseCommand):
         parts = [p.strip() for p in re.split(r'[-–—]', address) if p.strip()]
         if not parts:
             return ''
-        city = parts[0]
-        if len(parts) == 1:
-            return city
-        second = parts[1]
-        if re.search(r'پلاک|شماره|کد نوسازی', second):
-            return city
-        return f'{city}، {second}'
+        return '، '.join(parts[:2])
 
     @staticmethod
     def jalali_to_gregorian(value):
         value = str(value or '').strip()
-        if not re.fullmatch(r'\\d{4}/\\d{1,2}/\\d{1,2}', value):
+        if not re.fullmatch(r'\d{4}/\d{1,2}/\d{1,2}', value):
             return None
         y, m, d = map(int, value.split('/'))
         try:
@@ -45,22 +43,60 @@ class Command(BaseCommand):
         except ValueError:
             return None
 
+    @staticmethod
+    def _xlsx_rows(path):
+        try:
+            archive = zipfile.ZipFile(path)
+        except (zipfile.BadZipFile, OSError) as exc:
+            raise CommandError(f'Invalid Excel file: {exc}') from exc
+
+        with archive:
+            shared_strings = []
+            if 'xl/sharedStrings.xml' in archive.namelist():
+                root = ET.fromstring(archive.read('xl/sharedStrings.xml'))
+                for item in root.findall('main:si', NS):
+                    shared_strings.append(''.join(item.itertext()))
+
+            sheet_path = 'xl/worksheets/sheet1.xml'
+            if sheet_path not in archive.namelist():
+                raise CommandError('Could not locate the first worksheet in the Excel file.')
+
+            root = ET.fromstring(archive.read(sheet_path))
+            for row in root.findall('.//main:sheetData/main:row', NS):
+                values = {}
+                for cell in row.findall('main:c', NS):
+                    ref = cell.attrib.get('r', '')
+                    match = re.match(r'([A-Z]+)', ref)
+                    if not match:
+                        continue
+                    col = match.group(1)
+                    value_node = cell.find('main:v', NS)
+                    inline_node = cell.find('main:is', NS)
+                    if inline_node is not None:
+                        value = ''.join(inline_node.itertext())
+                    elif value_node is None:
+                        value = ''
+                    else:
+                        value = value_node.text or ''
+                        if cell.attrib.get('t') == 's':
+                            try:
+                                value = shared_strings[int(value)]
+                            except (ValueError, IndexError):
+                                value = ''
+                    values[col] = value
+                yield values
+
     def handle(self, *args, **options):
         path = Path(options['file'])
         if not path.exists():
             raise CommandError(f'Excel file not found: {path}')
 
-        wb = load_workbook(path, read_only=True, data_only=True)
-        if 'لیست درخواست ها' not in wb.sheetnames:
-            raise CommandError('Sheet «لیست درخواست ها» was not found.')
-
-        ws = wb['لیست درخواست ها']
-        rows = ws.iter_rows(values_only=True)
+        rows = self._xlsx_rows(path)
         headers = next(rows, None)
         if not headers:
             raise CommandError('Excel sheet is empty.')
 
-        header_map = {str(v).strip(): i for i, v in enumerate(headers) if v is not None}
+        header_map = {str(v).strip(): k for k, v in headers.items() if v is not None}
         required = ['مالک', 'تاریخ درخواست', 'آدرس', 'سال ساخت']
         missing = [h for h in required if h not in header_map]
         if missing:
@@ -69,12 +105,12 @@ class Command(BaseCommand):
         created = updated = clients_created = 0
 
         for row in rows:
-            owner = str(row[header_map['مالک']] or '').strip()
-            request_date = str(row[header_map['تاریخ درخواست']] or '').strip()
-            full_address = str(row[header_map['آدرس']] or '').strip()
-            source_row = row[0]
+            owner = str(row.get(header_map['مالک'], '') or '').strip()
+            request_date = str(row.get(header_map['تاریخ درخواست'], '') or '').strip()
+            full_address = str(row.get(header_map['آدرس'], '') or '').strip()
+            source_row = row.get('A', '')
             try:
-                source_row = int(source_row)
+                source_row = int(float(source_row))
             except (TypeError, ValueError):
                 continue
 
@@ -87,16 +123,15 @@ class Command(BaseCommand):
                 clients_created += 1
 
             public_location = self.public_location(full_address)
-            construction_year = row[header_map['سال ساخت']]
+            raw_year = row.get(header_map['سال ساخت'], '')
             try:
-                construction_year = int(construction_year) if construction_year not in (None, '') else None
+                construction_year = int(float(raw_year)) if raw_year not in (None, '') else None
             except (TypeError, ValueError):
                 construction_year = None
 
-            title = f'پروژه {source_row} - {owner}'
             defaults = {
                 'client': client,
-                'title': title,
+                'title': f'پروژه {source_row} - {owner}',
                 'short_description': 'پروژه ثبت‌شده در سوابق شرکت',
                 'location': public_location,
                 'full_address': full_address,
