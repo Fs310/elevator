@@ -278,7 +278,7 @@
                             <div class="sana-project-card__body">
                                 <div class="sana-project-card__meta">
                                     <span>{{ project.get_project_type_display }}</span>
-                                    {% if project.location %}<span>{{ project.location }}</span>{% endif %}
+                                    {% if project.public_location %}<span>{{ project.public_location }}</span>{% endif %}
                                 </div>
                                 <h3>{{ project.title }}</h3>
                                 {% if project.short_description %}<p>{{ project.short_description }}</p>{% endif %}
