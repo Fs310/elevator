@@ -26,11 +26,21 @@ class Command(BaseCommand):
 
     @staticmethod
     def public_location(address):
+        """
+        Return only a broad public area, never the full street address.
+        Keep the city and neighborhood when the address starts with Mashhad;
+        otherwise expose only the first address component.
+        """
         address = str(address or '').strip()
-        parts = [p.strip() for p in re.split(r'[-–—]', address) if p.strip()]
+        parts = [p.strip() for p in re.split(r'\s*[,،\-–—]\s*', address) if p.strip()]
         if not parts:
             return ''
-        return '، '.join(parts[:2])
+
+        city_names = {'مشهد', 'مشهد مقدس'}
+        if parts[0] in city_names and len(parts) > 1:
+            return '، '.join(parts[:2])
+
+        return parts[0]
 
     @staticmethod
     def jalali_to_gregorian(value):
