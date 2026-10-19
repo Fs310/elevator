@@ -124,7 +124,14 @@ class Command(BaseCommand):
                 client = Client.objects.create(Cname=owner, tel=None)
                 clients_created += 1
 
-            public_location = self.public_location(full_address)
+            # Prefer a manually curated public location from Excel when provided.
+            public_location_column = header_map.get('موقعیت قابل نمایش')
+            custom_public_location = (
+                str(row.get(public_location_column, '') or '').strip()
+                if public_location_column
+                else ''
+            )
+            public_location = custom_public_location or self.public_location(full_address)
             raw_year = row.get(header_map['سال ساخت'], '')
             try:
                 if raw_year in (None, '') or str(raw_year).strip() in {'0', '0.0'}:
