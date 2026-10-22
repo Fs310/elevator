@@ -11153,6 +11153,28 @@
         line-height: 1.9;
     }
 
+    .footer_section .footer_contact-list .icon {
+        align-items: center;
+        gap: 10px;
+        font-size: 12px;
+        line-height: 1.9;
+    }
+
+    .footer_section .footer_contact-list .icon a,
+    .footer_section .footer_contact-list .icon span {
+        font-size: 12px !important;
+        line-height: 1.9 !important;
+        font-weight: 400;
+    }
+
+    .footer_section .footer_contact-list .icon i {
+        flex: 0 0 16px;
+        width: 16px;
+        font-size: 15px;
+        text-align: center;
+        margin-top: 0;
+    }
+
     .footer_section .footer-bottom {
         margin-top: 0 !important;
         padding: 18px 0 22px !important;
