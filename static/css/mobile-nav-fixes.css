@@ -244,3 +244,14 @@
         font-size: 10px;
     }
 }
+
+/* XL tablet menu: blend the expanded panel with the dark header. */
+@media (min-width: 992px) and (max-width: 1199.98px) {
+    .header_section .nav-coll {
+        background: rgba(32, 38, 43, .94) !important;
+        backdrop-filter: blur(12px) !important;
+        -webkit-backdrop-filter: blur(12px) !important;
+        border: 1px solid rgba(255, 255, 255, .10) !important;
+    }
+}
+
