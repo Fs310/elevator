@@ -56,3 +56,10 @@
     }
 
 }
+
+/* XL — slightly reduce homepage hero button typography at 1200–1399px. */
+@media (min-width: 1200px) and (max-width: 1399.98px) {
+    .sana-hero .sana-actions .sana-btn {
+        font-size: 13px !important;
+    }
+}
