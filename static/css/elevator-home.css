@@ -38,13 +38,8 @@ body {
     min-height: 70px;
 }
 
-.navbar-brand {
-    width: 205px;
-    margin-left: 12px;
-}
-
 .navbar-brand img {
-    max-height: 70px;
+    max-height: 80px;
     width: auto;
     object-fit: contain;
 }
@@ -52,6 +47,17 @@ body {
 .header_section .nav-coll {
     gap: 10px;
 }
+
+.header_section .nav-coll .navbar-nav {
+    flex-direction: row;
+    flex-wrap: nowrap;
+    align-items: center;
+    justify-content: center;
+    min-width: 0;
+    width: 100%;
+    gap: 20px;
+}
+
 
 .header_section .nav-link {
     color: rgba(255, 255, 255, .88);
@@ -70,8 +76,8 @@ body {
 
 .header_section .btn-box a {
     min-width: 188px;
-    height: 46px;
-    padding-inline: 22px;
+    height: 44px;
+    padding-inline: 20px;
     display: inline-flex;
     justify-content: center;
     align-items: center;
@@ -79,6 +85,7 @@ body {
     background: var(--sana-yellow);
     color: var(--sana-ink);
     box-shadow: 0 7px 20px rgba(245, 196, 0, .11);
+    font-size: 14px;
 }
 
 .navbar-toggler span {
@@ -95,20 +102,20 @@ body {
 
 .dropdown-menu {
     background: #101720;
-    border-color: rgba(255,255,255,.08);
+    border-color: rgba(255, 255, 255, .08);
 }
 
 .dropdown-item {
-    color: rgba(255,255,255,.9);
+    color: rgba(255, 255, 255, .9);
 }
 
 .dropdown-item:hover {
-    background: rgba(245,196,0,.08);
+    background: rgba(245, 196, 0, .08);
     color: var(--sana-yellow);
 }
 
 .mobile-nav-footer {
-    border-top-color: rgba(255,255,255,.08);
+    border-top-color: rgba(255, 255, 255, .08);
 }
 
 .mobile-nav-footer .btn {
@@ -173,9 +180,9 @@ body {
 
 .sana-section-heading h2 {
     margin: 0;
-    font-size: clamp(28px, 3vw, 46px);
     line-height: 1.18;
     letter-spacing: -.03em;
+    font-size: 38px;
 }
 
 .sana-section-heading p {
@@ -223,9 +230,8 @@ body {
     content: "";
     position: absolute;
     inset: 0;
-    background:
-        linear-gradient(90deg, rgba(5, 9, 14, .9) 0%, rgba(5, 9, 14, .58) 42%, rgba(5, 9, 14, .18) 75%, rgba(5, 9, 14, .26) 100%),
-        linear-gradient(180deg, rgba(5, 9, 14, .2), rgba(5, 9, 14, .8));
+    background: linear-gradient(90deg, rgba(5, 9, 14, .9) 0%, rgba(5, 9, 14, .58) 42%, rgba(5, 9, 14, .18) 75%, rgba(5, 9, 14, .26) 100%),
+    linear-gradient(180deg, rgba(5, 9, 14, .2), rgba(5, 9, 14, .8));
 }
 
 .sana-hero__content {
@@ -253,7 +259,7 @@ body {
     letter-spacing: .2em;
 }
 
-.sana-hero__eyebrow::before {
+.sana-hero__eyebrow::after {
     content: "";
     width: 30px;
     height: 2px;
@@ -262,7 +268,7 @@ body {
 
 .sana-hero h1 {
     margin: 0;
-    font-size: clamp(48px, 7vw, 88px);
+    font-size: 62px;
     line-height: 1.02;
     letter-spacing: -.05em;
     max-width: 670px;
@@ -276,8 +282,8 @@ body {
 .sana-hero__copy > p {
     max-width: 590px;
     margin: 24px 0 0;
-    color: rgba(255,255,255,.83);
-    font-size: 17px;
+    color: rgba(255, 255, 255, .83);
+    font-size: 15px;
     line-height: 2;
 }
 
@@ -289,29 +295,30 @@ body {
 }
 
 .sana-btn {
-    min-height: 50px;
+    min-height: 42px;
     padding: 0 22px;
     border-radius: 999px;
     display: inline-flex;
     align-items: center;
     justify-content: center;
-    gap: 9px;
+    gap: 8px;
     font-size: 14px;
     font-weight: 800;
     text-decoration: none;
+    padding-inline: 17px;
     transition: transform .25s ease, box-shadow .25s ease, background .25s ease;
 }
 
 .sana-btn--primary {
     background: var(--sana-yellow);
     color: var(--sana-ink);
-    box-shadow: 0 14px 32px rgba(245,196,0,.18);
+    box-shadow: 0 14px 32px rgba(245, 196, 0, .18);
 }
 
 .sana-btn--ghost {
     color: #fff;
-    border: 1px solid rgba(255,255,255,.35);
-    background: rgba(255,255,255,.04);
+    border: 1px solid rgba(255, 255, 255, .35);
+    background: rgba(255, 255, 255, .04);
 }
 
 .sana-btn:hover {
@@ -320,12 +327,12 @@ body {
 
 .sana-btn--primary:hover {
     color: var(--sana-ink);
-    box-shadow: 0 18px 38px rgba(245,196,0,.24);
+    box-shadow: 0 18px 38px rgba(245, 196, 0, .24);
 }
 
 .sana-btn--ghost:hover {
     color: #fff;
-    background: rgba(255,255,255,.1);
+    background: rgba(255, 255, 255, .1);
 }
 
 .sana-hero__scroll {
@@ -352,20 +359,20 @@ body {
     display: grid;
     grid-template-columns: repeat(4, 1fr);
     background: rgba(9, 14, 19, .92);
-    border: 1px solid rgba(255,255,255,.08);
-    box-shadow: 0 20px 40px rgba(0,0,0,.18);
+    border: 1px solid rgba(255, 255, 255, .08);
+    box-shadow: 0 20px 40px rgba(0, 0, 0, .18);
 }
 
 .sana-trust__item {
-     min-height: 112px;
+    min-height: 112px;
     padding: 22px 24px;
     display: flex;
     flex-direction: column;
     align-items: center;
-    justify-content: center!important; /* وسط‌چین افقی */
+    justify-content: center !important; /* وسط‌چین افقی */
     gap: 10px;
     color: #fff;
-    border-inline-start: 1px solid rgba(255,255,255,.08);
+    border-inline-start: 1px solid rgba(255, 255, 255, .08);
     text-align: center;
     box-sizing: border-box;
 }
@@ -373,6 +380,7 @@ body {
 .sana-trust__item:first-child {
     border-inline-start: 0;
 }
+
 .sana-trust__item > div {
     display: flex;
     flex-direction: column;
@@ -380,16 +388,17 @@ body {
     justify-content: center;
     text-align: center;
 }
+
 .sana-trust__icon {
     width: 48px;
     height: 48px;
     flex: 0 0 auto;
     place-items: center;
-    border: 1px solid rgba(245,196,0,.35);
+    border: 1px solid rgba(245, 196, 0, .35);
     border-radius: 15px;
-    color: var(--sana-yellow)!important;
-    font-size: 21px!important;
-    display: flex!important;
+    color: var(--sana-yellow) !important;
+    font-size: 21px !important;
+    display: flex !important;
     justify-content: center;
     align-items: center;
 }
@@ -403,7 +412,7 @@ body {
 .sana-trust__item span {
     display: block;
     margin-top: 0;
-    color: rgba(255,255,255,.55);
+    color: rgba(255, 255, 255, .55);
     font-size: 12px;
     text-align: center;
 }
@@ -426,9 +435,9 @@ body {
     display: flex;
     flex-direction: column;
     background: #fff;
-    border: 1px solid rgba(10,13,18,.09);
+    border: 1px solid rgba(10, 13, 18, .09);
     border-radius: 10px;
-    box-shadow: 0 12px 32px rgba(9,15,22,.045);
+    box-shadow: 0 12px 32px rgba(9, 15, 22, .045);
     overflow: hidden;
     counter-increment: solution;
 }
@@ -448,7 +457,7 @@ body {
     position: absolute;
     left: 20px;
     top: 17px;
-    color: rgba(10,13,18,.055);
+    color: rgba(10, 13, 18, .055);
     font-size: 42px;
     line-height: 1;
     font-weight: 900;
@@ -466,7 +475,7 @@ body {
     background: var(--sana-ink);
     color: var(--sana-yellow);
     font-size: 22px;
-    box-shadow: 0 8px 18px rgba(10,13,18,.12);
+    box-shadow: 0 8px 18px rgba(10, 13, 18, .12);
 }
 
 .sana-solution-card h3 {
@@ -488,9 +497,8 @@ body {
     position: relative;
     padding: 72px 0;
     color: #fff;
-    background:
-        radial-gradient(circle at 20% 15%, rgba(245,196,0,.08), transparent 25%),
-        linear-gradient(135deg, #080d12 0%, #101820 54%, #070b10 100%);
+    background: radial-gradient(circle at 20% 15%, rgba(245, 196, 0, .08), transparent 25%),
+    linear-gradient(135deg, #080d12 0%, #101820 54%, #070b10 100%);
     overflow: hidden;
 }
 
@@ -499,9 +507,8 @@ body {
     position: absolute;
     inset: 0;
     opacity: .12;
-    background-image:
-        linear-gradient(rgba(255,255,255,.08) 1px, transparent 1px),
-        linear-gradient(90deg, rgba(255,255,255,.08) 1px, transparent 1px);
+    background-image: linear-gradient(rgba(255, 255, 255, .08) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(255, 255, 255, .08) 1px, transparent 1px);
     background-size: 72px 72px;
     pointer-events: none;
 }
@@ -517,15 +524,15 @@ body {
     grid-template-areas: "nav visual detail";
     overflow: hidden;
     background: #0a1016;
-    border: 1px solid rgba(255,255,255,.1);
-    box-shadow: 0 28px 70px rgba(0,0,0,.3);
+    border: 1px solid rgba(255, 255, 255, .1);
+    box-shadow: 0 28px 70px rgba(0, 0, 0, .3);
     direction: ltr;
 }
 
 .sana-showroom__nav {
     grid-area: nav;
     padding: 34px 30px 30px;
-    background: linear-gradient(180deg, rgba(10,16,22,.98), rgba(6,11,16,.96));
+    background: linear-gradient(180deg, rgba(10, 16, 22, .98), rgba(6, 11, 16, .96));
     direction: rtl;
     display: flex;
     flex-direction: column;
@@ -540,14 +547,14 @@ body {
 .sana-showroom__nav h2 {
     margin: 0;
     color: #fff;
-    font-size: clamp(28px, 3vw, 44px);
+    font-size: 38px;
     line-height: 1.2;
     letter-spacing: -.035em;
 }
 
 .sana-showroom__nav > p {
     margin: 14px 0 0;
-    color: rgba(255,255,255,.62);
+    color: rgba(255, 255, 255, .62);
     font-size: 13px;
     line-height: 2;
 }
@@ -572,7 +579,7 @@ body {
 .sana-showroom__all:hover {
     color: var(--sana-ink);
     transform: translateY(-2px);
-    box-shadow: 0 8px 18px rgba(245,196,0,.16);
+    box-shadow: 0 8px 18px rgba(245, 196, 0, .16);
 }
 
 .sana-showroom__menu {
@@ -591,8 +598,8 @@ body {
     display: flex;
     align-items: center;
     gap: 10px;
-    background: rgba(255,255,255,.055);
-    color: rgba(255,255,255,.72);
+    background: rgba(255, 255, 255, .055);
+    color: rgba(255, 255, 255, .72);
     font: inherit;
     font-size: 12px;
     cursor: pointer;
@@ -602,18 +609,18 @@ body {
 
 .sana-showroom__menu-item i {
     width: 18px;
-    color: rgba(255,255,255,.45);
+    color: rgba(255, 255, 255, .45);
 }
 
 .sana-showroom__menu-item:hover {
     color: #fff;
-    background: rgba(255,255,255,.09);
+    background: rgba(255, 255, 255, .09);
 }
 
 .sana-showroom__menu-item.is-active {
     color: var(--sana-yellow);
-    background: rgba(245,196,0,.08);
-    border-color: rgba(245,196,0,.65);
+    background: rgba(245, 196, 0, .08);
+    border-color: rgba(245, 196, 0, .65);
 }
 
 .sana-showroom__menu-item.is-active i {
@@ -646,9 +653,8 @@ body {
     content: "";
     position: absolute;
     inset: 0;
-    background:
-        linear-gradient(90deg, rgba(5,8,12,.08), rgba(5,8,12,.04) 55%, rgba(5,8,12,.56) 100%),
-        linear-gradient(180deg, rgba(5,8,12,.04), rgba(5,8,12,.25));
+    background: linear-gradient(90deg, rgba(5, 8, 12, .08), rgba(5, 8, 12, .04) 55%, rgba(5, 8, 12, .56) 100%),
+    linear-gradient(180deg, rgba(5, 8, 12, .04), rgba(5, 8, 12, .25));
 }
 
 .sana-showroom__slide img {
@@ -666,7 +672,7 @@ body {
     display: flex;
     align-items: baseline;
     gap: 5px;
-    color: rgba(255,255,255,.5);
+    color: rgba(255, 255, 255, .5);
     direction: ltr;
     font-size: 11px;
     font-weight: 600;
@@ -692,9 +698,9 @@ body {
     height: 34px;
     display: grid;
     place-items: center;
-    border: 1px solid rgba(255,255,255,.26);
+    border: 1px solid rgba(255, 255, 255, .26);
     border-radius: 50%;
-    background: rgba(0,0,0,.22);
+    background: rgba(0, 0, 0, .22);
     color: #fff;
     cursor: pointer;
     backdrop-filter: blur(6px);
@@ -703,17 +709,17 @@ body {
 
 .sana-showroom__arrow:hover {
     color: var(--sana-yellow);
-    border-color: rgba(245,196,0,.7);
-    background: rgba(0,0,0,.4);
+    border-color: rgba(245, 196, 0, .7);
+    background: rgba(0, 0, 0, .4);
 }
 
 .sana-showroom__detail {
     grid-area: detail;
     padding: 34px 28px 30px;
     display: flex;
-    align-items: center;
-    background: linear-gradient(180deg, rgba(9,14,19,.98), rgba(11,17,23,.94));
-    border-inline-start: 1px solid rgba(255,255,255,.09);
+    align-items: start;
+    background: linear-gradient(180deg, rgba(9, 14, 19, .98), rgba(11, 17, 23, .94));
+    border-inline-start: 1px solid rgba(255, 255, 255, .09);
     direction: rtl;
 }
 
@@ -728,7 +734,7 @@ body {
 
 .sana-showroom__panel-kicker {
     color: var(--sana-yellow);
-    font-size: 10px;
+    font-size: 12px;
     font-weight: 800;
 }
 
@@ -741,14 +747,14 @@ body {
 
 .sana-showroom__panel > p {
     margin: 12px 0 0;
-    color: rgba(255,255,255,.62);
+    color: rgba(255, 255, 255, .62);
     font-size: 12px;
     line-height: 2.05;
 }
 
 .sana-showroom__features {
     margin-top: 20px;
-    border-top: 1px solid rgba(255,255,255,.1);
+    border-top: 1px solid rgba(255, 255, 255, .1);
 }
 
 .sana-showroom__feature {
@@ -757,84 +763,14 @@ body {
     display: flex;
     align-items: center;
     gap: 10px;
-    border-bottom: 1px solid rgba(255,255,255,.08);
-    color: rgba(255,255,255,.72);
+    border-bottom: 1px solid rgba(255, 255, 255, .08);
+    color: rgba(255, 255, 255, .72);
     font-size: 11px;
 }
 
 .sana-showroom__feature i {
     color: var(--sana-yellow);
     font-size: 15px;
-}
-
-@media (max-width: 1199px) {
-    .sana-showroom__frame {
-        grid-template-columns: .82fr 1.35fr .82fr;
-    }
-
-    .sana-showroom__nav {
-        padding-inline: 22px;
-    }
-
-    .sana-showroom__detail {
-        padding-inline: 22px;
-    }
-}
-
-@media (max-width: 991px) {
-    .sana-showroom__frame {
-        grid-template-columns: 1fr 1.45fr;
-        grid-template-areas:
-            "visual visual"
-            "nav detail";
-    }
-
-    .sana-showroom__visual {
-        min-height: 420px;
-    }
-
-    .sana-showroom__nav,
-    .sana-showroom__detail {
-        min-height: 310px;
-    }
-
-    .sana-showroom__nav {
-        justify-content: flex-start;
-    }
-}
-
-@media (max-width: 767px) {
-    .sana-showroom {
-        padding: 56px 0;
-    }
-
-    .sana-showroom__frame {
-        width: min(100% - 24px, 720px);
-        grid-template-columns: 1fr;
-        grid-template-areas:
-            "visual"
-            "nav"
-            "detail";
-    }
-
-    .sana-showroom__visual {
-        min-height: 340px;
-    }
-
-    .sana-showroom__nav,
-    .sana-showroom__detail {
-        min-height: 0;
-        padding: 28px 22px;
-    }
-
-    .sana-showroom__menu {
-        display: grid;
-        grid-template-columns: 1fr 1fr;
-    }
-
-    .sana-showroom__menu-item {
-        justify-content: center;
-    }
 }
 
 .sana-parts {
@@ -845,7 +781,7 @@ body {
     display: grid;
     grid-template-columns: .72fr 1.28fr;
     gap: 30px;
-    align-items: center;
+    align-items: first;
 }
 
 .sana-parts__copy {
@@ -854,7 +790,7 @@ body {
 
 .sana-parts__copy h2 {
     margin: 0;
-    font-size: clamp(30px, 4vw, 52px);
+    font-size: 38px;
     line-height: 1.13;
 }
 
@@ -888,7 +824,7 @@ body {
 .sana-part-card:hover {
     transform: translateY(-4px);
     color: inherit;
-    border-color: rgba(245,196,0,.65);
+    border-color: rgba(245, 196, 0, .65);
     box-shadow: var(--sana-shadow);
 }
 
@@ -942,7 +878,7 @@ body {
     background: #fff;
     text-decoration: none;
     color: inherit;
-    box-shadow: 0 8px 25px rgba(9,15,22,.035);
+    box-shadow: 0 8px 25px rgba(9, 15, 22, .035);
     transition: transform .25s ease, box-shadow .25s ease;
 }
 
@@ -970,11 +906,10 @@ body {
     height: 100%;
     display: grid;
     place-items: center;
-    color: rgba(255,255,255,.72);
+    color: rgba(255, 255, 255, .72);
     font-size: 58px;
-    background:
-        linear-gradient(135deg, rgba(15,25,34,.92), rgba(42,56,68,.8)),
-        repeating-linear-gradient(135deg, transparent 0 22px, rgba(245,196,0,.11) 22px 24px);
+    background: linear-gradient(135deg, rgba(15, 25, 34, .92), rgba(42, 56, 68, .8)),
+    repeating-linear-gradient(135deg, transparent 0 22px, rgba(245, 196, 0, .11) 22px 24px);
 }
 
 .sana-project-card__body {
@@ -1033,7 +968,7 @@ body {
 .sana-article-card:hover {
     color: inherit;
     transform: translateY(-4px);
-    border-color: rgba(245,196,0,.55);
+    border-color: rgba(245, 196, 0, .55);
 }
 
 .sana-article-card__media {
@@ -1055,9 +990,8 @@ body {
     place-items: center;
     font-size: 48px;
     color: var(--sana-yellow);
-    background:
-        linear-gradient(145deg,#172736,#0b1016),
-        radial-gradient(circle at 20% 30%, rgba(245,196,0,.2), transparent 25%);
+    background: linear-gradient(145deg, #172736, #0b1016),
+    radial-gradient(circle at 20% 30%, rgba(245, 196, 0, .2), transparent 25%);
 }
 
 .sana-article-card__body {
@@ -1087,9 +1021,8 @@ body {
 }
 
 .sana-maintenance {
-    background:
-        linear-gradient(120deg, rgba(9,13,18,.95), rgba(19,32,44,.94)),
-        radial-gradient(circle at 82% 30%, rgba(245,196,0,.18), transparent 25%);
+    background: linear-gradient(120deg, rgba(9, 13, 18, .95), rgba(19, 32, 44, .94)),
+    radial-gradient(circle at 82% 30%, rgba(245, 196, 0, .18), transparent 25%);
     color: #fff;
 }
 
@@ -1098,11 +1031,13 @@ body {
     grid-template-columns: 1.1fr .9fr;
     min-height: 360px;
     overflow: hidden;
-    border: 1px solid rgba(255,255,255,.09);
+    border: 1px solid rgba(255, 255, 255, .09);
+    width: min(1320px, calc(100% - 48px));
+    margin-inline: auto;
 }
 
 .sana-maintenance__copy {
-    padding: 60px 54px;
+    padding: 44px 40px;
     display: flex;
     flex-direction: column;
     justify-content: center;
@@ -1111,44 +1046,43 @@ body {
 .sana-maintenance__copy h2 {
     max-width: 600px;
     margin: 0;
-    font-size: clamp(28px,4vw,50px);
     line-height: 1.12;
+    font-size: 38px;
+
 }
 
 .sana-maintenance__copy p {
     max-width: 600px;
     margin: 14px 0 0;
-    color: rgba(255,255,255,.65);
-    line-height: 2;
+    color: rgba(255, 255, 255, .65);
+    font-size: 14px;
+    line-height: 1.9;
 }
 
 .sana-maintenance__visual {
     position: relative;
     min-height: 360px;
     overflow: hidden;
-    background:
-        linear-gradient(135deg, rgba(245,196,0,.22), transparent 34%),
-        linear-gradient(145deg, #26394a, #101820);
+    background: linear-gradient(135deg, rgba(245, 196, 0, .22), transparent 34%),
+    linear-gradient(145deg, #26394a, #101820);
 }
 
 .sana-maintenance__visual::before {
     content: "";
     position: absolute;
     inset: 16% 12% 12% 18%;
-    box-shadow:
-        0 0 0 14px rgba(255,255,255,.025),
-        inset 0 0 60px rgba(0,0,0,.35);
+    box-shadow: 0 0 0 14px rgba(255, 255, 255, .025),
+    inset 0 0 60px rgba(0, 0, 0, .35);
     background: url("/static/img/CTA.png") left / cover;
     transform: scale(1.05);
 }
 
-.sana-maintenance__visual img{
+.sana-maintenance__visual img {
     height: 100%;
     width: 100%;
 
 
 }
-
 
 
 .sana-maintenance__visual::after {
@@ -1167,19 +1101,21 @@ body {
     background: var(--sana-ink);
     color: #fff;
     padding: 48px 0;
+    padding-block: 38px;
 }
 
 .sana-stats__grid {
     display: grid;
-    grid-template-columns: repeat(4,1fr);
-    border-top: 1px solid rgba(255,255,255,.08);
-    border-bottom: 1px solid rgba(255,255,255,.08);
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    border-top: 1px solid rgba(255, 255, 255, .08);
+    border-bottom: 1px solid rgba(255, 255, 255, .08);
 }
 
 .sana-stat {
-    padding: 24px 20px;
+    min-width: 0;
+    padding: 20px 16px;
     text-align: center;
-    border-inline-start: 1px solid rgba(255,255,255,.08);
+    border-inline-start: 1px solid rgba(255, 255, 255, .08);
 }
 
 .sana-stat:first-child {
@@ -1189,22 +1125,30 @@ body {
 .sana-stat strong {
     display: block;
     color: var(--sana-yellow);
-    font-size: clamp(30px,4vw,52px);
     line-height: 1;
+    font-size: 38px;
+    overflow-wrap: anywhere;
+}
+
+.sana-home .sana-stats__grid .sana-stat:nth-child(2) strong,
+.sana-home .sana-stats__grid .sana-stat:nth-child(3) strong {
+    font-size: 28px;
+    line-height: 1.4;
 }
 
 .sana-stat span {
     display: block;
     margin-top: 8px;
-    color: rgba(255,255,255,.68);
-    font-size: 13px;
+    color: rgba(255, 255, 255, .68);
+    font-size: 12px;
+    line-height: 1.7;
 }
 
 .sana-empty {
     padding: 32px;
     border: 1px dashed var(--sana-line);
     border-radius: 18px;
-    background: rgba(255,255,255,.6);
+    background: rgba(255, 255, 255, .6);
     color: var(--sana-muted);
     text-align: center;
 }
@@ -1212,38 +1156,50 @@ body {
 .footer_section {
     margin-top: 0;
     background: #080c11;
-    color: rgba(255,255,255,.72);
-    border-top: 1px solid rgba(255,255,255,.07);
+    color: rgba(255, 255, 255, .72);
+    border-top: 1px solid rgba(255, 255, 255, .07);
+    padding: 0 28px 12px;
+    box-sizing: border-box;
 }
 
 .footer_section .container-fluid {
-    max-width: 1440px;
     margin: 0 auto;
-    padding-inline: 24px;
+    width: 100%;
+    max-width: 1320px;
+    margin-inline: auto;
+    padding-inline: 0;
+    box-sizing: border-box;
 }
 
 .footer-grid {
     display: grid;
-    grid-template-columns: 1.25fr .9fr .9fr .9fr;
-    gap: 30px;
-    padding: 70px 0 42px;
+    grid-template-columns: 1.15fr .9fr .9fr 1fr;
+    gap: 34px;
+    padding: 44px 7px 30px;
+    align-items: start;
 }
 
+.footer-grid > * {
+    min-width: 0;
+}
+
+
 .footer_section h4 {
-    margin: 0 0 15px;
+    margin: 0 0 16px;
     color: #fff;
-    font-size: 15px;
+    font-size: 16px;
 }
 
 .footer_section p,
 .footer_section a,
-.footer_section li {
-    font-size: 12px;
+.footer_section li,
+.footer_section span {
+    font-size: 13px;
     line-height: 2;
 }
 
 .footer_section a {
-    color: rgba(255,255,255,.62);
+    color: rgba(255, 255, 255, .62);
 }
 
 .footer_section a:hover {
@@ -1260,14 +1216,15 @@ body {
 }
 
 .footer-brand img {
-    width: 165px;
-    max-height: 76px;
     object-fit: contain;
     object-position: right center;
+    width: 190px;
+    max-height: 88px;
 }
 
 .footer-brand__copy {
-    max-width: 340px;
+    max-width: 310px;
+    line-height: 1.9;
 }
 
 .footer-reg {
@@ -1294,13 +1251,26 @@ body {
 
 .footer_contact-list .icon {
     display: flex;
-    align-items: flex-start;
-    gap: 9px;
+    align-items: center;
+    gap: 10px;
+    font-size: 12px;
+    line-height: 1.9;
+}
+
+.footer_section .footer_contact-list .icon a,
+.footer_section .footer_contact-list .icon span {
+    font-size: 13px !important;
+    line-height: 1.9 !important;
+    font-weight: 400;
 }
 
 .footer_contact-list i {
     color: var(--sana-yellow);
-    margin-top: 4px;
+    flex: 0 0 16px;
+    width: 16px;
+    font-size: 15px;
+    text-align: center;
+    margin-top: 0;
 }
 
 .footer-socials {
@@ -1314,268 +1284,20 @@ body {
     height: 36px;
     display: grid;
     place-items: center;
-    border: 1px solid rgba(255,255,255,.12);
+    border: 1px solid rgba(255, 255, 255, .12);
     border-radius: 11px;
     color: #fff;
 }
 
 .footer-bottom {
     padding: 18px 0 22px;
-    border-top: 1px solid rgba(255,255,255,.07);
+    border-top: 1px solid rgba(255, 255, 255, .07);
     text-align: center;
+    margin-top: 0;
 }
 
 .footer-bottom small {
-    color: rgba(255,255,255,.42);
+    color: rgba(255, 255, 255, .42);
     font-size: 10px;
 }
 
-@media (max-width: 1199px) {
-    .header_section .nav-link {
-        padding-inline: 9px;
-        font-size: 13px;
-    }
-
-    .sana-container {
-        width: min(100% - 36px, 1180px);
-    }
-
-    .sana-solutions__grid {
-        grid-template-columns: repeat(2, 1fr);
-    }
-
-    .sana-showroom__featured,
-    .sana-maintenance__inner {
-        grid-template-columns: 1fr;
-    }
-
-    .sana-showroom__visual,
-    .sana-maintenance__visual {
-        min-height: 360px;
-    }
-
-    .sana-parts__layout {
-        grid-template-columns: 1fr;
-    }
-
-    .sana-parts__copy {
-        max-width: 680px;
-    }
-}
-
-@media (max-width: 991px) {
-    .header_section .container-fluid {
-        padding-inline: 18px;
-    }
-
-    .navbar-brand {
-        width: 156px;
-    }
-
-    .header_section .nav-coll {
-        background: #0d141c;
-        padding: 12px 10px 18px;
-        border-radius: 0 0 20px 20px;
-        margin-top: 8px;
-    }
-
-    .header_section .nav-link {
-        color: rgba(255,255,255,.88);
-    }
-
-    .sana-hero,
-    .sana-hero__content {
-        min-height: 600px;
-    }
-
-    .sana-hero__copy {
-        padding-block: 74px 118px;
-    }
-
-    .sana-trust {
-        margin-top: 0;
-        padding-top: 12px;
-        background: var(--sana-ink);
-    }
-
-    .sana-trust__grid {
-        grid-template-columns: repeat(2,1fr);
-    }
-
-    .sana-trust__item:nth-child(2) {
-        border-inline-start: 0;
-    }
-
-    .sana-projects__grid,
-    .sana-magazine__grid {
-        grid-template-columns: 1fr 1fr;
-    }
-
-    .footer-grid {
-        grid-template-columns: 1fr 1fr;
-    }
-}
-
-@media (max-width: 767px) {
-    .sana-section {
-        padding: 64px 0;
-    }
-
-    .sana-container {
-        width: min(100% - 24px, 720px);
-    }
-
-    .sana-section-heading {
-        align-items: flex-start;
-        flex-direction: column;
-        margin-bottom: 24px;
-    }
-
-    .sana-hero,
-    .sana-hero__content {
-        min-height: 590px;
-    }
-
-    .sana-hero__copy {
-        padding-block: 64px 120px;
-    }
-
-    .sana-hero h1 {
-        font-size: clamp(42px, 13vw, 64px);
-    }
-
-    .sana-hero__copy > p {
-        font-size: 14px;
-    }
-
-    .sana-trust__grid {
-        grid-template-columns: 1fr 1fr;
-    }
-
-    .sana-trust__item {
-        min-height: 96px;
-        padding: 16px 14px;
-    }
-
-    .sana-trust__item strong {
-        font-size: 12px;
-    }
-
-    .sana-trust__item span {
-        font-size: 10px;
-    }
-
-    .sana-solutions__grid {
-        grid-template-columns: 1fr;
-    }
-
-    .sana-solution-card {
-        min-height: 190px;
-    }
-
-    .sana-showroom__copy {
-        padding: 36px 22px;
-    }
-
-    .sana-showroom__visual {
-        min-height: 320px;
-    }
-
-    .sana-parts__grid {
-        grid-template-columns: 1fr 1fr;
-    }
-
-    .sana-projects__grid,
-    .sana-magazine__grid {
-        grid-template-columns: 1fr;
-    }
-
-    .sana-project-card__media {
-        height: 220px;
-    }
-
-    .sana-maintenance__copy {
-        padding: 42px 24px;
-    }
-
-    .sana-stats__grid {
-        grid-template-columns: 1fr 1fr;
-    }
-
-    .sana-stat:nth-child(3) {
-        border-inline-start: 0;
-    }
-
-    .footer-grid {
-        grid-template-columns: 1fr;
-        padding-top: 50px;
-    }
-}
-
-@media (max-width: 480px) {
-    .sana-trust__grid,
-    .sana-stats__grid {
-        grid-template-columns: 1fr;
-    }
-
-    .sana-trust__item,
-    .sana-stat {
-        border-inline-start: 0 !important;
-        border-top: 1px solid rgba(255,255,255,.08);
-    }
-
-    .sana-trust__item:first-child,
-    .sana-stat:first-child {
-        border-top: 0;
-    }
-
-    .sana-actions {
-        flex-direction: column;
-        align-items: stretch;
-    }
-
-    .sana-btn {
-        width: 100%;
-    }
-
-    .sana-parts__grid {
-        grid-template-columns: 1fr;
-    }
-
-    .sana-part-card {
-        min-height: 0;
-    }
-}
-
-
-.sana-hero__fallback {
-    width: 100%;
-    height: 100%;
-    background:
-        radial-gradient(circle at 72% 42%, rgba(245,196,0,.22), transparent 20%),
-        linear-gradient(135deg, #243747 0%, #101821 48%, #080d12 100%);
-    position: relative;
-}
-
-.sana-hero__fallback::before {
-    content: "";
-    position: absolute;
-    inset: 10% 10% 8% 58%;
-    border: 1px solid rgba(255,255,255,.14);
-    box-shadow:
-        -80px 0 0 -79px rgba(255,255,255,.14),
-        -160px 0 0 -159px rgba(255,255,255,.1),
-        inset 0 0 70px rgba(0,0,0,.35);
-}
-
-.sana-hero__fallback::after {
-    content: "SANA SANAT";
-    position: absolute;
-    left: 7%;
-    bottom: 9%;
-    color: rgba(255,255,255,.055);
-    font-size: clamp(54px, 10vw, 160px);
-    font-weight: 900;
-    letter-spacing: -.06em;
-    white-space: nowrap;
-}
