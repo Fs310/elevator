@@ -6,365 +6,378 @@
 {% block title %}سانا صنعت | طراحی، نصب و نگهداری آسانسور{% endblock %}
 
 {% block body %}
-<main class="sana-home">
+    <main class="sana-home">
 
-    <section class="sana-hero" aria-labelledby="hero-title">
-        <div class="sana-hero__media" aria-hidden="true">
-                <img src="{% static 'img/Golden Skyline Elevator Terrace.png' %}" alt="" fetchpriority="high" decoding="async">
-{#                <div class="sana-hero__fallback"></div>#}
-        </div>
-
-        <div class="sana-container sana-hero__content">
-            <div class="sana-hero__copy">
-                <span class="sana-hero__eyebrow">SANA SANAT · ELEVATOR SOLUTIONS</span>
-                <h1 id="hero-title">حرکتی مطمئن<br><span>در معماری مدرن</span></h1>
-                <p>طراحی، تولید، نصب، نوسازی و سرویس آسانسور با نگاهی دقیق به معماری ساختمان، کیفیت اجرا و تجربه‌ای که هر روز با آن زندگی می‌کنیم.</p>
-
-                <div class="sana-actions">
-                    <a class="sana-btn sana-btn--primary" href="{% url 'maintenance:visit_request' %}">
-                        درخواست بازدید و مشاوره
-                        <i class="bi bi-arrow-left" aria-hidden="true"></i>
-                    </a>
-                    <a class="sana-btn sana-btn--ghost" href="{% url 'elevator_packages:list' %}">
-                        مشاهده انواع آسانسور
-                        <i class="bi bi-grid-3x3-gap" aria-hidden="true"></i>
-                    </a>
-                </div>
-            </div>
-        </div>
-
-        <div class="sana-hero__scroll" aria-hidden="true">SCROLL</div>
-    </section>
-
-    <section class="sana-trust" aria-label="مزایای سانا صنعت">
-        <div class="sana-container">
-            <div class="sana-trust__grid">
-                <article class="sana-trust__item">
-                    <span class="sana-trust__icon"><i class="bi bi-shield-check"></i></span>
-                    <div>
-                        <strong>استاندارد و ایمنی</strong>
-                        <span>نگاه دقیق به کیفیت و الزامات فنی</span>
-                    </div>
-                </article>
-                <article class="sana-trust__item">
-                    <span class="sana-trust__icon"><i class="bi bi-cpu"></i></span>
-                    <div>
-                        <strong>تکنولوژی روز</strong>
-                        <span>راهکارهای متناسب با پروژه‌های امروز</span>
-                    </div>
-                </article>
-                <article class="sana-trust__item">
-                    <span class="sana-trust__icon"><i class="bi bi-diagram-3"></i></span>
-                    <div>
-                        <strong>تیم متخصص</strong>
-                        <span>از طراحی و نصب تا نگهداری</span>
-                    </div>
-                </article>
-                <article class="sana-trust__item">
-                    <span class="sana-trust__icon"><i class="bi bi-clock-history"></i></span>
-                    <div>
-                        <strong>پشتیبانی مداوم</strong>
-                        <span>همراهی پس از اجرا و در طول بهره‌برداری</span>
-                    </div>
-                </article>
-            </div>
-        </div>
-    </section>
-
-    <section class="sana-section sana-section--light sana-solutions" aria-labelledby="solutions-title">
-        <div class="sana-container">
-            <div class="sana-section-heading">
-                <div class="sana-section-heading__copy">
-                    <span class="sana-kicker">OUR SERVICE</span>
-                    <h2 id="solutions-title">از ایده تا بهره‌برداری، کنار شما هستیم.</h2>
-                    <p>ساختار خدمات سانا صنعت بر اساس نیاز واقعی پروژه‌های آسانسور طراحی شده است.</p>
-                </div>
+        <section class="sana-hero" aria-labelledby="hero-title">
+            <div class="sana-hero__media" aria-hidden="true">
+                <img src="{% static 'img/Golden Skyline Elevator Terrace.png' %}" alt="" fetchpriority="high"
+                     decoding="async">
+                {#                <div class="sana-hero__fallback"></div>#}
             </div>
 
-            <div class="sana-solutions__grid">
-                <article class="sana-solution-card">
-                    <span class="sana-solution-card__icon"><i class="bi bi-building-add"></i></span>
-                    <h3>پروژه جدید</h3>
-                    <p>طراحی و اجرای آسانسور متناسب با ساختمان و کاربری پروژه.</p>
-                </article>
+            <div class="sana-container sana-hero__content">
+                <div class="sana-hero__copy">
+                    <span class="sana-hero__eyebrow">SANA SANAT · ELEVATOR SOLUTIONS</span>
+                    <h1 id="hero-title">حرکتی مطمئن<br><span>در معماری مدرن</span></h1>
+                    <p>طراحی، تولید، نصب، نوسازی و سرویس آسانسور با نگاهی دقیق به معماری ساختمان، کیفیت اجرا و تجربه‌ای
+                        که هر روز با آن زندگی می‌کنیم.</p>
 
-                <article class="sana-solution-card">
-                    <span class="sana-solution-card__icon"><i class="bi bi-stars"></i></span>
-                    <h3>نوسازی و بهبود</h3>
-                    <p>به‌روزرسانی ظاهر، تجهیزات و عملکرد آسانسورهای موجود.</p>
-                </article>
-
-                <article class="sana-solution-card">
-                    <span class="sana-solution-card__icon"><i class="bi bi-wrench-adjustable-circle"></i></span>
-                    <h3>سرویس و نگهداری</h3>
-                    <p>قراردادهای نگهداری حرفه‌ای برای پروژه‌های خودمان و سایر مجموعه‌ها.</p>
-                </article>
-
-                <article class="sana-solution-card">
-                    <span class="sana-solution-card__icon"><i class="bi bi-cart3"></i></span>
-                    <h3>فروش قطعات</h3>
-                    <p>تأمین قطعات آسانسور با مشخصات فنی و امکان خرید آنلاین.</p>
-                </article>
-            </div>
-        </div>
-    </section>
-
-    <section class="sana-section sana-showroom" aria-labelledby="showroom-title">
-        <div class="sana-showroom__frame">
-            <aside class="sana-showroom__nav">
-                <span class="sana-kicker">ELEVATOR SHOWROOM</span>
-                <h2 id="showroom-title">نمایشگاه انواع آسانسور</h2>
-                <p>آشنایی با راهکارهای آسانسور بر اساس نوع کاربری؛ جزئیات سیستم و مشخصات فنی در صفحه کامل آسانسورها ارائه می‌شود.</p>
-
-                <a class="sana-showroom__all" href="{% url 'elevator_packages:list' %}">
-                    مشاهده همه انواع آسانسور
-                    <i class="bi bi-arrow-left" aria-hidden="true"></i>
-                </a>
-
-                {% if showroom_items %}
-                    <div class="sana-showroom__menu" role="tablist" aria-label="انتخاب کاربری آسانسور">
-                        {% for item in showroom_items %}
-                            <button
-                                type="button"
-                                class="sana-showroom__menu-item{% if forloop.first %} is-active{% endif %}"
-                                data-showroom-index="{{ forloop.counter0 }}"
-                                role="tab"
-                                aria-selected="{% if forloop.first %}true{% else %}false{% endif %}">
-                                <i class="bi {{ item.icon|default:'bi-arrow-up-square' }}" aria-hidden="true"></i>
-                                <span>{{ item.title }}</span>
-                            </button>
-                        {% endfor %}
-                    </div>
-                {% endif %}
-            </aside>
-
-            <div class="sana-showroom__visual" aria-live="polite">
-                {% if showroom_items %}
-                    {% for item in showroom_items %}
-                        <div class="sana-showroom__slide{% if forloop.first %} is-active{% endif %}"
-                             data-showroom-slide="{{ forloop.counter0 }}"
-                             aria-hidden="{% if forloop.first %}false{% else %}true{% endif %}">
-                            {% if item.image %}
-                                <img src="{{ item.image.url }}"
-                                     alt="{{ item.title }}"
-                                     loading="{% if forloop.first %}eager{% else %}lazy{% endif %}"
-                                     decoding="async">
-                            {% else %}
-                                <div class="sana-showroom__placeholder" aria-hidden="true">
-                                    <i class="bi {{ item.icon|default:'bi-arrow-up-square' }}"></i>
-                                </div>
-                            {% endif %}
-                        </div>
-                    {% endfor %}
-
-                    <div class="sana-showroom__counter">
-                        <span class="sana-showroom__current">01</span>
-                        <span>/</span>
-                        <span>{{ showroom_items|length|stringformat:"02d" }}</span>
-                    </div>
-
-                    <div class="sana-showroom__arrows">
-                        <button type="button" class="sana-showroom__arrow" data-showroom-prev aria-label="مورد قبلی">
-                            <i class="bi bi-arrow-right"></i>
-                        </button>
-                        <button type="button" class="sana-showroom__arrow" data-showroom-next aria-label="مورد بعدی">
-                            <i class="bi bi-arrow-left"></i>
-                        </button>
-                    </div>
-                {% else %}
-                    <div class="sana-showroom__placeholder">
-                        <i class="bi bi-arrow-up-square" aria-hidden="true"></i>
-                        <span>دسته‌بندی‌های آسانسور هنوز ثبت نشده‌اند.</span>
-                    </div>
-                {% endif %}
-            </div>
-
-            <div class="sana-showroom__detail">
-                {% if showroom_items %}
-                    {% for item in showroom_items %}
-                        <article class="sana-showroom__panel{% if forloop.first %} is-active{% endif %}"
-                                 data-showroom-panel="{{ forloop.counter0 }}"
-                                 aria-hidden="{% if forloop.first %}false{% else %}true{% endif %}">
-                            <span class="sana-showroom__panel-kicker">کاربری آسانسور</span>
-                            <h3>{{ item.title }}</h3>
-                            <p>{{ item.short_description|default:item.description }}</p>
-
-                            {% with active_features=item.features.all|slice:":4" %}
-                                {% if active_features %}
-                                    <div class="sana-showroom__features">
-                                        {% for feature in active_features %}
-                                            {% if feature.is_active %}
-                                                <div class="sana-showroom__feature">
-                                                    <i class="bi bi-check2" aria-hidden="true"></i>
-                                                    <span>
-                                                        {{ feature.title }}
-                                                        {% if feature.value %}<strong>{{ feature.value }}</strong>{% endif %}
-                                                    </span>
-                                                </div>
-                                            {% endif %}
-                                        {% endfor %}
-                                    </div>
-                                {% endif %}
-                            {% endwith %}
-                        </article>
-                    {% endfor %}
-                {% endif %}
-            </div>
-        </div>
-    </section>
-
-    <section class="sana-section sana-parts" aria-labelledby="parts-title">
-        <div class="sana-container">
-            <div class="sana-parts__layout">
-                <div class="sana-parts__copy">
-                    <span class="sana-kicker">ELEVATOR PARTS</span>
-                    <h2 id="parts-title">فروش قطعات آسانسور</h2>
-                    <p>دسته‌بندی‌های اصلی قطعات را ببینید؛ جزئیات و زیر‌دسته‌ها در فروشگاه در دسترس هستند.</p>
-                    <a class="sana-btn sana-btn--primary" href="{% url 'products:list' %}">
-                        ورود به فروشگاه
-                        <i class="bi bi-arrow-left"></i>
-                    </a>
-                </div>
-
-                <div class="sana-parts__grid">
-                    {% for category in part_categories %}
-                        <a class="sana-part-card sana-part-card--category"
-                           href="{% url 'products:list' %}?category={{ category.slug }}">
-                            <div class="sana-part-card__media">
-                                {% if category.image %}
-                                    <img src="{{ category.image.url }}"
-                                         alt="{{ category.name }}"
-                                         loading="lazy"
-                                         decoding="async">
-                                {% else %}
-                                    <span class="sana-part-card__placeholder">
-                                        <i class="bi {{ category.icon|default:'bi-box-seam' }}"></i>
-                                    </span>
-                                {% endif %}
-                            </div>
-                            <h3>{{ category.name }}</h3>
-                            <span>مشاهده زیر‌دسته‌ها</span>
-                        </a>
-                    {% empty %}
-                        <div class="sana-empty">دسته‌بندی قطعات هنوز ثبت نشده است.</div>
-                    {% endfor %}
-                </div>
-            </div>
-        </div>
-    </section>
-
-    <section class="sana-section sana-projects" aria-labelledby="projects-title">
-        <div class="sana-container">
-            <div class="sana-section-heading">
-                <div class="sana-section-heading__copy">
-                    <span class="sana-kicker">OUR PROJECTS</span>
-                    <h2 id="projects-title">پروژه‌های اجراشده</h2>
-                    <p>نگاهی به بخشی از پروژه‌هایی که از طراحی تا اجرا توسط سانا صنعت انجام شده‌اند.</p>
-                </div>
-                <a class="sana-section-heading__link" href="{% url 'projects:list' %}">مشاهده همه پروژه‌ها</a>
-            </div>
-
-            {% if projects %}
-                <div class="sana-projects__grid">
-                    {% for project in projects %}
-                        <a class="sana-project-card" href="{% url 'projects:detail' project.slug %}">
-                            <div class="sana-project-card__media">
-                                {% if project.main_image %}
-                                    <img src="{{ project.main_image.url }}" alt="{{ project.title }}" loading="lazy" decoding="async">
-                                {% else %}
-                                    <div class="sana-project-card__fallback"><i class="bi bi-buildings"></i></div>
-                                {% endif %}
-                            </div>
-                            <div class="sana-project-card__body">
-                                <div class="sana-project-card__meta">
-                                    <span>{{ project.get_project_type_display }}</span>
-                                    {% if project.public_location %}<span>{{ project.public_location }}</span>{% endif %}
-                                </div>
-                                <h3>{{ project.title }}</h3>
-                                {% if project.short_description %}<p>{{ project.short_description }}</p>{% endif %}
-                                <span class="sana-project-card__link">مشاهده پروژه <i class="bi bi-arrow-left"></i></span>
-                            </div>
-                        </a>
-                    {% endfor %}
-                </div>
-            {% else %}
-                <div class="sana-empty">هنوز پروژه شاخصی برای نمایش در صفحه اصلی ثبت نشده است.</div>
-            {% endif %}
-        </div>
-    </section>
-
-    <section class="sana-section sana-magazine" aria-labelledby="magazine-title">
-        <div class="sana-container">
-            <div class="sana-section-heading">
-                <div class="sana-section-heading__copy">
-                    <span class="sana-kicker">SPECIALIST MAGAZINE</span>
-                    <h2 id="magazine-title">مجله تخصصی</h2>
-                    <p>دانش، تجربه و راهنماهای کاربردی درباره انتخاب، نگهداری و فناوری آسانسور.</p>
-                </div>
-                <a class="sana-section-heading__link" href="{% url 'home:new' %}">مشاهده همه مقالات</a>
-            </div>
-
-            {% if news %}
-                <div class="sana-magazine__grid">
-                    {% for item in news %}
-                        <a class="sana-article-card" href="{% url 'home:detail_new' item.slug %}">
-                            <div class="sana-article-card__media">
-                                {% if item.sub_img %}
-                                    <img src="{{ item.sub_img.url }}" alt="{{ item.sub_titer }}" loading="lazy" decoding="async">
-                                {% else %}
-                                    <div class="sana-article-card__fallback"><i class="bi bi-journal-richtext"></i></div>
-                                {% endif %}
-                            </div>
-                            <div class="sana-article-card__body">
-                                <h3>{{ item.sub_titer }}</h3>
-                                <p>{{ item.sub_summary }}</p>
-                                <div class="sana-article-card__meta">
-                                    <span><i class="bi bi-clock"></i> {{ item.reading_time }} دقیقه</span>
-                                    <time datetime="{{ item.sub_update_date|date:'Y-m-d' }}">{{ item.sub_update_date|to_jalali:"%Y/%m/%d" }}</time>
-                                </div>
-                            </div>
-                        </a>
-                    {% endfor %}
-                </div>
-            {% else %}
-                <div class="sana-empty">مقالات تخصصی سانا صنعت به‌زودی منتشر می‌شوند.</div>
-            {% endif %}
-        </div>
-    </section>
-
-    <section class="sana-section sana-maintenance" aria-labelledby="maintenance-title">
-        <div class="sana-container">
-            <div class="sana-maintenance__inner">
-                <div class="sana-maintenance__copy">
-                    <span class="sana-kicker">SERVICE &amp; MAINTENANCE</span>
-                    <h2 id="maintenance-title">نگهداری آسانسور، بخشی از کیفیت پروژه است.</h2>
-                    <p>برای پروژه‌های اجراشده توسط سانا صنعت یا آسانسورهای سایر شرکت‌ها، قراردادهای سرویس و نگهداری متناسب با شرایط بهره‌برداری تعریف می‌کنیم.</p>
                     <div class="sana-actions">
                         <a class="sana-btn sana-btn--primary" href="{% url 'maintenance:visit_request' %}">
-                            درخواست سرویس و نگهداری
-                            <i class="bi bi-arrow-left"></i>
+                            درخواست بازدید و مشاوره
+                            <i class="bi bi-arrow-left" aria-hidden="true"></i>
+                        </a>
+                        <a class="sana-btn sana-btn--ghost" href="{% url 'elevator_packages:list' %}">
+                            مشاهده انواع آسانسور
+                            <i class="bi bi-grid-3x3-gap" aria-hidden="true"></i>
                         </a>
                     </div>
                 </div>
-                <div class="sana-maintenance__visual" aria-hidden="true"></div>
             </div>
-        </div>
-    </section>
 
-    <section class="sana-stats" aria-label="سانا صنعت در یک نگاه">
-        <div class="sana-container">
-            <div class="sana-stats__grid">
-                <div class="sana-stat"><strong>۲۴/۷</strong><span>پشتیبانی و خدمات</span></div>
-                <div class="sana-stat"><strong>۴۶۴۹۸</strong><span>شماره ثبت شرکت</span></div>
-                <div class="sana-stat"><strong>+</strong><span>پروژه‌های در حال توسعه</span></div>
-                <div class="sana-stat"><strong>∞</strong><span>مسیرهای همکاری و سرویس</span></div>
+            <div class="sana-hero__scroll" aria-hidden="true">SCROLL</div>
+        </section>
+
+        <section class="sana-trust" aria-label="مزایای سانا صنعت">
+            <div class="sana-container">
+                <div class="sana-trust__grid">
+                    <article class="sana-trust__item">
+                        <span class="sana-trust__icon"><i class="bi bi-shield-check"></i></span>
+                        <div>
+                            <strong>استاندارد و ایمنی</strong>
+                            <span>نگاه دقیق به کیفیت و الزامات فنی</span>
+                        </div>
+                    </article>
+                    <article class="sana-trust__item">
+                        <span class="sana-trust__icon"><i class="bi bi-cpu"></i></span>
+                        <div>
+                            <strong>تکنولوژی روز</strong>
+                            <span>راهکارهای متناسب با پروژه‌های امروز</span>
+                        </div>
+                    </article>
+                    <article class="sana-trust__item">
+                        <span class="sana-trust__icon"><i class="bi bi-diagram-3"></i></span>
+                        <div>
+                            <strong>تیم متخصص</strong>
+                            <span>از طراحی و نصب تا نگهداری</span>
+                        </div>
+                    </article>
+                    <article class="sana-trust__item">
+                        <span class="sana-trust__icon"><i class="bi bi-clock-history"></i></span>
+                        <div>
+                            <strong>پشتیبانی مداوم</strong>
+                            <span>همراهی پس از اجرا و در طول بهره‌برداری</span>
+                        </div>
+                    </article>
+                </div>
             </div>
-        </div>
-    </section>
+        </section>
 
-</main>
+        <section class="sana-section sana-section--light sana-solutions" aria-labelledby="solutions-title">
+            <div class="sana-container">
+                <div class="sana-section-heading">
+                    <div class="sana-section-heading__copy">
+                        <span class="sana-kicker">OUR SERVICE</span>
+                        <h2 id="solutions-title">از ایده تا بهره‌برداری، کنار شما هستیم.</h2>
+                        <p>ساختار خدمات سانا صنعت بر اساس نیاز واقعی پروژه‌های آسانسور طراحی شده است.</p>
+                    </div>
+                </div>
+
+                <div class="sana-solutions__grid">
+                    <article class="sana-solution-card">
+                        <span class="sana-solution-card__icon"><i class="bi bi-building-add"></i></span>
+                        <h3>پروژه جدید</h3>
+                        <p>طراحی و اجرای آسانسور متناسب با ساختمان و کاربری پروژه.</p>
+                    </article>
+
+                    <article class="sana-solution-card">
+                        <span class="sana-solution-card__icon"><i class="bi bi-stars"></i></span>
+                        <h3>نوسازی و بهبود</h3>
+                        <p>به‌روزرسانی ظاهر، تجهیزات و عملکرد آسانسورهای موجود.</p>
+                    </article>
+
+                    <article class="sana-solution-card">
+                        <span class="sana-solution-card__icon"><i class="bi bi-wrench-adjustable-circle"></i></span>
+                        <h3>سرویس و نگهداری</h3>
+                        <p>قراردادهای نگهداری حرفه‌ای برای پروژه‌های خودمان و سایر مجموعه‌ها.</p>
+                    </article>
+
+                    <article class="sana-solution-card">
+                        <span class="sana-solution-card__icon"><i class="bi bi-cart3"></i></span>
+                        <h3>فروش قطعات</h3>
+                        <p>تأمین قطعات آسانسور با مشخصات فنی و امکان خرید آنلاین.</p>
+                    </article>
+                </div>
+            </div>
+        </section>
+
+        <section class="sana-section sana-showroom" aria-labelledby="showroom-title">
+            <div class="sana-showroom__frame">
+                <aside class="sana-showroom__nav">
+                    <span class="sana-kicker">ELEVATOR SHOWROOM</span>
+                    <h2 id="showroom-title">نمایشگاه انواع آسانسور</h2>
+                    <p>آشنایی با راهکارهای آسانسور بر اساس نوع کاربری؛ جزئیات سیستم و مشخصات فنی در صفحه کامل آسانسورها
+                        ارائه می‌شود.</p>
+
+                    <a class="sana-showroom__all" href="{% url 'elevator_packages:list' %}">
+                        مشاهده همه انواع آسانسور
+                        <i class="bi bi-arrow-left" aria-hidden="true"></i>
+                    </a>
+
+                    {% if showroom_items %}
+                        <div class="sana-showroom__menu" role="tablist" aria-label="انتخاب کاربری آسانسور">
+                            {% for item in showroom_items %}
+                                <button
+                                        type="button"
+                                        class="sana-showroom__menu-item{% if forloop.first %} is-active{% endif %}"
+                                        data-showroom-index="{{ forloop.counter0 }}"
+                                        role="tab"
+                                        aria-selected="{% if forloop.first %}true{% else %}false{% endif %}">
+                                    <i class="bi {{ item.icon|default:'bi-arrow-up-square' }}" aria-hidden="true"></i>
+                                    <span>{{ item.title }}</span>
+                                </button>
+                            {% endfor %}
+                        </div>
+                    {% endif %}
+                </aside>
+
+                <div class="sana-showroom__visual" aria-live="polite">
+                    {% if showroom_items %}
+                        {% for item in showroom_items %}
+                            <div class="sana-showroom__slide{% if forloop.first %} is-active{% endif %}"
+                                 data-showroom-slide="{{ forloop.counter0 }}"
+                                 aria-hidden="{% if forloop.first %}false{% else %}true{% endif %}">
+                                {% if item.image %}
+                                    <img src="{{ item.image.url }}"
+                                         alt="{{ item.title }}"
+                                         loading="{% if forloop.first %}eager{% else %}lazy{% endif %}"
+                                         decoding="async">
+                                {% else %}
+                                    <div class="sana-showroom__placeholder" aria-hidden="true">
+                                        <i class="bi {{ item.icon|default:'bi-arrow-up-square' }}"></i>
+                                    </div>
+                                {% endif %}
+                            </div>
+                        {% endfor %}
+
+                        <div class="sana-showroom__counter">
+                            <span class="sana-showroom__current">01</span>
+                            <span>/</span>
+                            <span>{{ showroom_items|length|stringformat:"02d" }}</span>
+                        </div>
+
+                        <div class="sana-showroom__arrows">
+                            <button type="button" class="sana-showroom__arrow" data-showroom-prev
+                                    aria-label="مورد قبلی">
+                                <i class="bi bi-arrow-right"></i>
+                            </button>
+                            <button type="button" class="sana-showroom__arrow" data-showroom-next
+                                    aria-label="مورد بعدی">
+                                <i class="bi bi-arrow-left"></i>
+                            </button>
+                        </div>
+                    {% else %}
+                        <div class="sana-showroom__placeholder">
+                            <i class="bi bi-arrow-up-square" aria-hidden="true"></i>
+                            <span>دسته‌بندی‌های آسانسور هنوز ثبت نشده‌اند.</span>
+                        </div>
+                    {% endif %}
+                </div>
+
+                <div class="sana-showroom__detail">
+                    {% if showroom_items %}
+                        {% for item in showroom_items %}
+                            <article class="sana-showroom__panel{% if forloop.first %} is-active{% endif %}"
+                                     data-showroom-panel="{{ forloop.counter0 }}"
+                                     aria-hidden="{% if forloop.first %}false{% else %}true{% endif %}">
+                                <span class="sana-showroom__panel-kicker">کاربری آسانسور</span>
+                                <h3>{{ item.title }}</h3>
+                                <p>{{ item.short_description|default:item.description }}</p>
+
+                                {% with active_features=item.features.all|slice:":4" %}
+                                    {% if active_features %}
+                                        <div class="sana-showroom__features">
+                                            {% for feature in active_features %}
+                                                {% if feature.is_active %}
+                                                    <div class="sana-showroom__feature">
+                                                        <i class="bi bi-check2" aria-hidden="true"></i>
+                                                        <span>
+                                                        {{ feature.title }}
+                                                            {% if feature.value %}
+                                                                <strong>{{ feature.value }}</strong>{% endif %}
+                                                    </span>
+                                                    </div>
+                                                {% endif %}
+                                            {% endfor %}
+                                        </div>
+                                    {% endif %}
+                                {% endwith %}
+                            </article>
+                        {% endfor %}
+                    {% endif %}
+                </div>
+            </div>
+        </section>
+
+        <section class="sana-section sana-parts" aria-labelledby="parts-title">
+            <div class="sana-container">
+                <div class="sana-parts__layout">
+                    <div class="sana-parts__copy">
+                        <span class="sana-kicker">ELEVATOR PARTS</span>
+                        <h2 id="parts-title">فروش قطعات آسانسور</h2>
+                        <p>دسته‌بندی‌های اصلی قطعات را ببینید؛ جزئیات و زیر‌دسته‌ها در فروشگاه در دسترس هستند.</p>
+                        <a class="sana-btn sana-btn--primary" href="{% url 'products:list' %}">
+                            ورود به فروشگاه
+                            <i class="bi bi-arrow-left"></i>
+                        </a>
+                    </div>
+
+                    <div class="sana-parts__grid">
+                        {% for category in part_categories %}
+                            <a class="sana-part-card sana-part-card--category"
+                               href="{% url 'products:list' %}?category={{ category.slug }}">
+                                <div class="sana-part-card__media">
+                                    {% if category.image %}
+                                        <img src="{{ category.image.url }}"
+                                             alt="{{ category.name }}"
+                                             loading="lazy"
+                                             decoding="async">
+                                    {% else %}
+                                        <span class="sana-part-card__placeholder">
+                                        <i class="bi {{ category.icon|default:'bi-box-seam' }}"></i>
+                                    </span>
+                                    {% endif %}
+                                </div>
+                                <h3>{{ category.name }}</h3>
+                                <span>مشاهده زیر‌دسته‌ها</span>
+                            </a>
+                        {% empty %}
+                            <div class="sana-empty">دسته‌بندی قطعات هنوز ثبت نشده است.</div>
+                        {% endfor %}
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section class="sana-section sana-projects" aria-labelledby="projects-title">
+            <div class="sana-container">
+                <div class="sana-section-heading">
+                    <div class="sana-section-heading__copy">
+                        <span class="sana-kicker">OUR PROJECTS</span>
+                        <h2 id="projects-title">پروژه‌های اجراشده</h2>
+                        <p>نگاهی به بخشی از پروژه‌هایی که از طراحی تا اجرا توسط سانا صنعت انجام شده‌اند.</p>
+                    </div>
+                    <a class="sana-section-heading__link" href="{% url 'projects:list' %}">مشاهده همه پروژه‌ها</a>
+                </div>
+
+                {% if projects %}
+                    <div class="sana-projects__grid">
+                        {% for project in projects %}
+                            <a class="sana-project-card" href="{% url 'projects:detail' project.slug %}">
+                                <div class="sana-project-card__media">
+                                    {% if project.main_image %}
+                                        <img src="{{ project.main_image.url }}" alt="{{ project.title }}" loading="lazy"
+                                             decoding="async">
+                                    {% else %}
+                                        <div class="sana-project-card__fallback"><i class="bi bi-buildings"></i></div>
+                                    {% endif %}
+                                </div>
+                                <div class="sana-project-card__body">
+                                    <div class="sana-project-card__meta">
+                                        <span>{{ project.get_project_type_display }}</span>
+                                        {% if project.public_location %}
+                                            <span>{{ project.public_location }}</span>{% endif %}
+                                    </div>
+                                    <h3>{{ project.title }}</h3>
+                                    {% if project.short_description %}<p>{{ project.short_description }}</p>{% endif %}
+                                    <span class="sana-project-card__link">مشاهده پروژه <i class="bi bi-arrow-left"></i></span>
+                                </div>
+                            </a>
+                        {% endfor %}
+                    </div>
+                {% else %}
+                    <div class="sana-empty">هنوز پروژه شاخصی برای نمایش در صفحه اصلی ثبت نشده است.</div>
+                {% endif %}
+            </div>
+        </section>
+
+        <section class="sana-section sana-magazine" aria-labelledby="magazine-title">
+            <div class="sana-container">
+                <div class="sana-section-heading">
+                    <div class="sana-section-heading__copy">
+                        <span class="sana-kicker">SPECIALIST MAGAZINE</span>
+                        <h2 id="magazine-title">مجله تخصصی</h2>
+                        <p>دانش، تجربه و راهنماهای کاربردی درباره انتخاب، نگهداری و فناوری آسانسور.</p>
+                    </div>
+                    <a class="sana-section-heading__link" href="{% url 'home:new' %}">مشاهده همه مقالات</a>
+                </div>
+
+                {% if news %}
+                    <div class="sana-magazine__grid">
+                        {% for item in news %}
+                            <a class="sana-article-card" href="{% url 'home:detail_new' item.slug %}">
+                                <div class="sana-article-card__media">
+                                    {% if item.sub_img %}
+                                        <img src="{{ item.sub_img.url }}" alt="{{ item.sub_titer }}" loading="lazy"
+                                             decoding="async">
+                                    {% else %}
+                                        <div class="sana-article-card__fallback"><i class="bi bi-journal-richtext"></i>
+                                        </div>
+                                    {% endif %}
+                                </div>
+                                <div class="sana-article-card__body">
+                                    <h3>{{ item.sub_titer }}</h3>
+                                    <p>{{ item.sub_summary }}</p>
+                                    <div class="sana-article-card__meta">
+                                        <span><i class="bi bi-clock"></i> {{ item.reading_time }} دقیقه</span>
+                                        <time datetime="{{ item.sub_update_date|date:'Y-m-d' }}">{{ item.sub_update_date|to_jalali:"%Y/%m/%d" }}</time>
+                                    </div>
+                                </div>
+                            </a>
+                        {% endfor %}
+                    </div>
+                {% else %}
+                    <div class="sana-empty">مقالات تخصصی سانا صنعت به‌زودی منتشر می‌شوند.</div>
+                {% endif %}
+            </div>
+        </section>
+
+        <section class="sana-section sana-maintenance" aria-labelledby="maintenance-title">
+            <div class="sana-container">
+                <div class="sana-maintenance__inner">
+                    <div class="sana-maintenance__copy">
+                        <span class="sana-kicker">SERVICE &amp; MAINTENANCE</span>
+                        <h2 id="maintenance-title">نگهداری آسانسور، بخشی از کیفیت پروژه است.</h2>
+                        <p>برای پروژه‌های اجراشده توسط سانا صنعت یا آسانسورهای سایر شرکت‌ها، قراردادهای سرویس و نگهداری
+                            متناسب با شرایط بهره‌برداری تعریف می‌کنیم.</p>
+                        <div class="sana-actions">
+                            <a class="sana-btn sana-btn--primary" href="{% url 'maintenance:visit_request' %}">
+                                درخواست سرویس و نگهداری
+                                <i class="bi bi-arrow-left"></i>
+                            </a>
+                        </div>
+                    </div>
+                    <div class="sana-maintenance__visual" aria-hidden="true">
+{#                        <a><img src="{% static 'img/CTA.png' %}" alt="" fetchpriority="high" decoding="async"></a>#}
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section class="sana-stats" aria-label="سانا صنعت در یک نگاه">
+            <div class="sana-container">
+                <div class="sana-stats__grid">
+                    <div class="sana-stat"><strong>۲۴/۷</strong><span>پشتیبانی و خدمات</span></div>
+                    <div class="sana-stat"><strong>۴۶۴۹۸</strong><span>شماره ثبت شرکت</span></div>
+                    <div class="sana-stat"><strong>+</strong><span>پروژه‌های در حال توسعه</span></div>
+                    <div class="sana-stat"><strong>∞</strong><span>مسیرهای همکاری و سرویس</span></div>
+                </div>
+            </div>
+        </section>
+
+    </main>
 {% endblock %}
 
 {% block script %}
-<script src="{% static 'js/elevator-showroom.js' %}"></script>
+    <script src="{% static 'js/elevator-showroom.js' %}"></script>
 {% endblock %}

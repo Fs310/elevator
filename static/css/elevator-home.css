@@ -1135,17 +1135,27 @@ body {
     content: "";
     position: absolute;
     inset: 16% 12% 12% 18%;
-    border: 1px solid rgba(255,255,255,.15);
     box-shadow:
         0 0 0 14px rgba(255,255,255,.025),
         inset 0 0 60px rgba(0,0,0,.35);
+    background: url("/static/img/CTA.png") left / cover;
+    transform: scale(1.05);
 }
+
+.sana-maintenance__visual img{
+    height: 100%;
+    width: 100%;
+
+
+}
+
+
 
 .sana-maintenance__visual::after {
     content: "24 / 7";
     position: absolute;
-    inset-inline-end: 11%;
-    inset-block-end: 10%;
+    inset-inline-end: 7%;
+    inset-block-end: 5%;
     color: var(--sana-yellow);
     font-size: 62px;
     font-weight: 900;
