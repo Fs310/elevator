@@ -83,6 +83,15 @@
         font-size: 34px !important;
     }
 
+    .sana-stats .sana-stat strong {
+        font-size: 34px !important;
+    }
+
+    .sana-stats .sana-stat:nth-child(2) strong,
+    .sana-stats .sana-stat:nth-child(3) strong {
+        font-size: 26px !important;
+    }
+
 }
 
 /* XL — slightly reduce homepage hero button typography at 1200–1399px. */
