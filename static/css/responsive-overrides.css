@@ -886,3 +886,12 @@ iframe {
         max-height: 82px;
     }
 }
+
+
+/* Wide desktop: reduce only the solutions section heading. */
+@media (min-width: 1400px) {
+    .sana-solutions .sana-section-heading h2 {
+        font-size: 38px;
+        line-height: 1.3;
+    }
+}
