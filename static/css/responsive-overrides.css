@@ -922,7 +922,7 @@ iframe {
 /* Wide desktop: tighten spacing and heading size in the projects section only. */
 @media (min-width: 1400px) {
     .sana-projects {
-        padding-top: 56px;
+        padding-top: 84px;
     }
 
     .sana-projects .sana-section-heading {
