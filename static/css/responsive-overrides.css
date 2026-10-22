@@ -908,3 +908,12 @@ iframe {
         line-height: 1.25;
     }
 }
+
+
+/* Wide desktop: reduce only the elevator parts heading. */
+@media (min-width: 1400px) {
+    .sana-parts__copy h2 {
+        font-size: 38px;
+        line-height: 1.25;
+    }
+}
