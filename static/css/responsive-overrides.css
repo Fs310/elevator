@@ -895,3 +895,16 @@ iframe {
         line-height: 1.3;
     }
 }
+
+
+/* Wide desktop: align showroom text columns from the same top edge. */
+@media (min-width: 1400px) {
+    .sana-showroom__detail {
+        align-items: flex-start;
+    }
+
+    .sana-showroom__nav h2 {
+        font-size: 38px;
+        line-height: 1.25;
+    }
+}
