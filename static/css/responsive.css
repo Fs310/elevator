@@ -59,6 +59,14 @@
         font-size: 32px !important;
     }
 
+    .sana-showroom__nav h2 {
+        font-size: 34px !important;
+    }
+
+    .sana-showroom__panel h3 {
+        font-size: 32px !important;
+    }
+
 }
 
 /* XL — slightly reduce homepage hero button typography at 1200–1399px. */
