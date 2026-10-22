@@ -836,3 +836,38 @@ iframe {
         transition-duration: .01ms !important;
     }
 }
+
+
+/* Wide desktop tuning: keep the header CTA and hero typography proportional. */
+@media (min-width: 1400px) {
+    .header_section .btn-box a {
+        min-width: 170px;
+        height: 43px;
+        padding-inline: 18px;
+        font-size: 13px;
+    }
+
+    .sana-hero h1 {
+        font-size: clamp(64px, 4.2vw, 76px);
+        line-height: 1.08;
+        letter-spacing: -.035em;
+    }
+
+    .sana-hero__copy > p {
+        max-width: 570px;
+        margin-top: 20px;
+        font-size: 15px;
+        line-height: 1.9;
+    }
+
+    .sana-hero__copy .sana-btn {
+        min-height: 46px;
+        padding-inline: 19px;
+        font-size: 13px;
+    }
+
+    .sana-hero__copy .sana-actions {
+        gap: 10px;
+        margin-top: 28px;
+    }
+}
