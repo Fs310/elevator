@@ -100,3 +100,51 @@
         font-size: 13px !important;
     }
 }
+
+/* Tablet landscape / small laptop: use the compact collapsed navbar. */
+@media (min-width: 992px) and (max-width: 1199.98px) {
+    .header_section .container-fluid {
+        padding-inline: 18px !important;
+    }
+
+    .header_section .navbar {
+        flex-wrap: wrap !important;
+        min-height: 72px !important;
+    }
+
+    .header_section .navbar-brand {
+        width: 145px !important;
+        flex: 0 0 145px !important;
+        margin-inline: 0 12px !important;
+    }
+
+    .header_section .navbar-brand img {
+        max-height: 64px !important;
+    }
+
+    .header_section .navbar .nav-coll .navbar-nav {
+        display: flex !important;
+        flex-direction: column !important;
+        align-items: stretch !important;
+        justify-content: flex-start !important;
+        gap: 1px !important;
+        width: 100% !important;
+    }
+
+    .header_section .navbar .nav-coll .navbar-nav .nav-item {
+        width: 100% !important;
+    }
+
+    .header_section .navbar .nav-coll .nav-link {
+        display: flex !important;
+        align-items: center !important;
+        justify-content: flex-start !important;
+        width: 100% !important;
+        min-height: 42px !important;
+        padding: 8px 13px !important;
+        font-size: 14px !important;
+        line-height: 1.5 !important;
+        white-space: normal !important;
+    }
+}
+
