@@ -5742,7 +5742,7 @@ minmax(0, 3fr);
 }
 
 .login-form-box {
-    width: 53%;
+    width: 50%;
     background: #ffffff;
     padding: 40px 46px;
     display: flex;
