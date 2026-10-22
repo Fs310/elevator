@@ -11049,3 +11049,12 @@
         line-height: 1.7 !important;
     }
 }
+
+
+/* Wide desktop breakpoint: specialist magazine section heading only. */
+@media (min-width: 1400px) {
+    .sana-magazine .sana-section-heading h2 {
+        font-size: 38px;
+        line-height: 1.3;
+    }
+}
