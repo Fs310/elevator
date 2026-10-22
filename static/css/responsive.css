@@ -11148,6 +11148,11 @@
         min-width: 0;
     }
 
+    .footer_section .footer-brand img {
+        width: 190px;
+        max-height: 88px;
+    }
+
     .footer_section .footer-brand__copy {
         max-width: 310px;
         line-height: 1.9;
