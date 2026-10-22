@@ -917,3 +917,20 @@ iframe {
         line-height: 1.25;
     }
 }
+
+
+/* Wide desktop: tighten spacing and heading size in the projects section only. */
+@media (min-width: 1400px) {
+    .sana-projects {
+        padding-top: 56px;
+    }
+
+    .sana-projects .sana-section-heading {
+        margin-bottom: 28px;
+    }
+
+    .sana-projects .sana-section-heading h2 {
+        font-size: 38px;
+        line-height: 1.3;
+    }
+}
