@@ -871,3 +871,18 @@ iframe {
         margin-top: 28px;
     }
 }
+
+
+@media (min-width: 1400px) {
+    .header_section .navbar {
+        min-height: 82px;
+    }
+
+    .header_section .navbar-brand {
+        width: 225px;
+    }
+
+    .header_section .navbar-brand img {
+        max-height: 82px;
+    }
+}
