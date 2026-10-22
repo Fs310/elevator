@@ -52,7 +52,7 @@
 
     .header_section .btn-box {
         flex: 0 0 172px !important;
-        margin-inline-start: 0 !important;
+        margin-inline-start: 16px !important;
     }
 
     .header_section .btn-box a {
