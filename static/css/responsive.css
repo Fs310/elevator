@@ -11091,32 +11091,32 @@
 
 /* Wide desktop: keep all four homepage stats in one compact row. */
 @media (min-width: 1400px) {
-    .sana-stats {
+    .sana-home .sana-stats {
         padding-block: 38px;
     }
 
-    .sana-stats__grid {
+    .sana-home .sana-stats__grid {
         grid-template-columns: repeat(4, minmax(0, 1fr));
     }
 
-    .sana-stat {
+    .sana-home .sana-stats__grid .sana-stat {
         min-width: 0;
         padding: 20px 16px;
     }
 
-    .sana-stat strong {
+    .sana-home .sana-stats__grid .sana-stat strong {
         font-size: 42px;
         line-height: 1.15;
         overflow-wrap: anywhere;
     }
 
-    .sana-stat:nth-child(3) strong,
-    .sana-stat:nth-child(4) strong {
+    .sana-home .sana-stats__grid .sana-stat:nth-child(3) strong,
+    .sana-home .sana-stats__grid .sana-stat:nth-child(4) strong {
         font-size: 28px;
         line-height: 1.4;
     }
 
-    .sana-stat span {
+    .sana-home .sana-stats__grid .sana-stat span {
         font-size: 12px;
         line-height: 1.7;
     }
