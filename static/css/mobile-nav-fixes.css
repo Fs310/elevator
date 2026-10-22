@@ -1,9 +1,9 @@
 /* =========================================================
    MOBILE NAV — compact vertical side panel
-   992px and below
+   1200px and below
    ========================================================= */
 
-@media (max-width: 991.98px) {
+@media (max-width: 1199.98px) {
     .header_section .navbar {
         position: relative;
     }
