@@ -114,31 +114,35 @@
         <section class="sana-section sana-showroom" aria-labelledby="showroom-title">
             <div class="sana-showroom__frame">
                 <aside class="sana-showroom__nav">
-                    <span class="sana-kicker">ELEVATOR SHOWROOM</span>
-                    <h2 id="showroom-title">نمایشگاه انواع آسانسور</h2>
-                    <p>آشنایی با راهکارهای آسانسور بر اساس نوع کاربری؛ جزئیات سیستم و مشخصات فنی در صفحه کامل آسانسورها
-                        ارائه می‌شود.</p>
+                    <div class="sana-showroom__intro">
+                        <span class="sana-kicker">ELEVATOR SHOWROOM</span>
+                        <h2 id="showroom-title">نمایشگاه انواع آسانسور</h2>
+                        <p>آشنایی با راهکارهای آسانسور بر اساس نوع کاربری؛ جزئیات سیستم و مشخصات فنی در صفحه کامل آسانسورها
+                            ارائه می‌شود.</p>
+                    </div>
 
-                    <a class="sana-showroom__all" href="{% url 'elevator_packages:list' %}">
-                        مشاهده همه انواع آسانسور
-                        <i class="bi bi-arrow-left" aria-hidden="true"></i>
-                    </a>
+                    <div class="sana-showroom__controls">
+                        <a class="sana-showroom__all" href="{% url 'elevator_packages:list' %}">
+                            مشاهده همه انواع آسانسور
+                            <i class="bi bi-arrow-left" aria-hidden="true"></i>
+                        </a>
 
-                    {% if showroom_items %}
-                        <div class="sana-showroom__menu" role="tablist" aria-label="انتخاب کاربری آسانسور">
-                            {% for item in showroom_items %}
-                                <button
-                                        type="button"
-                                        class="sana-showroom__menu-item{% if forloop.first %} is-active{% endif %}"
-                                        data-showroom-index="{{ forloop.counter0 }}"
-                                        role="tab"
-                                        aria-selected="{% if forloop.first %}true{% else %}false{% endif %}">
-                                    <i class="bi {{ item.icon|default:'bi-arrow-up-square' }}" aria-hidden="true"></i>
-                                    <span>{{ item.title }}</span>
-                                </button>
-                            {% endfor %}
-                        </div>
-                    {% endif %}
+                        {% if showroom_items %}
+                            <div class="sana-showroom__menu" role="tablist" aria-label="انتخاب کاربری آسانسور">
+                                {% for item in showroom_items %}
+                                    <button
+                                            type="button"
+                                            class="sana-showroom__menu-item{% if forloop.first %} is-active{% endif %}"
+                                            data-showroom-index="{{ forloop.counter0 }}"
+                                            role="tab"
+                                            aria-selected="{% if forloop.first %}true{% else %}false{% endif %}">
+                                        <i class="bi {{ item.icon|default:'bi-arrow-up-square' }}" aria-hidden="true"></i>
+                                        <span>{{ item.title }}</span>
+                                    </button>
+                                {% endfor %}
+                            </div>
+                        {% endif %}
+                    </div>
                 </aside>
 
                 <div class="sana-showroom__visual" aria-live="polite">
