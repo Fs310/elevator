@@ -164,3 +164,17 @@
         font-size: 52px !important;
     }
 }
+
+
+/* Wide desktop: refine only the homepage hero heading and kicker (>=1400px). */
+@media (min-width: 1400px) {
+    .sana-hero .sana-hero__eyebrow {
+        font-size: 11px !important;
+        transform: translateX(-30px);
+    }
+
+    .sana-hero h1 {
+        font-size: 68px !important;
+        transform: translateX(-30px);
+    }
+}
