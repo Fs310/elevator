@@ -238,3 +238,66 @@
         line-height: 1.8;
     }
 }
+
+/* Showroom — rebalance columns and compact copy at 992–1199px.
+   Keep the visual's existing height unchanged. */
+@media (min-width: 992px) and (max-width: 1199.98px) {
+    .sana-showroom__frame {
+        grid-template-columns: 1.05fr 1.35fr 1.05fr;
+    }
+
+    .sana-showroom__nav {
+        padding: 28px 22px 24px;
+    }
+
+    .sana-showroom__nav h2 {
+        font-size: 30px !important;
+        line-height: 1.25;
+    }
+
+    .sana-showroom__nav > p {
+        font-size: 12px;
+        line-height: 1.85;
+    }
+
+    .sana-showroom__all {
+        min-height: 37px;
+        padding-inline: 12px;
+        font-size: 10px;
+    }
+
+    .sana-showroom__menu {
+        margin-top: 18px;
+        gap: 5px;
+    }
+
+    .sana-showroom__menu-item {
+        padding-inline: 9px;
+        gap: 7px;
+        font-size: 11px;
+    }
+
+    .sana-showroom__detail {
+        padding: 28px 22px 24px;
+    }
+
+    .sana-showroom__panel h3 {
+        font-size: 26px !important;
+        line-height: 1.3;
+    }
+
+    .sana-showroom__panel > p {
+        font-size: 11px;
+        line-height: 1.85;
+    }
+
+    .sana-showroom__features {
+        margin-top: 16px;
+    }
+
+    .sana-showroom__feature {
+        gap: 7px;
+        font-size: 10px;
+        line-height: 1.6;
+    }
+}
