@@ -195,3 +195,46 @@
         font-size: 11px !important;
     }
 }
+
+/* Solutions cards — compact typography and icons for 992–1199px. */
+@media (min-width: 992px) and (max-width: 1199.98px) {
+    .sana-solutions .sana-section-heading h2 {
+        font-size: 30px !important;
+    }
+
+    .sana-solutions .sana-section-heading p {
+        font-size: 13px !important;
+    }
+
+    .sana-solutions .sana-kicker {
+        font-size: 10px !important;
+    }
+
+    .sana-solutions .sana-solution-card {
+        padding: 24px 18px 20px;
+    }
+
+    .sana-solutions .sana-solution-card::after {
+        font-size: 34px;
+        left: 15px;
+        top: 14px;
+    }
+
+    .sana-solutions .sana-solution-card__icon {
+        width: 46px;
+        height: 46px;
+        flex-basis: 46px;
+        margin-bottom: 18px;
+        font-size: 19px;
+    }
+
+    .sana-solutions .sana-solution-card h3 {
+        font-size: 16px;
+        line-height: 1.5;
+    }
+
+    .sana-solutions .sana-solution-card p {
+        font-size: 12px;
+        line-height: 1.8;
+    }
+}
