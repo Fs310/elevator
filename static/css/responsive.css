@@ -179,3 +179,19 @@
         transform: translateX(-30px);
     }
 }
+
+
+/* XL — subtly shift and scale down homepage hero copy at 1400px+. */
+@media (min-width: 1400px) {
+    .sana-hero__copy {
+        transform: translateX(-30px);
+    }
+
+    .sana-hero h1 {
+        font-size: clamp(58px, 3.8vw, 68px) !important;
+    }
+
+    .sana-hero__eyebrow {
+        font-size: 11px !important;
+    }
+}
