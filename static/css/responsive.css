@@ -351,3 +351,11 @@
         line-height: 1.65;
     }
 }
+
+
+/* Keep showroom elevator images fully visible at 992–1199px. */
+@media (min-width: 992px) and (max-width: 1199.98px) {
+    .sana-showroom__slide img {
+        object-fit: contain;
+    }
+}
