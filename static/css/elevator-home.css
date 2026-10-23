@@ -539,6 +539,11 @@ body {
     justify-content: center;
 }
 
+
+.sana-showroom__controls {
+    min-width: 0;
+}
+
 .sana-showroom__nav .sana-kicker {
     margin-bottom: 12px;
     font-size: 10px;
@@ -552,7 +557,7 @@ body {
     letter-spacing: -.035em;
 }
 
-.sana-showroom__nav > p {
+.sana-showroom__nav .sana-showroom__intro > p {
     margin: 14px 0 0;
     color: rgba(255, 255, 255, .62);
     font-size: 13px;
