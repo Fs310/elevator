@@ -255,3 +255,36 @@
     }
 }
 
+
+/* Tablet navbar: constrain the opened panel to the viewport and force one column. */
+@media (min-width: 992px) and (max-width: 1199.98px) {
+    .header_section .navbar .nav-coll {
+        right: 0 !important;
+        left: auto !important;
+        width: min(320px, calc(100vw - 24px)) !important;
+        max-width: calc(100vw - 24px) !important;
+        flex: 0 0 auto !important;
+        box-sizing: border-box !important;
+    }
+
+    .header_section .navbar .nav-coll .navbar-nav {
+        display: flex !important;
+        flex-direction: column !important;
+        align-items: stretch !important;
+        justify-content: flex-start !important;
+        width: 100% !important;
+    }
+
+    .header_section .navbar .nav-coll .navbar-nav > .nav-item {
+        display: block !important;
+        width: 100% !important;
+        flex: 0 0 auto !important;
+    }
+
+    .header_section .navbar .nav-coll .navbar-nav > .nav-item > .nav-link {
+        display: flex !important;
+        width: 100% !important;
+        justify-content: flex-start !important;
+        white-space: normal !important;
+    }
+}
