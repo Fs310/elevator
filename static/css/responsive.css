@@ -359,3 +359,79 @@
         object-fit: contain;
     }
 }
+
+/* Showroom intro row and three-column content row — 992–1199px. */
+@media (min-width: 992px) and (max-width: 1199.98px) {
+    .sana-showroom .sana-showroom__frame {
+        grid-template-columns: minmax(0, .95fr) minmax(0, 1.4fr) minmax(0, .95fr) !important;
+        grid-template-rows: auto minmax(500px, auto) !important;
+        grid-template-areas:
+            "intro intro intro"
+            "nav visual detail" !important;
+    }
+
+    .sana-showroom .sana-showroom__nav {
+        display: contents !important;
+    }
+
+    .sana-showroom .sana-showroom__intro {
+        grid-area: intro;
+        display: flex;
+        flex-direction: column;
+        align-items: flex-start;
+        justify-content: center;
+        min-width: 0;
+        padding: 20px 26px 18px;
+        background: linear-gradient(110deg, rgba(15, 23, 31, .98), rgba(8, 13, 18, .98));
+        border-bottom: 1px solid rgba(255, 255, 255, .10);
+    }
+
+    .sana-showroom .sana-showroom__intro .sana-kicker {
+        margin-bottom: 8px !important;
+        font-size: 10px !important;
+    }
+
+    .sana-showroom .sana-showroom__intro h2 {
+        margin: 0;
+        font-size: 30px !important;
+        line-height: 1.25 !important;
+    }
+
+    .sana-showroom .sana-showroom__intro > p {
+        max-width: 900px;
+        margin: 9px 0 0 !important;
+        font-size: 12px !important;
+        line-height: 1.8 !important;
+    }
+
+    .sana-showroom .sana-showroom__controls {
+        grid-area: nav;
+        display: flex;
+        flex-direction: column;
+        align-items: stretch;
+        min-width: 0;
+        padding: 24px 16px 20px;
+        background: linear-gradient(180deg, rgba(10, 16, 22, .98), rgba(6, 11, 16, .96));
+    }
+
+    .sana-showroom .sana-showroom__controls .sana-showroom__all {
+        align-self: flex-start;
+        max-width: 100%;
+        margin-top: 0;
+        white-space: normal;
+    }
+
+    .sana-showroom .sana-showroom__controls .sana-showroom__menu {
+        width: 100%;
+        margin-top: 18px;
+    }
+
+    .sana-showroom .sana-showroom__visual {
+        grid-area: visual;
+    }
+
+    .sana-showroom .sana-showroom__detail {
+        grid-area: detail;
+    }
+}
+
