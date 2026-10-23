@@ -153,14 +153,14 @@
 /* XL — refine homepage hero copy at 1200–1399px. */
 @media (min-width: 1200px) and (max-width: 1399.98px) {
     .sana-hero__copy {
-        transform: translateX(-30px);
+        transform: translateX(-55px);
     }
 
     .sana-hero__eyebrow {
-        font-size: 11px !important;
+        font-size: 10px !important;
     }
 
     .sana-hero h1 {
-        font-size: 56px !important;
+        font-size: 52px !important;
     }
 }
