@@ -1,6 +1,5 @@
 /* =========================================================
    XL — Bootstrap 1200px breakpoint
-   Home hero/header only — 1200–1399.98px
    ========================================================= */
 @media (min-width: 1200px) and (max-width: 1399.98px) {
     .header_section .container-fluid {
@@ -91,18 +90,10 @@
     .sana-stats .sana-stat:nth-child(3) strong {
         font-size: 26px !important;
     }
-
-}
-
-/* XL — slightly reduce homepage hero button typography at 1200–1399px. */
-@media (min-width: 1200px) and (max-width: 1399.98px) {
     .sana-hero .sana-actions .sana-btn {
         font-size: 13px !important;
     }
-}
 
-/* Tablet landscape / small laptop: use the compact collapsed navbar. */
-@media (min-width: 992px) and (max-width: 1199.98px) {
     .header_section .container-fluid {
         padding-inline: 18px !important;
     }
@@ -146,12 +137,8 @@
         line-height: 1.5 !important;
         white-space: normal !important;
     }
-}
 
 
-
-/* XL — refine homepage hero copy at 1200–1399px. */
-@media (min-width: 1200px) and (max-width: 1399.98px) {
     .sana-hero__copy {
         width: min(600px, 100%);
         transform: translateX(-70px);
@@ -163,36 +150,6 @@
 
     .sana-hero h1 {
         font-size: 48px !important;
-    }
-}
-
-
-/* Wide desktop: refine only the homepage hero heading and kicker (>=1400px). */
-@media (min-width: 1400px) {
-    .sana-hero .sana-hero__eyebrow {
-        font-size: 11px !important;
-        transform: translateX(-30px);
-    }
-
-    .sana-hero h1 {
-        font-size: 68px !important;
-        transform: translateX(-30px);
-    }
-}
-
-
-/* XL — subtly shift and scale down homepage hero copy at 1400px+. */
-@media (min-width: 1400px) {
-    .sana-hero__copy {
-        transform: translateX(-30px);
-    }
-
-    .sana-hero h1 {
-        font-size: clamp(58px, 3.8vw, 68px) !important;
-    }
-
-    .sana-hero__eyebrow {
-        font-size: 11px !important;
     }
 }
 
@@ -237,11 +194,7 @@
         font-size: 12px;
         line-height: 1.8;
     }
-}
 
-/* Showroom — rebalance columns and compact copy at 992–1199px.
-   Keep the visual's existing height unchanged. */
-@media (min-width: 992px) and (max-width: 1199.98px) {
     .sana-showroom__frame {
         grid-template-columns: 1.05fr 1.35fr 1.05fr;
     }
