@@ -254,3 +254,40 @@
         line-height: 1.6;
     }
 }
+
+
+/* XL tablet: keep the dropdown a narrow, tall single-column side panel. */
+@media (min-width: 992px) and (max-width: 1199.98px) {
+    .header_section .navbar .nav-coll {
+        width: 320px !important;
+        max-width: calc(100vw - 32px) !important;
+        min-height: 500px !important;
+        max-height: calc(100vh - 110px) !important;
+        right: -16px !important;
+        left: auto !important;
+        overflow-y: auto !important;
+        overflow-x: hidden !important;
+    }
+
+    .header_section .navbar .nav-coll .navbar-nav {
+        display: flex !important;
+        flex-direction: column !important;
+        align-items: stretch !important;
+        width: 100% !important;
+        gap: 2px !important;
+    }
+
+    .header_section .navbar .nav-coll .navbar-nav .nav-item {
+        display: block !important;
+        width: 100% !important;
+        flex: 0 0 100% !important;
+    }
+
+    .header_section .navbar .nav-coll .navbar-nav .nav-link {
+        display: flex !important;
+        width: 100% !important;
+        min-height: 48px !important;
+        white-space: normal !important;
+        justify-content: flex-start !important;
+    }
+}
