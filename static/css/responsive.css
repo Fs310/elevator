@@ -509,19 +509,53 @@
     }
 }
 
-/* Header typography refinements — 768–991px. */
+/* Header refinements — 768–991px. */
 @media (min-width: 768px) and (max-width: 991.98px) {
+    /* Reduce the overall header bar height while retaining the existing layout. */
+    .header_section {
+        padding-block: 4px !important;
+    }
+
+    .header_section .navbar {
+        min-height: 62px !important;
+    }
+
+    .header_section .navbar .navbar-brand img {
+        max-height: 66px !important;
+    }
+
+    .header_section .navbar .navbar-toggler {
+        width: 38px !important;
+        height: 38px !important;
+    }
+
+    /* Make the opened navigation panel narrower. */
+    .header_section .navbar .nav-coll {
+        width: 220px !important;
+    }
+
+    /* Tighter vertical rhythm between menu items. */
     .header_section .navbar .nav-coll .nav-link {
+        min-height: 38px !important;
+        padding: 6px 11px !important;
         font-size: 13px !important;
+    }
+
+    .header_section .navbar .nav-coll .navbar-nav {
+        gap: 0 !important;
     }
 
     .header_section .navbar .nav-coll .dropdown-menu .dropdown-item,
     .header_section .navbar .nav-coll .admin-submenu .dropdown-item,
     .header_section .navbar .nav-coll .admin-menu-toggle {
+        min-height: 34px !important;
+        padding-block: 6px !important;
         font-size: 12px !important;
     }
 
     .header_section .navbar .nav-coll .mobile-nav-footer a {
+        height: 38px !important;
+        min-height: 38px !important;
         font-size: 12px !important;
     }
 }
