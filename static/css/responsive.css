@@ -558,4 +558,10 @@
         min-height: 38px !important;
         font-size: 12px !important;
     }
+
+    /* Remove the gap between the header bar and the vertical navigation panel. */
+    .header_section .navbar .nav-coll {
+        top: 100% !important;
+    }
+
 }
