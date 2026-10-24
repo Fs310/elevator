@@ -318,6 +318,70 @@
         line-height: 1.7 !important;
         margin-top: 7px !important;
     }
+
+    /* Footer — compact typography and spacing at 992–1199px. */
+    .footer_section {
+        padding-inline: 24px !important;
+        padding-bottom: 10px !important;
+    }
+
+    .footer_section .footer-grid {
+        gap: 24px !important;
+        padding: 36px 7px 24px !important;
+    }
+
+    .footer_section h4 {
+        margin-bottom: 12px !important;
+        font-size: 15px !important;
+    }
+
+    .footer_section p,
+    .footer_section a,
+    .footer_section li,
+    .footer_section span {
+        font-size: 12px !important;
+        line-height: 1.85 !important;
+    }
+
+    .footer_section .footer_contact-list .icon a,
+    .footer_section .footer_contact-list .icon span {
+        font-size: 12px !important;
+        line-height: 1.85 !important;
+    }
+
+    .footer_section .footer-reg {
+        font-size: 10px !important;
+    }
+
+    .footer_contact-list {
+        gap: 7px !important;
+    }
+
+    .footer_contact-list i {
+        font-size: 14px !important;
+    }
+
+    .footer-brand {
+        gap: 12px !important;
+    }
+
+    .footer-socials {
+        gap: 7px !important;
+        margin-top: 16px !important;
+    }
+
+    .footer-socials a {
+        width: 32px !important;
+        height: 32px !important;
+    }
+
+    .footer-bottom {
+        padding: 14px 0 18px !important;
+    }
+
+    .footer-bottom small {
+        font-size: 9px !important;
+    }
 }
 
 /* =========================================================
