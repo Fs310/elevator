@@ -177,15 +177,94 @@
 
 <script>
     document.addEventListener("DOMContentLoaded", () => {
+        const tabletNavQuery = window.matchMedia("(min-width: 992px) and (max-width: 1199.98px)");
+
+        const clearAdminSubmenuPosition = (item) => {
+            const submenu = item.querySelector(".admin-submenu");
+            if (!submenu) return;
+            item.classList.remove("admin-submenu-positioned");
+            submenu.style.removeProperty("--admin-submenu-top");
+            submenu.style.removeProperty("--admin-submenu-left");
+        };
+
+        const positionAdminSubmenu = (item) => {
+            if (!tabletNavQuery.matches) {
+                clearAdminSubmenuPosition(item);
+                return;
+            }
+
+            const toggle = item.querySelector(".admin-menu-toggle");
+            const submenu = item.querySelector(".admin-submenu");
+            const panel = item.closest(".nav-coll");
+            if (!toggle || !submenu || !panel) return;
+
+            requestAnimationFrame(() => {
+                if (!tabletNavQuery.matches) {
+                    clearAdminSubmenuPosition(item);
+                    return;
+                }
+
+                const panelRect = panel.getBoundingClientRect();
+                const toggleRect = toggle.getBoundingClientRect();
+                const submenuRect = submenu.getBoundingClientRect();
+
+                if (!submenuRect.width || !submenuRect.height) return;
+
+                // Prefer the left side of the panel; switch sides only if space is insufficient.
+                let left = panelRect.left - submenuRect.width + 1;
+                if (left < 8) {
+                    left = Math.min(
+                        window.innerWidth - submenuRect.width - 8,
+                        panelRect.right - 1
+                    );
+                }
+
+                let top = toggleRect.top - 6;
+                top = Math.max(8, Math.min(top, window.innerHeight - submenuRect.height - 8));
+
+                submenu.style.setProperty("--admin-submenu-top", Math.round(top) + "px");
+                submenu.style.setProperty("--admin-submenu-left", Math.round(left) + "px");
+                item.classList.add("admin-submenu-positioned");
+            });
+        };
+
+        const refreshOpenAdminSubmenus = () => {
+            document.querySelectorAll(".admin-menu-item").forEach((item) => {
+                if (item.classList.contains("is-open") || item.matches(":hover")) {
+                    positionAdminSubmenu(item);
+                } else {
+                    clearAdminSubmenuPosition(item);
+                }
+            });
+        };
+
         document.querySelectorAll(".admin-menu-toggle").forEach((toggle) => {
+            const item = toggle.closest(".admin-menu-item");
+
             toggle.addEventListener("click", (event) => {
                 event.preventDefault();
                 event.stopPropagation();
-                const item = toggle.closest(".admin-menu-item");
                 const isOpen = item.classList.toggle("is-open");
                 toggle.setAttribute("aria-expanded", String(isOpen));
+
+                if (isOpen || item.matches(":hover")) {
+                    positionAdminSubmenu(item);
+                } else {
+                    clearAdminSubmenuPosition(item);
+                }
             });
+
+            item.addEventListener("mouseenter", () => positionAdminSubmenu(item));
+            toggle.addEventListener("focus", () => positionAdminSubmenu(item));
         });
+
+        window.addEventListener("resize", refreshOpenAdminSubmenus);
+        document.addEventListener("scroll", refreshOpenAdminSubmenus, true);
+        if (tabletNavQuery.addEventListener) {
+            tabletNavQuery.addEventListener("change", refreshOpenAdminSubmenus);
+        } else if (tabletNavQuery.addListener) {
+            tabletNavQuery.addListener(refreshOpenAdminSubmenus);
+        }
 
         document.addEventListener("click", (event) => {
             document.querySelectorAll(".admin-menu-item.is-open").forEach((item) => {
@@ -193,6 +272,7 @@
                     item.classList.remove("is-open");
                     const toggle = item.querySelector(".admin-menu-toggle");
                     if (toggle) toggle.setAttribute("aria-expanded", "false");
+                    if (!item.matches(":hover")) clearAdminSubmenuPosition(item);
                 }
             });
         });
