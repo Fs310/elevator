@@ -1,23 +1,48 @@
 /* Hero refinements — 992–1199px. */
 @media (min-width: 992px) and (max-width: 1199.98px) {
+    .sana-hero__copy {
+        width: min(590px, 100%) !important;
+        padding-block: 82px 124px!important;
+    }
+
     .sana-hero__eyebrow {
         font-size: 11px !important;
-        transform: translateX(-14px);
     }
 
     .sana-hero h1 {
-        font-size: 61px !important;
-        transform: translateX(-14px);
+        font-size: 60px !important;
     }
 
     .sana-hero__copy > p {
         font-size: 14px !important;
+        max-width: 530px !important;
     }
+
 
     .sana-hero .sana-actions .sana-btn {
         font-size: 13px !important;
         padding-inline: 14px !important;
     }
+
+    .sana-trust__item {
+        padding: 20px 22px !important;
+    }
+
+    .sana-trust__item .sana-trust__icon {
+        width: 43px !important;
+        height: 43px !important;
+        font-size: 18px !important;
+        padding: 22px 24px;
+    }
+
+    .sana-trust__item strong {
+        font-size: 14px !important;
+    }
+
+    .sana-trust__item span {
+        font-size: 11px !important;
+    }
+
 }
 
 /* =========================================================
@@ -112,6 +137,7 @@
     .sana-stats .sana-stat:nth-child(3) strong {
         font-size: 26px !important;
     }
+
     .sana-hero .sana-actions .sana-btn {
         font-size: 13px !important;
     }
