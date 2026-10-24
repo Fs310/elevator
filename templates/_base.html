@@ -59,12 +59,12 @@
                                 <a class="nav-link dropdown-toggle" href="#" role="button" data-bs-toggle="dropdown"
                                    aria-expanded="false" aria-label="منوی ادمین">کاربر (ادمین)</a>
                                 <ul class="dropdown-menu">
-                                    <li class="admin-menu-item">
-                                        <button type="button" class="dropdown-item admin-menu-toggle"
-                                                aria-expanded="false">
+                                    <li class="admin-menu-item" >
+                                        <a type="button" class="dropdown-item admin-menu-toggle"
+                                                aria-expanded="false" href="#">
                                             مدیریت سایت
                                             <i class="bi bi-chevron-left" aria-hidden="true"></i>
-                                        </button>
+                                        </a>
                                         <ul class="admin-submenu">
                                             <li><a class="dropdown-item" href="{% url 'admin:projects_project_changelist' %}">پروژه‌ها</a></li>
                                             <li><a class="dropdown-item" href="{% url 'admin:elevator_packages_elevatorpackage_changelist' %}">انواع آسانسور</a></li>

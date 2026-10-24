@@ -43,6 +43,7 @@
         border-radius: 0 0 0 16px!important;
         box-shadow: 0 14px 34px rgba(10, 13, 18, .13)!important;
         box-sizing: border-box!important;
+        transition: opacity .22s ease, transform .22s ease, visibility 0s linear 0s!important;
     }
 
     /* Open/close animation: panel feels attached to the right side */
@@ -71,10 +72,6 @@
         pointer-events: none!important;
     }
 
-    .header_section .nav-coll {
-        transition: opacity .22s ease, transform .22s ease, visibility 0s linear 0s!important;
-    }
-
     .header_section .nav-coll .navbar-nav {
         width: 100%!important;
         margin: 0!important;
@@ -100,7 +97,7 @@
         color: #ffffff !important;
         background: transparent !important;
         box-shadow: none !important;
-        font-size: 14px!important;
+        font-size: 13px!important;
         font-weight: 600!important;
         line-height: 1.5!important;
         box-sizing: border-box!important;
@@ -164,5 +161,51 @@
         box-shadow: none!important;
         background: #f8fafc!important;
     }
+
+    .header_section .navbar .nav-coll .dropdown-menu,
+    .header_section .navbar .nav-coll .admin-submenu {
+        background: #292e32 !important;
+        border: 1px solid rgba(255, 255, 255, .12) !important;
+        box-shadow: 0 12px 28px rgba(0, 0, 0, .22) !important;
+    }
+
+    .header_section .navbar .nav-coll .dropdown-menu .dropdown-item,
+    .header_section .navbar .nav-coll .admin-submenu .dropdown-item,
+    .header_section .navbar .nav-coll .admin-menu-toggle {
+        color: #ffffff !important;
+        font-size: 13px!important;
+    }
+
+    .header_section .navbar .nav-coll .dropdown-menu .dropdown-item:hover,
+    .header_section .navbar .nav-coll .dropdown-menu .dropdown-item:focus,
+    .header_section .navbar .nav-coll .admin-submenu .dropdown-item:hover,
+    .header_section .navbar .nav-coll .admin-submenu .dropdown-item:focus,
+    .header_section .navbar .nav-coll .admin-menu-toggle:hover,
+    .header_section .navbar .nav-coll .admin-menu-toggle:focus {
+        color: #f5c400 !important;
+        background: rgba(245, 196, 0, .10) !important;
+    }
+
+    .header_section .navbar .nav-coll.collapse.show {
+        transform: none !important;
+        transition: opacity .22s ease, visibility 0s linear 0s !important;
+    }
+
+    .header_section .navbar .nav-coll .admin-submenu {
+        position: fixed !important;
+        top: var(--admin-submenu-top, 0px) !important;
+        left: var(--admin-submenu-left, -9999px) !important;
+        right: auto !important;
+        z-index: 1005 !important;
+        max-height: calc(100vh - 16px) !important;
+        overflow-y: auto !important;
+        overflow-x: hidden !important;
+        visibility: hidden !important;
+    }
+
+    .header_section .navbar .nav-coll .admin-menu-item.admin-submenu-positioned > .admin-submenu {
+        visibility: visible !important;
+    }
+
 }
 
