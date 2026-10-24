@@ -257,6 +257,42 @@
     .sana-home .sana-article-card__fallback {
         font-size: 40px !important;
     }
+
+
+    
+    /* Maintenance section — align typography and reduce image-frame size. */
+    .sana-home .sana-maintenance {
+        padding-top: 60px !important;
+    }
+
+    .sana-home .sana-maintenance__copy .sana-kicker {
+        font-size: 11px !important;
+        margin-bottom: 8px !important;
+    }
+
+    .sana-home .sana-maintenance__copy h2 {
+        font-size: 35px !important;
+        line-height: 1.16 !important;
+    }
+
+    .sana-home .sana-maintenance__copy p {
+        font-size: 14px !important;
+        line-height: 1.8 !important;
+        margin-top: 10px !important;
+    }
+
+    .sana-home .sana-maintenance__copy .sana-btn {
+        font-size: 13px !important;
+        padding-inline: 14px !important;
+    }
+
+    .sana-home .sana-maintenance__visual::before {
+        inset: 19% 15% 15% 21% !important;
+    }
+
+    .sana-home .sana-maintenance__visual::after {
+        font-size: 56px !important;
+    }
 }
 
 /* =========================================================
