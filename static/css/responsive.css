@@ -170,3 +170,53 @@
     }
 }
 
+/* Solutions section refinements — 992–1199px. */
+@media (min-width: 992px) and (max-width: 1199.98px) {
+    .sana-home .sana-solutions {
+        padding-top: 48px !important;
+    }
+
+    .sana-home .sana-solutions .sana-section-heading {
+        margin-bottom: 26px !important;
+        gap: 18px !important;
+    }
+
+    .sana-home .sana-solutions .sana-kicker {
+        font-size: 11px !important;
+        margin-bottom: 8px !important;
+    }
+
+    .sana-home .sana-solutions .sana-section-heading h2 {
+        font-size: 35px !important;
+        line-height: 1.16 !important;
+    }
+
+    .sana-home .sana-solutions .sana-section-heading p {
+        font-size: 14px !important;
+        margin-top: 10px !important;
+    }
+
+    .sana-home .sana-solutions__grid {
+        gap: 12px !important;
+    }
+
+    .sana-home .sana-solution-card::after {
+        font-size: 38px !important;
+    }
+
+    .sana-home .sana-solution-card__icon {
+        width: 48px !important;
+        height: 48px !important;
+        flex-basis: 48px !important;
+        margin-bottom: 20px !important;
+        font-size: 20px !important;
+    }
+
+    .sana-home .sana-solution-card h3 {
+        font-size: 17px !important;
+    }
+
+    .sana-home .sana-solution-card p {
+        font-size: 12px !important;
+    }
+}
