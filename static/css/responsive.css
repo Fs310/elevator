@@ -559,27 +559,6 @@
         font-size: 12px !important;
     }
 
-    /* At 768–991px, show admin links inside the panel instead of hiding a floating submenu. */
-    .header_section .navbar .nav-coll .admin-menu-item > .admin-submenu {
-        position: static !important;
-        top: auto !important;
-        right: auto !important;
-        left: auto !important;
-        z-index: auto !important;
-        width: 100% !important;
-        min-width: 0 !important;
-        max-height: none !important;
-        margin: 2px 0 4px !important;
-        padding: 6px 0 0 !important;
-        overflow: visible !important;
-        visibility: visible !important;
-        background: #292e32e3 !important;
-        border: 0 !important;
-        border-top: 1px solid rgba(255, 255, 255, .12) !important;
-        border-radius: 0 !important;
-        box-shadow: none !important;
-    }
-
     /* Remove the gap between the header bar and the vertical navigation panel. */
     .header_section .navbar .nav-coll {
         top: 100% !important;
