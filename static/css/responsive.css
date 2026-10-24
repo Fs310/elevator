@@ -220,3 +220,39 @@
         font-size: 12px !important;
     }
 }
+
+/* Showroom typography and spacing aligned with the solutions section — 992–1199px. */
+@media (min-width: 992px) and (max-width: 1199.98px) {
+    .sana-home .sana-showroom {
+        padding-top: 60px !important;
+    }
+
+    .sana-home .sana-showroom .sana-showroom__intro {
+        margin-bottom: 26px !important;
+    }
+
+    .sana-home .sana-showroom .sana-showroom__intro .sana-kicker {
+        font-size: 11px !important;
+        margin-bottom: 8px !important;
+    }
+
+    .sana-home .sana-showroom .sana-showroom__intro h2 {
+        font-size: 35px !important;
+        line-height: 1.16 !important;
+    }
+
+    .sana-home .sana-showroom .sana-showroom__intro > p {
+        font-size: 14px !important;
+        line-height: 1.8 !important;
+        margin-top: 10px !important;
+    }
+
+    .sana-home .sana-showroom .sana-showroom__panel-kicker {
+        font-size: 11px !important;
+    }
+
+    .sana-home .sana-showroom .sana-showroom__panel h3 {
+        font-size: 27px !important;
+        line-height: 1.25 !important;
+    }
+}
