@@ -130,4 +130,28 @@
     }
 }
 
+/* Keep account dropdown and admin submenu readable at 992–1199px. */
+@media (min-width: 992px) and (max-width: 1199.98px) {
+    .header_section .navbar .nav-coll .dropdown-menu,
+    .header_section .navbar .nav-coll .admin-submenu {
+        background: #292e32 !important;
+        border: 1px solid rgba(255, 255, 255, .12) !important;
+        box-shadow: 0 12px 28px rgba(0, 0, 0, .22) !important;
+    }
 
+    .header_section .navbar .nav-coll .dropdown-menu .dropdown-item,
+    .header_section .navbar .nav-coll .admin-submenu .dropdown-item,
+    .header_section .navbar .nav-coll .admin-menu-toggle {
+        color: #ffffff !important;
+    }
+
+    .header_section .navbar .nav-coll .dropdown-menu .dropdown-item:hover,
+    .header_section .navbar .nav-coll .dropdown-menu .dropdown-item:focus,
+    .header_section .navbar .nav-coll .admin-submenu .dropdown-item:hover,
+    .header_section .navbar .nav-coll .admin-submenu .dropdown-item:focus,
+    .header_section .navbar .nav-coll .admin-menu-toggle:hover,
+    .header_section .navbar .nav-coll .admin-menu-toggle:focus {
+        color: #f5c400 !important;
+        background: rgba(245, 196, 0, .10) !important;
+    }
+}
