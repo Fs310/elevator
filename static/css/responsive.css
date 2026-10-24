@@ -161,6 +161,54 @@
     .sana-home .sana-part-card span {
         font-size: 10px !important;
     }
+
+
+    
+    /* Projects section — typography and top spacing aligned with other sections. */
+    .sana-home .sana-projects {
+        padding-top: 60px !important;
+    }
+
+    .sana-home .sana-projects .sana-section-heading {
+        margin-bottom: 26px !important;
+        gap: 18px !important;
+    }
+
+    .sana-home .sana-projects .sana-section-heading .sana-kicker {
+        font-size: 11px !important;
+        margin-bottom: 8px !important;
+    }
+
+    .sana-home .sana-projects .sana-section-heading h2 {
+        font-size: 35px !important;
+        line-height: 1.16 !important;
+    }
+
+    .sana-home .sana-projects .sana-section-heading p {
+        font-size: 14px !important;
+        line-height: 1.8 !important;
+        margin-top: 10px !important;
+    }
+
+    .sana-home .sana-projects .sana-section-heading__link {
+        font-size: 13px !important;
+    }
+
+    .sana-home .sana-project-card__meta {
+        font-size: 10px !important;
+    }
+
+    .sana-home .sana-project-card__body h3 {
+        font-size: 17px !important;
+    }
+
+    .sana-home .sana-project-card__body p {
+        font-size: 11px !important;
+    }
+
+    .sana-home .sana-project-card__link {
+        font-size: 11px !important;
+    }
 }
 
 /* =========================================================
