@@ -37,8 +37,8 @@
         padding: 10px!important;
         overflow-y: auto!important;
         overflow-x: hidden!important;
-        background: rgba(9, 14, 19, .92) !important;
-        backdrop-filter: blur(6px)!important;
+        background: #292e32e3  !important;
+        backdrop-filter: none !important;
         border: none!important;
         border-radius: 0 0 0 16px!important;
         box-shadow: 0 14px 34px rgba(10, 13, 18, .13)!important;
@@ -164,7 +164,7 @@
 
     .header_section .navbar .nav-coll .dropdown-menu,
     .header_section .navbar .nav-coll .admin-submenu {
-        background: #292e32 !important;
+        background: #292e32e3 !important;
         border: 1px solid rgba(255, 255, 255, .12) !important;
         box-shadow: 0 12px 28px rgba(0, 0, 0, .22) !important;
     }

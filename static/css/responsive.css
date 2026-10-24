@@ -1,9 +1,6 @@
 /* Match the opened navigation panel to the header at 992–1199px. */
 @media (min-width: 992px) and (max-width: 1199.98px) {
-    .header_section .navbar .nav-coll {
-        background: #292e32 !important;
-        backdrop-filter: none !important;
-    }
+
 }
 
 /* =========================================================
