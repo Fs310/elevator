@@ -509,4 +509,19 @@
     }
 }
 
+/* Header typography refinements — 768–991px. */
+@media (min-width: 768px) and (max-width: 991.98px) {
+    .header_section .navbar .nav-coll .nav-link {
+        font-size: 13px !important;
+    }
 
+    .header_section .navbar .nav-coll .dropdown-menu .dropdown-item,
+    .header_section .navbar .nav-coll .admin-submenu .dropdown-item,
+    .header_section .navbar .nav-coll .admin-menu-toggle {
+        font-size: 12px !important;
+    }
+
+    .header_section .navbar .nav-coll .mobile-nav-footer a {
+        font-size: 12px !important;
+    }
+}
