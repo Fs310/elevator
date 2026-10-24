@@ -173,7 +173,7 @@
 /* Solutions section refinements — 992–1199px. */
 @media (min-width: 992px) and (max-width: 1199.98px) {
     .sana-home .sana-solutions {
-        padding-top: 48px !important;
+        padding-top: 60px !important;
     }
 
     .sana-home .sana-solutions .sana-section-heading {
