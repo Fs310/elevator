@@ -293,6 +293,31 @@
     .sana-home .sana-maintenance__visual::after {
         font-size: 56px !important;
     }
+
+    /* Stats section — match compact typography used in the preceding sections. */
+    .sana-home .sana-stats {
+        padding-block: 30px !important;
+    }
+
+    .sana-home .sana-stats__grid .sana-stat {
+        padding: 16px 12px !important;
+    }
+
+    .sana-home .sana-stats__grid .sana-stat > strong {
+        font-size: 35px !important;
+    }
+
+    .sana-home .sana-stats__grid .sana-stat:nth-child(2) > strong,
+    .sana-home .sana-stats__grid .sana-stat:nth-child(3) > strong {
+        font-size: 26px !important;
+        line-height: 1.3 !important;
+    }
+
+    .sana-home .sana-stats__grid .sana-stat > span {
+        font-size: 11px !important;
+        line-height: 1.7 !important;
+        margin-top: 7px !important;
+    }
 }
 
 /* =========================================================
