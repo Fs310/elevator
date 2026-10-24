@@ -256,3 +256,43 @@
         line-height: 1.25 !important;
     }
 }
+
+/* Parts section typography and spacing aligned with nearby sections — 992–1199px. */
+@media (min-width: 992px) and (max-width: 1199.98px) {
+    .sana-home .sana-parts {
+        padding-top: 60px !important;
+    }
+
+    .sana-home .sana-parts__copy .sana-kicker {
+        font-size: 11px !important;
+        margin-bottom: 8px !important;
+    }
+
+    .sana-home .sana-parts__copy h2 {
+        font-size: 35px !important;
+        line-height: 1.16 !important;
+    }
+
+    .sana-home .sana-parts__copy p {
+        font-size: 14px !important;
+        line-height: 1.8 !important;
+        margin-top: 10px !important;
+    }
+
+    .sana-home .sana-parts__copy .sana-btn {
+        font-size: 13px !important;
+        padding-inline: 14px !important;
+    }
+
+    .sana-home .sana-part-card__placeholder {
+        font-size: 30px !important;
+    }
+
+    .sana-home .sana-part-card h3 {
+        font-size: 13px !important;
+    }
+
+    .sana-home .sana-part-card span {
+        font-size: 10px !important;
+    }
+}
