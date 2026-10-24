@@ -1,6 +1,23 @@
-/* Match the opened navigation panel to the header at 992–1199px. */
+/* Hero refinements — 992–1199px. */
 @media (min-width: 992px) and (max-width: 1199.98px) {
+    .sana-hero__eyebrow {
+        font-size: 11px !important;
+        transform: translateX(-14px);
+    }
 
+    .sana-hero h1 {
+        font-size: 61px !important;
+        transform: translateX(-14px);
+    }
+
+    .sana-hero__copy > p {
+        font-size: 14px !important;
+    }
+
+    .sana-hero .sana-actions .sana-btn {
+        font-size: 13px !important;
+        padding-inline: 14px !important;
+    }
 }
 
 /* =========================================================
