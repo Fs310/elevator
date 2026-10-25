@@ -565,7 +565,13 @@
     }
 
 
-    /* Shared tablet typography — hero and trust cards. */
+    
+    /* Shift hero copy further left toward the window at tablet widths. */
+    .sana-hero__copy {
+        transform: translateX(-55px) !important;
+    }
+
+/* Shared tablet typography — hero and trust cards. */
     .sana-hero__eyebrow {
         font-size: 10px !important;
     }
