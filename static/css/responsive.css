@@ -968,4 +968,84 @@
     }
 
 
+    
+    /* Tablet layout and typography — magazine section. */
+    .sana-home .sana-magazine {
+        padding-block: 56px !important;
     }
+
+    .sana-home .sana-magazine .sana-section-heading {
+        align-items: flex-start !important;
+        gap: 16px !important;
+        margin-bottom: 22px !important;
+    }
+
+    .sana-home .sana-magazine .sana-section-heading__copy {
+        min-width: 0 !important;
+        flex: 1 1 auto !important;
+    }
+
+    .sana-home .sana-magazine .sana-section-heading .sana-kicker {
+        font-size: 10px !important;
+        margin-bottom: 8px !important;
+    }
+
+    .sana-home .sana-magazine .sana-section-heading h2 {
+        font-size: 31px !important;
+        line-height: 1.2 !important;
+    }
+
+    .sana-home .sana-magazine .sana-section-heading p {
+        margin-top: 8px !important;
+        font-size: 13px !important;
+        line-height: 1.8 !important;
+    }
+
+    .sana-home .sana-magazine .sana-section-heading__link {
+        flex: 0 0 auto !important;
+        align-self: flex-end !important;
+        font-size: 12px !important;
+        white-space: nowrap !important;
+    }
+
+    .sana-home .sana-magazine__grid {
+        grid-template-columns: repeat(3, minmax(0, 1fr)) !important;
+        gap: 12px !important;
+        align-items: stretch !important;
+    }
+
+    .sana-home .sana-article-card {
+        min-width: 0 !important;
+        height: 100% !important;
+    }
+
+    .sana-home .sana-article-card__media {
+        height: 170px !important;
+    }
+
+    .sana-home .sana-article-card__body {
+        padding: 14px 14px 16px !important;
+    }
+
+    .sana-home .sana-article-card__body h3 {
+        margin: 0 !important;
+        font-size: 15px !important;
+        line-height: 1.55 !important;
+        overflow-wrap: anywhere !important;
+    }
+
+    .sana-home .sana-article-card__body p {
+        margin-top: 6px !important;
+        font-size: 11px !important;
+        line-height: 1.75 !important;
+    }
+
+    .sana-home .sana-article-card__meta {
+        gap: 6px !important;
+        margin-top: auto !important;
+        padding-top: 12px !important;
+        font-size: 10px !important;
+        line-height: 1.6 !important;
+    }
+
+}
