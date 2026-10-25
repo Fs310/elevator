@@ -638,7 +638,7 @@
 
     /* Tablet typography — solutions section. */
     .sana-section {
-        padding: 70px 0!important;
+        padding: 70px 0 !important;
     }
 
     .sana-home .sana-solutions .sana-kicker {
@@ -687,7 +687,6 @@
     }
 
 
-
     /* Tablet layout and typography — showroom section. */
     .sana-home .sana-showroom {
         padding-block: 56px !important;
@@ -714,7 +713,7 @@
     }
 
     .sana-home .sana-showroom__frame {
-        grid-template-columns: minmax(170px, .9fr) minmax(240px, 1.45fr) minmax(185px, 1fr) !important;
+        grid-template-columns: minmax(170px, .8fr) minmax(240px, 1.2fr) minmax(185px, .1fr) !important;
         min-width: 0 !important;
     }
 
@@ -731,7 +730,7 @@
         padding: 7px 8px !important;
         justify-content: center !important;
         gap: 6px !important;
-        font-size: 11px !important;
+        font-size: 10px !important;
         line-height: 1.5 !important;
         text-align: center !important;
         white-space: normal !important;
@@ -759,7 +758,13 @@
 
     .sana-home .sana-showroom__visual {
         min-width: 0 !important;
-        min-height: 460px !important;
+    }
+
+    .sana-showroom__slide img {
+        object-fit: contain!important;
+        transform: scale(2) translateX(-10px);
+        object-position: right;
+
     }
 
     .sana-home .sana-showroom__detail {
@@ -774,13 +779,13 @@
 
     .sana-home .sana-showroom__panel h3 {
         margin-top: 8px !important;
-        font-size: 24px !important;
+        font-size: 22px !important;
         line-height: 1.25 !important;
     }
 
     .sana-home .sana-showroom__panel > p {
         margin-top: 10px !important;
-        font-size: 11px !important;
+        font-size: 10px !important;
         line-height: 1.85 !important;
     }
 
@@ -798,7 +803,7 @@
 
     .sana-home .sana-showroom__feature i {
         flex: 0 0 14px !important;
-        font-size: 13px !important;
+        font-size: 12px !important;
     }
 
 }
