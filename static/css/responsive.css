@@ -719,7 +719,7 @@
 
     .sana-home .sana-showroom__controls {
         min-width: 0 !important;
-        padding: 24px 16px 22px !important;
+        padding: 24px 10px 22px !important;
     }
 
     .sana-home .sana-showroom__all {
@@ -769,7 +769,7 @@
 
     .sana-home .sana-showroom__detail {
         min-width: 0 !important;
-        padding: 24px 16px 22px !important;
+        padding: 24px 10px 22px !important;
     }
 
     .sana-home .sana-showroom__panel-kicker {
@@ -779,7 +779,7 @@
 
     .sana-home .sana-showroom__panel h3 {
         margin-top: 8px !important;
-        font-size: 22px !important;
+        font-size: 20px !important;
         line-height: 1.25 !important;
     }
 
