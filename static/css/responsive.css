@@ -163,7 +163,6 @@
     }
 
 
-    
     /* Projects section — typography and top spacing aligned with other sections. */
     .sana-home .sana-projects {
         padding-top: 60px !important;
@@ -211,7 +210,6 @@
     }
 
 
-    
     /* Magazine section — align typography and spacing with the previous sections. */
     .sana-home .sana-magazine {
         padding-top: 60px !important;
@@ -259,7 +257,6 @@
     }
 
 
-    
     /* Maintenance section — align typography and reduce image-frame size. */
     .sana-home .sana-maintenance {
         padding-top: 60px !important;
@@ -564,39 +561,78 @@
         top: 100% !important;
     }
 
+    .sana-hero {
+        min-height: 640px !important;
+    }
 
-    
+    .sana-hero__content {
+        min-height: 640px !important;
+    }
+
+    .sana-hero__media .sana-hero__media-img1 {
+        display: none !important;
+    }
+
+    .sana-hero__media .sana-hero__media-img2 {
+        width: 100% !important;
+        height: 100% !important;
+        display: block !important;
+        object-fit: cover !important;
+        object-position: center !important;
+        filter: saturate(.92) !important;
+    }
+
+
     /* Keep hero copy within the viewport so the CTA and description are not clipped. */
     .sana-hero__copy {
         transform: none !important;
+        width: min(400px, 100%) !important;
     }
 
-/* Shared tablet typography — hero and trust cards. */
+
+    /* Shared tablet typography — hero and trust cards. */
     .sana-hero__eyebrow {
         font-size: 10px !important;
     }
 
     .sana-hero h1 {
-        font-size: 44px !important;
+        font-size: 42px !important;
         line-height: 1.2 !important;
     }
 
     .sana-hero__copy > p {
-        font-size: 14px !important;
+        max-width: 340px !important;
+        font-size: 13px !important;
         line-height: 1.8 !important;
     }
 
     .sana-hero .sana-actions .sana-btn {
         font-size: 13px !important;
+        min-height: 39px !important;
+        padding: 0 20px !important;
+    }
+
+    .sana-trust__item {
+        min-height: 102px !important;
+        padding: 20px 22px !important;
+    }
+
+    .sana-trust__icon {
+        width: 44px!important;
+        height: 44px!important;
     }
 
     .sana-trust__item strong {
-        font-size: 14px !important;
+        font-size: 13.5px !important;
     }
 
     .sana-trust__item span {
         font-size: 12px !important;
         line-height: 1.7 !important;
+    }
+
+    .sana-trust__item i {
+        font-size: 18px !important;
     }
 
 }
