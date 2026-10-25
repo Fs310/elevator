@@ -1176,6 +1176,11 @@
         line-height: 1.8 !important;
     }
 
+    .footer_section .footer_contact-list .icon span {
+        font-size: 12px !important;
+        line-height: 1.8 !important;
+    }
+
     .footer_section .footer-reg {
         font-size: 10px !important;
     }
