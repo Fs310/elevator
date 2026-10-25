@@ -957,7 +957,7 @@ body {
     font-size: 12px;
 }
 
-.sana-project-card__link {
+.sana-home .sana-project-card__link {
     margin-top: auto !important;
     padding-top: 12px;
     display: inline-flex;
