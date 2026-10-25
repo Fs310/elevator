@@ -566,9 +566,9 @@
 
 
     
-    /* Shift hero copy further left toward the window at tablet widths. */
+    /* Keep hero copy within the viewport so the CTA and description are not clipped. */
     .sana-hero__copy {
-        transform: translateX(-55px) !important;
+        transform: none !important;
     }
 
 /* Shared tablet typography — hero and trust cards. */
