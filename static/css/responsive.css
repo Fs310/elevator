@@ -618,8 +618,8 @@
     }
 
     .sana-trust__icon {
-        width: 44px!important;
-        height: 44px!important;
+        width: 44px !important;
+        height: 44px !important;
     }
 
     .sana-trust__item strong {
@@ -637,6 +637,10 @@
 
 
     /* Tablet typography — solutions section. */
+    .sana-section {
+        padding: 70px 0!important;
+    }
+
     .sana-home .sana-solutions .sana-kicker {
         font-size: 10px !important;
     }
@@ -661,8 +665,26 @@
     }
 
     .sana-home .sana-solutions .sana-solution-card p {
-        font-size: 12px !important;
+        font-size: 11.5px !important;
         line-height: 1.85 !important;
     }
+
+    .solutions__grid {
+        gap: 10px !important;
+    }
+
+    .sana-solution-card {
+        min-height: 208px !important;
+        padding: 22px 20px 18px !important;
+    }
+
+    .sana-solution-card__icon {
+        width: 48px !important;
+        height: 48px !important;
+        flex: 0 0 48px !important;
+        margin-bottom: 20px !important;
+        font-size: 20px !important;
+    }
+
 
 }
