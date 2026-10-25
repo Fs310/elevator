@@ -1048,4 +1048,73 @@
         line-height: 1.6 !important;
     }
 
+
+    /* Tablet typography and spacing — maintenance CTA section. */
+    .sana-home .sana-maintenance {
+        padding-block: 44px !important;
+    }
+
+    .sana-home .sana-maintenance__inner {
+        width: 100% !important;
+        grid-template-columns: minmax(0, 1.1fr) minmax(0, .9fr) !important;
+        min-height: 340px !important;
+    }
+
+    .sana-home .sana-maintenance__copy {
+        min-width: 0 !important;
+        padding: 28px 22px !important;
+    }
+
+    .sana-home .sana-maintenance__copy .sana-kicker {
+        font-size: 10px !important;
+        line-height: 1.5 !important;
+        letter-spacing: .12em !important;
+        margin-bottom: 8px !important;
+    }
+
+    .sana-home .sana-maintenance__copy h2 {
+        max-width: 100% !important;
+        font-size: 29px !important;
+        line-height: 1.18 !important;
+        overflow-wrap: normal !important;
+    }
+
+    .sana-home .sana-maintenance__copy p {
+        max-width: 100% !important;
+        margin-top: 10px !important;
+        font-size: 12px !important;
+        line-height: 1.85 !important;
+    }
+
+    .sana-home .sana-maintenance__copy .sana-actions {
+        margin-top: 20px !important;
+        gap: 8px !important;
+    }
+
+    .sana-home .sana-maintenance__copy .sana-btn {
+        min-height: 40px !important;
+        padding-inline: 12px !important;
+        gap: 6px !important;
+        font-size: 12px !important;
+        line-height: 1.5 !important;
+        white-space: normal !important;
+    }
+
+    .sana-home .sana-maintenance__visual {
+        min-width: 0 !important;
+        min-height: 340px !important;
+    }
+
+    .sana-home .sana-maintenance__visual::before {
+        inset: 14% 10% 12% 14% !important;
+        transform: scale(1.02) !important;
+    }
+
+    .sana-home .sana-maintenance__visual::after {
+        inset-inline-end: 6% !important;
+        inset-block-end: 5% !important;
+        font-size: 44px !important;
+        line-height: .85 !important;
+    }
+
 }
