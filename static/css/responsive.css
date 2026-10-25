@@ -1117,4 +1117,37 @@
         line-height: .85 !important;
     }
 
+
+    /* Tablet typography and spacing — statistics section. */
+    .sana-home .sana-stats {
+        padding-block: 24px !important;
+    }
+
+    .sana-home .sana-stats__grid {
+        grid-template-columns: repeat(4, minmax(0, 1fr)) !important;
+    }
+
+    .sana-home .sana-stats__grid .sana-stat {
+        min-width: 0 !important;
+        padding: 16px 9px !important;
+    }
+
+    .sana-home .sana-stats__grid .sana-stat > strong {
+        font-size: 29px !important;
+        line-height: 1.1 !important;
+    }
+
+    .sana-home .sana-stats__grid .sana-stat:nth-child(2) > strong,
+    .sana-home .sana-stats__grid .sana-stat:nth-child(3) > strong {
+        font-size: 20px !important;
+        line-height: 1.35 !important;
+    }
+
+    .sana-home .sana-stats__grid .sana-stat > span {
+        margin-top: 6px !important;
+        font-size: 11px !important;
+        line-height: 1.65 !important;
+        overflow-wrap: normal !important;
+    }
+
 }
