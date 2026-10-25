@@ -564,4 +564,33 @@
         top: 100% !important;
     }
 
+
+    /* Shared tablet typography — hero and trust cards. */
+    .sana-hero__eyebrow {
+        font-size: 10px !important;
+    }
+
+    .sana-hero h1 {
+        font-size: 44px !important;
+        line-height: 1.2 !important;
+    }
+
+    .sana-hero__copy > p {
+        font-size: 14px !important;
+        line-height: 1.8 !important;
+    }
+
+    .sana-hero .sana-actions .sana-btn {
+        font-size: 13px !important;
+    }
+
+    .sana-trust__item strong {
+        font-size: 14px !important;
+    }
+
+    .sana-trust__item span {
+        font-size: 12px !important;
+        line-height: 1.7 !important;
+    }
+
 }
