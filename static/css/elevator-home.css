@@ -887,6 +887,8 @@ body {
 }
 
 .sana-project-card {
+    display: flex;
+    flex-direction: column;
     overflow: hidden;
     border: 1px solid var(--sana-line);
     border-radius: var(--sana-radius);
@@ -928,6 +930,9 @@ body {
 }
 
 .sana-project-card__body {
+    display: flex;
+    flex: 1 1 auto;
+    flex-direction: column;
     padding: 20px 20px 22px;
 }
 
@@ -941,7 +946,9 @@ body {
 
 .sana-project-card__body h3 {
     margin: 10px 0 0;
+    min-height: 3.1em;
     font-size: 18px;
+    line-height: 1.45;
 }
 
 .sana-project-card__body p {
@@ -951,7 +958,8 @@ body {
 }
 
 .sana-project-card__link {
-    margin-top: 12px;
+    margin-top: auto !important;
+    padding-top: 12px;
     display: inline-flex;
     align-items: center;
     gap: 7px;
