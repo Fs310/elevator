@@ -841,7 +841,11 @@
     }
 
     .sana-home .sana-parts__copy .sana-btn {
+        display: flex !important;
+        width: max-content !important;
         margin-top: 18px !important;
+        margin-right: auto !important;
+        margin-left: 0 !important;
         min-height: 40px !important;
         padding-inline: 14px !important;
         font-size: 13px !important;
