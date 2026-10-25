@@ -1150,4 +1150,51 @@
         overflow-wrap: normal !important;
     }
 
+
+    /* Tablet typography and spacing — footer. */
+    .footer_section {
+        padding-top: 48px !important;
+        padding-inline: 24px !important;
+    }
+
+    .footer_section .footer-grid {
+        gap: 24px !important;
+    }
+
+    .footer_section .footer-grid h4 {
+        margin-bottom: 12px !important;
+        font-size: 15px !important;
+        line-height: 1.5 !important;
+    }
+
+    .footer_section .footer-grid nav a,
+    .footer_section .footer_contact-list a,
+    .footer_section .footer_contact-list span,
+    .footer_section .footer-brand__copy,
+    .footer_section .footer-reg {
+        font-size: 12px !important;
+        line-height: 1.8 !important;
+    }
+
+    .footer_section .footer-reg {
+        font-size: 10px !important;
+    }
+
+    .footer_section .footer-grid nav li {
+        margin-bottom: 9px !important;
+    }
+
+    .footer_section .footer_contact-list .icon + .icon {
+        margin-top: 8px !important;
+    }
+
+    .footer_section .footer-bottom {
+        margin-top: 22px !important;
+    }
+
+    .footer_section .footer-bottom small {
+        font-size: 11px !important;
+        line-height: 1.7 !important;
+    }
+
 }
