@@ -119,8 +119,8 @@ body {
 }
 
 .mobile-nav-footer .btn {
-    background: var(--sana-yellow) !important;
-    color: var(--sana-ink) !important;
+    background: var(--sana-yellow) ;
+    color: var(--sana-ink) ;
     border: 0;
     border-radius: 14px;
 }
@@ -373,7 +373,7 @@ body {
     display: flex;
     flex-direction: column;
     align-items: center;
-    justify-content: center !important; /* وسط‌چین افقی */
+    justify-content: center ; /* وسط‌چین افقی */
     gap: 10px;
     color: #fff;
     border-inline-start: 1px solid rgba(255, 255, 255, .08);
@@ -400,9 +400,9 @@ body {
     place-items: center;
     border: 1px solid rgba(245, 196, 0, .35);
     border-radius: 15px;
-    color: var(--sana-yellow) !important;
-    font-size: 21px !important;
-    display: flex !important;
+    color: var(--sana-yellow) ;
+    font-size: 21px ;
+    display: flex ;
     justify-content: center;
     align-items: center;
 }
@@ -958,7 +958,7 @@ body {
 }
 
 .sana-home .sana-project-card__link {
-    margin-top: auto !important;
+    margin-top: auto;
     padding-top: 12px;
     display: inline-flex;
     align-items: center;
@@ -1289,8 +1289,8 @@ body {
 
 .footer_section .footer_contact-list .icon a,
 .footer_section .footer_contact-list .icon span {
-    font-size: 13px !important;
-    line-height: 1.9 !important;
+    font-size: 13px ;
+    line-height: 1.9 ;
     font-weight: 400;
 }
 
