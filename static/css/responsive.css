@@ -1539,15 +1539,29 @@
 
     .sana-home .sana-showroom__frame {
         grid-template-columns: minmax(0, 1.1fr) minmax(0, .9fr) !important;
-        grid-template-rows: minmax(360px, auto) !important;
-        grid-template-areas: "visual detail" !important;
+        grid-template-rows: auto minmax(360px, auto) !important;
+        grid-template-areas: "controls controls" "visual detail" !important;
         min-width: 0 !important;
         min-height: 360px !important;
     }
 
-    /* Use the hero CTA for navigation; keep the menu in the DOM for the slider script. */
+    /* Keep the all-elevators link in its own top row; hide only the category menu. */
     .sana-home .sana-showroom__controls {
+        grid-area: controls !important;
+        min-width: 0 !important;
+        padding: 12px 14px !important;
+    }
+
+    .sana-home .sana-showroom__menu {
         display: none !important;
+    }
+
+    .sana-home .sana-showroom__all {
+        width: fit-content !important;
+        min-width: 0 !important;
+        min-height: 36px !important;
+        padding: 7px 12px !important;
+        font-size: 11px !important;
     }
 
     .sana-home .sana-showroom__all {
