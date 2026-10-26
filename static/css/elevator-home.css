@@ -218,16 +218,16 @@ body {
 }
 
 .sana-hero__media .sana-hero__media-img1 {
+    display: none;
+}
+
+.sana-hero__media .sana-hero__media-img2 {
     width: 100%;
     height: 100%;
     display: block;
     object-fit: cover;
     object-position: center;
     filter: saturate(.92);
-}
-
-.sana-hero__media .sana-hero__media-img2{
-    display: none;
 }
 
 .sana-hero__media::after {
