@@ -53,6 +53,19 @@
         white-space: nowrap !important;
     }
 
+    .sana-trust__icon i {
+        width: 46px;
+        height: 46px;
+        flex: 0 0 46px;
+        font-size: 19px;
+    }
+
+    .sana-trust__item strong {
+        font-size: 14px;
+
+    }
+
+
     .sana-solutions .sana-section-heading h2 {
         font-size: 35px !important;
     }
@@ -124,6 +137,11 @@
 
 /* Hero refinements — 992–1199px. */
 @media (min-width: 992px) and (max-width: 1199.98px) {
+    .sana-hero__media .sana-hero__media-img1 {
+        object-fit: cover !important;
+        object-position: 70% center !important;
+    }
+
     .sana-hero__copy {
         width: min(560px, 100%) !important;
         padding-block: 68px 100px !important;
@@ -161,11 +179,10 @@
         padding: 20px 22px !important;
     }
 
-    .sana-trust__item .sana-trust__icon {
+    .sana-trust__item .sana-trust__icon i {
         width: 43px !important;
         height: 43px !important;
         font-size: 18px !important;
-        padding: 22px 24px;
     }
 
     .sana-trust__item strong {
@@ -517,6 +534,10 @@
 /* Header refinements — 768–991px. */
 @media (min-width: 768px) and (max-width: 991.98px) {
     /* Reduce the overall header bar height while retaining the existing layout. */
+    .sana-container {
+        width: min(800px, calc(100% - 24px)) !important;
+    }
+
     .header_section {
         padding-block: 4px !important;
     }
@@ -586,7 +607,7 @@
         height: 100% !important;
         display: block !important;
         object-fit: cover !important;
-        object-position: 80% center !important;
+        object-position: center !important;
         filter: saturate(.92) !important;
     }
 
@@ -615,37 +636,34 @@
     }
 
     .sana-hero .sana-actions {
-        gap: 10px !important;
+        gap: 8px !important;
         margin-top: 24px !important;
     }
 
     .sana-hero .sana-actions .sana-btn {
-        font-size: 13px !important;
+        font-size: 12px !important;
         min-height: 39px !important;
-        padding-inline: 16px !important;
+        padding-inline: 12px !important;
     }
 
     .sana-trust__item {
-        min-height: 102px !important;
-        padding: 20px 22px !important;
+        padding: 18px 11px !important;
     }
 
-    .sana-trust__icon {
-        width: 44px !important;
-        height: 44px !important;
+    .sana-trust__icon i {
+        width: 41px !important;
+        height: 41px !important;
+        flex: 0 0 41px !important;
+        font-size: 18px !important;
     }
 
     .sana-trust__item strong {
-        font-size: 13.5px !important;
+        font-size: 13px !important;
     }
 
     .sana-trust__item span {
-        font-size: 12px !important;
         line-height: 1.7 !important;
-    }
-
-    .sana-trust__item i {
-        font-size: 18px !important;
+        font-size: 10px !important;
     }
 
 
@@ -1171,7 +1189,7 @@
 
     .footer_section .footer-grid {
         gap: 22px !important;
-        padding: 24px 7px 20px!important;
+        padding: 24px 7px 20px !important;
     }
 
     .footer_section .footer-grid h4 {
@@ -1219,6 +1237,10 @@
 
 /* Compact navigation — 576–767px. */
 @media (min-width: 576px) and (max-width: 767.98px) {
+    .sana-container {
+        width: min(600px, calc(100% - 14px)) !important;
+    }
+
     .header_section {
         padding-block: 3px !important;
     }
@@ -1305,65 +1327,27 @@
         white-space: normal !important;
     }
 
-    /* Hero typography and spacing — 576–767px. */
     .sana-hero,
     .sana-hero__content {
-        min-height: 600px !important;
+        min-height: 500px !important;
     }
 
-    .sana-hero__copy {
-        width: min(100%, 560px) !important;
-        padding: 78px 14px 108px !important;
-        box-sizing: border-box !important;
+    .sana-hero__media .sana-hero__media-img1 {
+        display: none !important;
     }
 
-    .sana-hero__eyebrow {
-        gap: 8px !important;
-        margin-bottom: 14px !important;
-        font-size: 9px !important;
-        letter-spacing: .12em !important;
-    }
-
-    .sana-hero__eyebrow::after {
-        width: 22px !important;
-    }
-
-    .sana-hero h1 {
-        max-width: 100% !important;
-        font-size: 35px !important;
-        line-height: 1.18 !important;
-        letter-spacing: -.04em !important;
-    }
-
-    .sana-hero__copy > p {
-        max-width: 100% !important;
-        margin-top: 18px !important;
-        font-size: 13px !important;
-        line-height: 1.8 !important;
-    }
-
-    .sana-hero .sana-actions {
-        gap: 8px !important;
-        margin-top: 23px !important;
-    }
-
-    .sana-hero .sana-actions .sana-btn {
-        min-height: 39px !important;
-        padding-inline: 14px !important;
-        font-size: 12px !important;
-    }
-}
-
-/* Hero typography and spacing — phones up to 575px. */
-@media (max-width: 575.98px) {
-    .sana-hero,
-    .sana-hero__content {
-        min-height: 560px !important;
-    }
-
-    .sana-hero__copy {
+    .sana-hero__media .sana-hero__media-img2 {
         width: 100% !important;
-        padding: 74px 16px 100px !important;
+        height: 100% !important;
+        display: block !important;
+        object-fit: cover !important;
+        object-position: 80% center !important;
+        filter: saturate(.92) !important;
+    }
+
+    .sana-hero__copy {
+        width: min(320px, 100%) !important;
+        padding: 65px 6px 110px !important;
         box-sizing: border-box !important;
     }
 
@@ -1386,10 +1370,10 @@
     }
 
     .sana-hero__copy > p {
-        max-width: 100% !important;
-        margin-top: 16px !important;
-        font-size: 12.5px !important;
-        line-height: 1.85 !important;
+        max-width: min(280px, 100%) !important;
+        margin-top: 18px !important;
+        font-size: 12px !important;
+        line-height: 1.8 !important;
     }
 
     .sana-hero .sana-actions {
@@ -1399,13 +1383,40 @@
 
     .sana-hero .sana-actions .sana-btn {
         min-height: 38px !important;
-        padding-inline: 12px !important;
-        font-size: 12px !important;
+        padding-inline: 10px !important;
+        font-size: 11px !important;
+        gap: 5px;
     }
 
     .sana-hero__scroll {
         bottom: 16px !important;
         font-size: 8px !important;
     }
+
+    .sana-trust {
+        margin-top: -60px !important;
+    }
+
+    .sana-trust__item {
+        padding: 16px 9px !important;
+    }
+
+    .sana-trust__icon i {
+        width: 37px !important;
+        height: 37px !important;
+        flex: 0 0 37px !important;
+        font-size: 15px !important;
+    }
+
+    .sana-trust__item strong {
+        font-size: 11px !important;
+    }
+
+    .sana-trust__item span {
+        line-height: 1.5 !important;
+        font-size: 9px !important;
+    }
+
+
 }
 
