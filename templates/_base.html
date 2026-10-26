@@ -177,7 +177,7 @@
 
 <script>
     document.addEventListener("DOMContentLoaded", () => {
-        const tabletNavQuery = window.matchMedia("(min-width: 768px) and (max-width: 1199.98px)");
+        const positionedNavQuery = window.matchMedia("(max-width: 1199.98px)");
 
         const clearAdminSubmenuPosition = (item) => {
             const submenu = item.querySelector(".admin-submenu");
@@ -188,7 +188,7 @@
         };
 
         const positionAdminSubmenu = (item) => {
-            if (!tabletNavQuery.matches) {
+            if (!positionedNavQuery.matches) {
                 clearAdminSubmenuPosition(item);
                 return;
             }
@@ -199,7 +199,7 @@
             if (!toggle || !submenu || !panel) return;
 
             requestAnimationFrame(() => {
-                if (!tabletNavQuery.matches) {
+                if (!positionedNavQuery.matches) {
                     clearAdminSubmenuPosition(item);
                     return;
                 }
@@ -210,17 +210,31 @@
 
                 if (!submenuRect.width || !submenuRect.height) return;
 
-                // Prefer the left side of the panel; switch sides only if space is insufficient.
-                let left = panelRect.left - submenuRect.width + 1;
-                if (left < 8) {
-                    left = Math.min(
-                        window.innerWidth - submenuRect.width - 8,
-                        panelRect.right - 1
+                // Prefer the left of the nav panel; clamp to the viewport when there is not enough room.
+                const edge = 8;
+                const gap = 6;
+                const availableWidth = Math.max(1, window.innerWidth - edge * 2);
+                const submenuWidth = Math.min(submenuRect.width, availableWidth);
+                const leftCandidate = panelRect.left - submenuWidth - gap;
+                const rightCandidate = panelRect.right + gap;
+                let left;
+
+                if (leftCandidate >= edge) {
+                    left = leftCandidate;
+                } else if (rightCandidate + submenuWidth <= window.innerWidth - edge) {
+                    left = rightCandidate;
+                } else {
+                    // On narrow phones, overlay the nav panel while keeping the submenu fully visible.
+                    left = Math.max(
+                        edge,
+                        Math.min(panelRect.right - submenuWidth, window.innerWidth - submenuWidth - edge)
                     );
                 }
 
-                let top = toggleRect.top - 6;
-                top = Math.max(8, Math.min(top, window.innerHeight - submenuRect.height - 8));
+                const availableHeight = Math.max(1, window.innerHeight - edge * 2);
+                const submenuHeight = Math.min(submenuRect.height, availableHeight);
+                let top = toggleRect.top - 4;
+                top = Math.max(edge, Math.min(top, window.innerHeight - submenuHeight - edge));
 
                 submenu.style.setProperty("--admin-submenu-top", Math.round(top) + "px");
                 submenu.style.setProperty("--admin-submenu-left", Math.round(left) + "px");
@@ -260,10 +274,10 @@
 
         window.addEventListener("resize", refreshOpenAdminSubmenus);
         document.addEventListener("scroll", refreshOpenAdminSubmenus, true);
-        if (tabletNavQuery.addEventListener) {
-            tabletNavQuery.addEventListener("change", refreshOpenAdminSubmenus);
-        } else if (tabletNavQuery.addListener) {
-            tabletNavQuery.addListener(refreshOpenAdminSubmenus);
+        if (positionedNavQuery.addEventListener) {
+            positionedNavQuery.addEventListener("change", refreshOpenAdminSubmenus);
+        } else if (positionedNavQuery.addListener) {
+            positionedNavQuery.addListener(refreshOpenAdminSubmenus);
         }
 
         document.addEventListener("click", (event) => {
