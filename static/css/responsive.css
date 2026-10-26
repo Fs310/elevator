@@ -1184,7 +1184,7 @@
 
 }
 
-/* Compact navigation and inline admin submenu — 576–767px. */
+/* Compact navigation — 576–767px. */
 @media (min-width: 576px) and (max-width: 767.98px) {
     .header_section {
         padding-block: 3px !important;
