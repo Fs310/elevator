@@ -1238,7 +1238,7 @@
 /* Compact navigation — 576–767px. */
 @media (min-width: 576px) and (max-width: 767.98px) {
     .sana-container {
-        width: min(600px, calc(100% - 14px)) !important;
+        width: min(600px, calc(100% - 10px)) !important;
     }
 
     .header_section {
@@ -1329,7 +1329,7 @@
 
     .sana-hero,
     .sana-hero__content {
-        min-height: 500px !important;
+        min-height: 460px !important;
     }
 
     .sana-hero__media .sana-hero__media-img1 {
@@ -1341,7 +1341,7 @@
         height: 100% !important;
         display: block !important;
         object-fit: cover !important;
-        object-position: 80% center !important;
+        object-position: 70% center !important;
         filter: saturate(.92) !important;
     }
 
@@ -1405,7 +1405,7 @@
         width: 37px !important;
         height: 37px !important;
         flex: 0 0 37px !important;
-        font-size: 15px !important;
+        font-size: 17px !important;
     }
 
     .sana-trust__item strong {
@@ -1413,7 +1413,7 @@
     }
 
     .sana-trust__item span {
-        line-height: 1.5 !important;
+        line-height: 1.7 !important;
         font-size: 9px !important;
     }
 
