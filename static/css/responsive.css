@@ -1538,13 +1538,16 @@
     }
 
     .sana-home .sana-showroom__frame {
-        grid-template-columns: minmax(0, .95fr) minmax(0, 1fr) minmax(0, 1.05fr) !important;
+        grid-template-columns: minmax(0, 1.1fr) minmax(0, .9fr) !important;
+        grid-template-rows: minmax(360px, auto) !important;
+        grid-template-areas: "visual detail" !important;
         min-width: 0 !important;
+        min-height: 360px !important;
     }
 
+    /* Use the hero CTA for navigation; keep the menu in the DOM for the slider script. */
     .sana-home .sana-showroom__controls {
-        min-width: 0 !important;
-        padding: 18px 9px 16px !important;
+        display: none !important;
     }
 
     .sana-home .sana-showroom__all {
@@ -1581,7 +1584,7 @@
 
     .sana-home .sana-showroom__visual {
         min-width: 0 !important;
-        min-height: 400px !important;
+        min-height: 360px !important;
     }
 
     .sana-home .sana-showroom__detail {
