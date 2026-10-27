@@ -1958,5 +1958,57 @@
     }
 
 
+
+    /* Maintenance typography and spacing — 576–767px. */
+    .sana-home .sana-maintenance__copy {
+        min-width: 0 !important;
+        padding: 26px 20px !important;
+    }
+
+    .sana-home .sana-maintenance__copy .sana-kicker {
+        margin-bottom: 8px !important;
+        font-size: 10px !important;
+        line-height: 1.45 !important;
+        letter-spacing: .1em !important;
+    }
+
+    .sana-home .sana-maintenance__copy h2 {
+        max-width: 100% !important;
+        margin: 0 !important;
+        font-size: 28px !important;
+        line-height: 1.2 !important;
+        letter-spacing: -.025em !important;
+        overflow-wrap: normal !important;
+    }
+
+    .sana-home .sana-maintenance__copy p {
+        max-width: 100% !important;
+        margin: 11px 0 0 !important;
+        font-size: 12px !important;
+        line-height: 1.8 !important;
+        overflow-wrap: normal !important;
+    }
+
+    .sana-home .sana-maintenance__copy .sana-actions {
+        margin-top: 15px !important;
+        gap: 8px !important;
+    }
+
+    .sana-home .sana-maintenance__copy .sana-btn {
+        min-height: 40px !important;
+        padding: 9px 11px !important;
+        gap: 6px !important;
+        font-size: 11px !important;
+        line-height: 1.5 !important;
+        white-space: normal !important;
+    }
+
+    .sana-home .sana-maintenance__visual::after {
+        font-size: 44px !important;
+        line-height: .9 !important;
+        letter-spacing: -.04em !important;
+    }
+
+
 }
 
