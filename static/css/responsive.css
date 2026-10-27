@@ -2162,3 +2162,194 @@
 
 }
 
+
+/* Mobile hero and four-card tuning — below 576px. */
+@media (max-width: 575.98px) {
+    .header_section {
+        padding: 3px 0 !important;
+    }
+
+    .header_section .container-fluid {
+        padding-inline: 12px !important;
+    }
+
+    .header_section .navbar {
+        min-height: 80px !important;
+        flex-wrap: nowrap !important;
+    }
+
+    .header_section .navbar-brand {
+        width: 112px !important;
+        flex: 0 0 112px !important;
+        margin: 0 !important;
+    }
+
+    .header_section .navbar-brand img {
+        width: 100% !important;
+        max-width: 112px !important;
+        max-height: 64px !important;
+        object-fit: contain !important;
+    }
+
+    .header_section .navbar-toggler {
+        width: 38px !important;
+        height: 38px !important;
+        flex: 0 0 38px !important;
+        padding: 2px !important;
+    }
+
+    .header_section .navbar-toggler span {
+        width: 24px !important;
+        height: 2px !important;
+        margin: 5px auto !important;
+    }
+
+    .sana-home .sana-container {
+        width: calc(100% - 28px) !important;
+        max-width: 100% !important;
+    }
+
+    .sana-home .sana-hero,
+    .sana-home .sana-hero__content {
+        min-height: 590px !important;
+    }
+
+    .sana-home .sana-hero__content {
+        align-items: flex-start !important;
+    }
+
+    .sana-home .sana-hero__copy {
+        width: 100% !important;
+        max-width: 100% !important;
+        padding: 42px 0 104px !important;
+    }
+
+    .sana-home .sana-hero__eyebrow {
+        gap: 7px !important;
+        margin-bottom: 13px !important;
+        font-size: 10px !important;
+        line-height: 1.5 !important;
+        letter-spacing: .12em !important;
+    }
+
+    .sana-home .sana-hero__eyebrow::after {
+        width: 22px !important;
+    }
+
+    .sana-home .sana-hero h1 {
+        max-width: 100% !important;
+        font-size: 40px !important;
+        line-height: 1.12 !important;
+        letter-spacing: -.035em !important;
+        overflow-wrap: normal !important;
+    }
+
+    .sana-home .sana-hero__copy > p {
+        max-width: 100% !important;
+        margin-top: 14px !important;
+        font-size: 13px !important;
+        line-height: 1.8 !important;
+        overflow-wrap: normal !important;
+    }
+
+    .sana-home .sana-hero .sana-actions {
+        display: flex !important;
+        flex-direction: column !important;
+        align-items: flex-start !important;
+        gap: 9px !important;
+        margin-top: 20px !important;
+    }
+
+    .sana-home .sana-hero .sana-btn {
+        width: fit-content !important;
+        max-width: 100% !important;
+        min-height: 42px !important;
+        padding: 9px 15px !important;
+        gap: 7px !important;
+        font-size: 12px !important;
+        line-height: 1.45 !important;
+        white-space: normal !important;
+    }
+
+    .sana-home .sana-hero__scroll {
+        display: none !important;
+    }
+
+    /* Keep all four trust cards in one row, with compact typography. */
+    .sana-home .sana-trust {
+        margin-top: -48px !important;
+    }
+
+    .sana-home .sana-trust__grid {
+        display: grid !important;
+        grid-template-columns: repeat(4, minmax(0, 1fr)) !important;
+        width: 100% !important;
+        gap: 0 !important;
+    }
+
+    .sana-home .sana-trust__item {
+        min-width: 0 !important;
+        min-height: 118px !important;
+        padding: 11px 3px !important;
+        gap: 6px !important;
+        border-inline-start-width: 1px !important;
+        overflow-wrap: normal !important;
+    }
+
+    .sana-home .sana-trust__icon i {
+        width: 32px !important;
+        height: 32px !important;
+        flex: 0 0 32px !important;
+        border-radius: 10px !important;
+        font-size: 15px !important;
+    }
+
+    .sana-home .sana-trust__item strong {
+        font-size: 10px !important;
+        line-height: 1.45 !important;
+        overflow-wrap: normal !important;
+    }
+
+    .sana-home .sana-trust__item span {
+        font-size: 8.5px !important;
+        line-height: 1.55 !important;
+        overflow-wrap: normal !important;
+    }
+
+    /* Keep the four statistics columns as requested. */
+    .sana-home .sana-stats {
+        padding-block: 22px !important;
+    }
+
+    .sana-home .sana-stats__grid {
+        grid-template-columns: repeat(4, minmax(0, 1fr)) !important;
+    }
+
+    .sana-home .sana-stats__grid .sana-stat {
+        min-width: 0 !important;
+        padding: 12px 3px !important;
+    }
+
+    .sana-home .sana-stats__grid .sana-stat > strong {
+        font-size: 20px !important;
+        line-height: 1.15 !important;
+        overflow-wrap: normal !important;
+        word-break: normal !important;
+    }
+
+    .sana-home .sana-stats__grid .sana-stat:nth-child(2) > strong,
+    .sana-home .sana-stats__grid .sana-stat:nth-child(3) > strong {
+        font-size: 13px !important;
+        line-height: 1.45 !important;
+        letter-spacing: -.02em !important;
+        overflow-wrap: normal !important;
+        word-break: normal !important;
+    }
+
+    .sana-home .sana-stats__grid .sana-stat > span {
+        margin-top: 5px !important;
+        font-size: 9px !important;
+        line-height: 1.55 !important;
+        overflow-wrap: normal !important;
+    }
+}
