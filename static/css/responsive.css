@@ -1778,19 +1778,34 @@
     }
 
     .sana-home .sana-projects__grid {
-        grid-template-columns: repeat(3, minmax(0, 1fr)) !important;
-        gap: 12px !important;
+        display: grid !important;
+        grid-template-columns: none !important;
+        grid-template-rows: minmax(0, 1fr) !important;
+        grid-auto-columns: 250px !important;
+        grid-auto-flow: column !important;
+        gap: 14px !important;
         align-items: stretch !important;
+        width: 100% !important;
+        padding: 0 2px 14px !important;
+        overflow-x: auto !important;
+        overflow-y: hidden !important;
+        direction: rtl !important;
+        overscroll-behavior-x: contain !important;
+        scroll-snap-type: x mandatory !important;
+        scroll-padding-inline: 2px !important;
+        -webkit-overflow-scrolling: touch !important;
     }
 
     .sana-home .sana-project-card {
+        width: 250px !important;
         min-width: 0 !important;
         height: 100% !important;
         border-radius: 17px !important;
+        scroll-snap-align: start !important;
     }
 
     .sana-home .sana-project-card__media {
-        height: 190px !important;
+        height: 210px !important;
     }
 
     .sana-home .sana-project-card__body {
