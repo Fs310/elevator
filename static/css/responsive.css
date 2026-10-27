@@ -1512,6 +1512,62 @@
     }
 
 
+    /* Showroom typography and spacing — 576–767px. */
+    .sana-home .sana-showroom {
+        padding-block: 42px !important;
+    }
+
+    .sana-home .sana-showroom .sana-section-heading {
+        display: flex !important;
+        flex-direction: column !important;
+        align-items: stretch !important;
+        justify-content: flex-start !important;
+        gap: 0 !important;
+        margin: 0 2px 18px !important;
+    }
+
+    .sana-home .sana-showroom__intro {
+        width: 100% !important;
+        max-width: 100% !important;
+        min-width: 0 !important;
+        align-items: flex-start !important;
+    }
+
+    .sana-home .sana-showroom__intro .sana-kicker {
+        margin-bottom: 7px !important;
+        font-size: 10px !important;
+        line-height: 1.4 !important;
+        letter-spacing: .12em !important;
+    }
+
+    .sana-home .sana-showroom__intro h2 {
+        max-width: 100% !important;
+        font-size: 30px !important;
+        line-height: 1.25 !important;
+        letter-spacing: -.025em !important;
+        overflow-wrap: normal !important;
+    }
+
+    .sana-home .sana-showroom__intro > p {
+        max-width: 100% !important;
+        margin: 8px 0 0 !important;
+        font-size: 12px !important;
+        line-height: 1.8 !important;
+        overflow-wrap: normal !important;
+    }
+
+    .sana-home .sana-showroom__all {
+        align-self: flex-start !important;
+        width: fit-content !important;
+        max-width: 100% !important;
+        min-width: 0 !important;
+        margin: 11px 0 0 !important;
+        padding: 0 0 4px !important;
+        font-size: 12px !important;
+        line-height: 1.6 !important;
+        white-space: nowrap !important;
+    }
+
     /* Showroom — two-column layout for the 576–767px breakpoint. */
     .sana-home .sana-showroom__frame {
         grid-template-columns: minmax(0, 1.1fr) minmax(0, .9fr) !important;
