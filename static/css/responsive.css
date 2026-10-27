@@ -1523,7 +1523,7 @@
         align-items: stretch !important;
         justify-content: flex-start !important;
         gap: 0 !important;
-        margin: 0 2px 18px !important;
+        mmargin-bottom: 24px !important;
     }
 
     .sana-home .sana-showroom__intro {
@@ -1570,9 +1570,9 @@
 
     /* Showroom — two-column layout for the 576–767px breakpoint. */
     .sana-home .sana-showroom__frame {
+        width: min(600px, calc(100% - 10px));
         grid-template-columns: minmax(0, 1.1fr) minmax(0, .9fr) !important;
-        grid-template-rows: auto minmax(360px, auto) !important;
-        grid-template-areas: "controls controls" "visual detail" !important;
+        grid-template-areas:"visual detail" !important;
         min-width: 0 !important;
         min-height: 360px !important;
     }
@@ -1586,6 +1586,10 @@
         grid-area: visual !important;
         min-width: 0 !important;
         min-height: 360px !important;
+    }
+
+    .sana-showroom__slide img {
+        object-position: 75% center!important;
     }
 
     .sana-home .sana-showroom__detail {
