@@ -1511,5 +1511,80 @@
         overflow-wrap: normal !important;
     }
 
+
+    /* Showroom — two-column layout for the 576–767px breakpoint. */
+    .sana-home .sana-showroom__frame {
+        grid-template-columns: minmax(0, 1.1fr) minmax(0, .9fr) !important;
+        grid-template-rows: auto minmax(360px, auto) !important;
+        grid-template-areas: "controls controls" "visual detail" !important;
+        min-width: 0 !important;
+        min-height: 360px !important;
+    }
+
+    /* Keep the section title across the top; remove only the category menu. */
+    .sana-home .sana-showroom__controls {
+        grid-area: controls !important;
+        min-width: 0 !important;
+        padding: 12px 16px !important;
+    }
+
+    .sana-home .sana-showroom__titer {
+        margin: 0 !important;
+        font-size: 18px !important;
+        line-height: 1.5 !important;
+    }
+
+    .sana-home .sana-showroom__menu {
+        display: none !important;
+    }
+
+    .sana-home .sana-showroom__visual {
+        grid-area: visual !important;
+        min-width: 0 !important;
+        min-height: 360px !important;
+    }
+
+    .sana-home .sana-showroom__detail {
+        grid-area: detail !important;
+        min-width: 0 !important;
+        padding: 20px 14px 18px !important;
+    }
+
+    .sana-home .sana-showroom__panel-kicker {
+        font-size: 10px !important;
+        line-height: 1.5 !important;
+    }
+
+    .sana-home .sana-showroom__panel h3 {
+        margin-top: 7px !important;
+        font-size: 20px !important;
+        line-height: 1.3 !important;
+        overflow-wrap: normal !important;
+    }
+
+    .sana-home .sana-showroom__panel > p {
+        margin-top: 8px !important;
+        font-size: 12px !important;
+        line-height: 1.75 !important;
+        overflow-wrap: break-word !important;
+    }
+
+    .sana-home .sana-showroom__features {
+        margin-top: 10px !important;
+    }
+
+    .sana-home .sana-showroom__feature {
+        min-height: 34px !important;
+        padding-block: 6px !important;
+        gap: 6px !important;
+        font-size: 11px !important;
+        line-height: 1.6 !important;
+    }
+
+    .sana-home .sana-showroom__feature i {
+        flex: 0 0 13px !important;
+        font-size: 11px !important;
+    }
+
 }
 
