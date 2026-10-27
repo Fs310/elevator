@@ -211,3 +211,86 @@
 
 }
 
+
+/* Mobile menu compact tuning — below 576px. */
+@media (max-width: 575.98px) {
+    .header_section .navbar .nav-coll {
+        right: -8px !important;
+        width: 220px !important;
+        max-width: calc(100vw - 16px) !important;
+        max-height: calc(100vh - 82px) !important;
+        padding: 8px !important;
+        overflow-x: hidden !important;
+        overflow-y: auto !important;
+    }
+
+    .header_section .navbar .nav-coll .navbar-nav {
+        gap: 0 !important;
+    }
+
+    .header_section .navbar .nav-coll .nav-link {
+        min-height: 35px !important;
+        padding: 5px 9px !important;
+        font-size: 12px !important;
+        line-height: 1.4 !important;
+        border-radius: 7px !important;
+    }
+
+    .header_section .navbar .nav-coll .navbar-nav .nav-item:last-child {
+        margin-top: 3px !important;
+        padding-top: 3px !important;
+    }
+
+    .header_section .navbar .nav-coll .dropdown-menu {
+        width: 100% !important;
+        margin: 2px 0 4px !important;
+        padding: 5px !important;
+        border-radius: 8px !important;
+    }
+
+    .header_section .navbar .nav-coll .dropdown-menu .dropdown-item,
+    .header_section .navbar .nav-coll .admin-menu-toggle {
+        min-height: 31px !important;
+        padding: 5px 8px !important;
+        font-size: 11px !important;
+        line-height: 1.4 !important;
+        white-space: normal !important;
+    }
+
+    /* On narrow phones, expand the admin submenu inside the nav panel instead of overlaying links. */
+    .header_section .navbar .nav-coll .admin-submenu {
+        position: static !important;
+        inset: auto !important;
+        width: 100% !important;
+        min-width: 0 !important;
+        max-width: 100% !important;
+        max-height: none !important;
+        margin: 3px 0 4px !important;
+        padding: 4px !important;
+        overflow: visible !important;
+        visibility: visible !important;
+        border-radius: 7px !important;
+        box-shadow: none !important;
+        background: rgba(8, 12, 17, .38) !important;
+    }
+
+    .header_section .navbar .nav-coll .admin-submenu .dropdown-item {
+        min-height: 30px !important;
+        padding: 4px 8px !important;
+        font-size: 10.5px !important;
+        line-height: 1.4 !important;
+        white-space: normal !important;
+    }
+
+    .header_section .navbar .nav-coll .mobile-nav-footer {
+        margin-top: 5px !important;
+    }
+
+    .header_section .navbar .nav-coll .mobile-nav-footer a {
+        height: 36px !important;
+        min-height: 36px !important;
+        padding-inline: 9px !important;
+        font-size: 11.5px !important;
+        line-height: 1.4 !important;
+    }
+}
