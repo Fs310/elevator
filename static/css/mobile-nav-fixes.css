@@ -215,7 +215,6 @@
 /* Mobile menu compact tuning — below 576px. */
 @media (max-width: 575.98px) {
     .header_section .navbar .nav-coll {
-        right: -8px !important;
         width: 220px !important;
         max-width: calc(100vw - 16px) !important;
         max-height: calc(100vh - 82px) !important;
