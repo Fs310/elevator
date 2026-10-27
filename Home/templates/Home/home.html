@@ -10,9 +10,11 @@
 
         <section class="sana-hero" aria-labelledby="hero-title">
             <div class="sana-hero__media" aria-hidden="true">
-                <img src="{% static 'img/Golden Skyline Elevator Terrace.png' %}" class="sana-hero__media-img1" alt="" fetchpriority="high"
+                <img src="{% static 'img/Golden Skyline Elevator Terrace.png' %}" class="sana-hero__media-img1" alt=""
+                     fetchpriority="high"
                      decoding="async">
-                <img src="{% static 'img/Golden Skyline Elevator Terrace -1.png' %}" class="sana-hero__media-img2" alt="" fetchpriority="high"
+                <img src="{% static 'img/Golden Skyline Elevator Terrace -1.png' %}" class="sana-hero__media-img2"
+                     alt="" fetchpriority="high"
                      decoding="async">
             </div>
 
@@ -115,52 +117,24 @@
 
         <section id="showroom-section" class="sana-section sana-showroom" aria-labelledby="showroom-title">
             <div class="sana-container">
-                <div class="sana-showroom__intro">
-                    <span class="sana-kicker">ELEVATOR SHOWROOM</span>
-                    <h2 id="showroom-title">نمایشگاه انواع آسانسور</h2>
-                    <p>آشنایی با راهکارهای آسانسور بر اساس نوع کاربری؛ جزئیات سیستم و مشخصات فنی در صفحه کامل
-                        آسانسورها
-                        ارائه می‌شود.</p>
+                <div class="sana-section-heading">
+                    <div class="sana-showroom__intro">
+                        <span class="sana-kicker">ELEVATOR SHOWROOM</span>
+                        <h2 id="showroom-title">نمایشگاه انواع آسانسور</h2>
+                        <p>آشنایی با راهکارهای آسانسور بر اساس نوع کاربری؛ جزئیات سیستم و مشخصات فنی در صفحه کامل
+                            آسانسورها
+                            ارائه می‌شود.</p>
+                    </div>
+                    <a class="sana-showroom__all" href="{% url 'elevator_packages:list' %}">
+                        مشاهده انواع آسانسور
+                    </a>
                 </div>
                 <div class="sana-showroom__frame">
-                    {#                <aside class="sana-showroom__nav">#}
-                    {#                    <div class="sana-showroom__intro">#}
-                    {#                        <span class="sana-kicker">ELEVATOR SHOWROOM</span>#}
-                    {#                        <h2 id="showroom-title">نمایشگاه انواع آسانسور</h2>#}
-                    {#                        <p>آشنایی با راهکارهای آسانسور بر اساس نوع کاربری؛ جزئیات سیستم و مشخصات فنی در صفحه کامل آسانسورها#}
-                    {#                            ارائه می‌شود.</p>#}
-                    {#                    </div>#}
-                    {##}
-                    {#                    <div class="sana-showroom__controls">#}
-                    {#                        <a class="sana-showroom__all" href="{% url 'elevator_packages:list' %}">#}
-                    {#                            مشاهده همه انواع آسانسور#}
-                    {#                            <i class="bi bi-arrow-left" aria-hidden="true"></i>#}
-                    {#                        </a>#}
-                    {##}
-                    {#                        {% if showroom_items %}#}
-                    {#                            <div class="sana-showroom__menu" role="tablist" aria-label="انتخاب کاربری آسانسور">#}
-                    {#                                {% for item in showroom_items %}#}
-                    {#                                    <button#}
-                    {#                                            type="button"#}
-                    {#                                            class="sana-showroom__menu-item{% if forloop.first %} is-active{% endif %}"#}
-                    {#                                            data-showroom-index="{{ forloop.counter0 }}"#}
-                    {#                                            role="tab"#}
-                    {#                                            aria-selected="{% if forloop.first %}true{% else %}false{% endif %}">#}
-                    {#                                        <i class="bi {{ item.icon|default:'bi-arrow-up-square' }}" aria-hidden="true"></i>#}
-                    {#                                        <span>{{ item.title }}</span>#}
-                    {#                                    </button>#}
-                    {#                                {% endfor %}#}
-                    {#                            </div>#}
-                    {#                        {% endif %}#}
-                    {#                    </div>#}
-                    {#                </aside>#}
 
                     <div class="sana-showroom__controls">
-                        <a class="sana-showroom__all" href="{% url 'elevator_packages:list' %}">
-                            مشاهده همه انواع آسانسور
-                            <i class="bi bi-arrow-left" aria-hidden="true"></i>
-                        </a>
-
+                        <h3 class="sana-showroom__titer">
+                            انواع کاربری آسانسور
+                        </h3>
                         {% if showroom_items %}
                             <div class="sana-showroom__menu" role="tablist" aria-label="انتخاب کاربری آسانسور">
                                 {% for item in showroom_items %}
@@ -226,7 +200,6 @@
                                 <article class="sana-showroom__panel{% if forloop.first %} is-active{% endif %}"
                                          data-showroom-panel="{{ forloop.counter0 }}"
                                          aria-hidden="{% if forloop.first %}false{% else %}true{% endif %}">
-                                    <span class="sana-showroom__panel-kicker">کاربری آسانسور</span>
                                     <h3>{{ item.title }}</h3>
                                     <p>{{ item.short_description|default:item.description }}</p>
 
