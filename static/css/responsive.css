@@ -1520,7 +1520,6 @@
     .sana-home .sana-showroom .sana-section-heading {
         display: flex !important;
         flex-direction: column !important;
-        align-items: stretch !important;
         justify-content: flex-start !important;
         gap: 0 !important;
         mmargin-bottom: 24px !important;
@@ -1551,13 +1550,12 @@
     .sana-home .sana-showroom__intro > p {
         max-width: 100% !important;
         margin: 8px 0 0 !important;
-        font-size: 12px !important;
+        font-size: 10.5px !important;
         line-height: 1.8 !important;
         overflow-wrap: normal !important;
     }
 
     .sana-home .sana-showroom__all {
-        align-self: flex-start !important;
         width: fit-content !important;
         max-width: 100% !important;
         min-width: 0 !important;
@@ -1642,6 +1640,7 @@
 
     .sana-home .sana-parts__layout {
         grid-template-columns: minmax(0, 1fr) !important;
+        margin: auto 10px;
         gap: 22px !important;
         align-items: start !important;
     }
@@ -1733,10 +1732,9 @@
     .sana-home .sana-projects .sana-section-heading {
         display: flex !important;
         flex-direction: column !important;
-        align-items: stretch !important;
         justify-content: flex-start !important;
         gap: 0 !important;
-        margin: 0 2px 22px !important;
+        margin-bottom: 22px !important;
     }
 
     .sana-home .sana-projects .sana-section-heading__copy {
@@ -1768,10 +1766,8 @@
     }
 
     .sana-home .sana-projects .sana-section-heading__link {
-        align-self: flex-start !important;
         width: fit-content !important;
         max-width: 100% !important;
-        margin-top: 11px !important;
         font-size: 12px !important;
         line-height: 1.6 !important;
         white-space: normal !important;
@@ -1854,10 +1850,9 @@
     .sana-home .sana-magazine .sana-section-heading {
         display: flex !important;
         flex-direction: column !important;
-        align-items: stretch !important;
         justify-content: flex-start !important;
         gap: 0 !important;
-        margin: 0 2px 22px !important;
+        margin-bottom:22px !important;
     }
 
     .sana-home .sana-magazine .sana-section-heading__copy {
@@ -1889,10 +1884,8 @@
     }
 
     .sana-home .sana-magazine .sana-section-heading__link {
-        align-self: flex-start !important;
         width: fit-content !important;
         max-width: 100% !important;
-        margin-top: 11px !important;
         font-size: 12px !important;
         line-height: 1.6 !important;
         white-space: normal !important;
@@ -1959,13 +1952,13 @@
 
     /* Maintenance typography and spacing — 576–767px. */
     .sana-maintenance__inner {
-        width: min(600px, calc(100% - 28px))!important;
+        width: min(600px, calc(100% - 28px)) !important;
 
     }
 
     .sana-home .sana-maintenance__copy {
         min-width: 0 !important;
-        padding: 36px 16px 26px!important;
+        padding: 36px 16px 26px !important;
         justify-content: flex-start;
     }
 
@@ -2012,7 +2005,6 @@
         line-height: .9 !important;
         letter-spacing: -.04em !important;
     }
-
 
 
     /* Stats typography and spacing — 576–767px. */
@@ -2062,7 +2054,7 @@
     .footer_section .footer-grid {
         grid-template-columns: repeat(4, minmax(0, 1fr)) !important;
         gap: 10px !important;
-        padding: 26px 0 20px !important;
+        padding: 26px 7px 20px !important;
         align-items: start !important;
     }
 
