@@ -1716,5 +1716,9 @@
         line-height: 1.6 !important;
     }
 
+    .sana-home .sana-parts .sana-part-card > span {
+        display: none !important;
+    }
+
 }
 
