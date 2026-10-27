@@ -1634,5 +1634,87 @@
         font-size: 11px !important;
     }
 
+
+    /* Parts shop layout — 576–767px. */
+    .sana-home .sana-parts {
+        padding-block: 44px !important;
+    }
+
+    .sana-home .sana-parts__layout {
+        grid-template-columns: minmax(0, 1fr) !important;
+        gap: 22px !important;
+        align-items: start !important;
+    }
+
+    .sana-home .sana-parts__copy {
+        width: 100% !important;
+        max-width: 100% !important;
+        min-width: 0 !important;
+    }
+
+    .sana-home .sana-parts__copy .sana-kicker {
+        margin-bottom: 8px !important;
+        font-size: 10px !important;
+        line-height: 1.4 !important;
+        letter-spacing: .12em !important;
+    }
+
+    .sana-home .sana-parts__copy h2 {
+        max-width: 100% !important;
+        font-size: 30px !important;
+        line-height: 1.25 !important;
+        letter-spacing: -.025em !important;
+        overflow-wrap: normal !important;
+    }
+
+    .sana-home .sana-parts__copy p {
+        max-width: 100% !important;
+        margin: 8px 0 0 !important;
+        font-size: 12.5px !important;
+        line-height: 1.8 !important;
+    }
+
+    .sana-home .sana-parts__copy .sana-btn {
+        min-height: 42px !important;
+        margin-top: 15px !important;
+        padding-inline: 16px !important;
+        gap: 8px !important;
+        font-size: 12px !important;
+        line-height: 1.5 !important;
+    }
+
+    .sana-home .sana-parts__grid {
+        grid-template-columns: repeat(3, minmax(0, 1fr)) !important;
+        gap: 12px !important;
+        align-items: stretch !important;
+    }
+
+    .sana-home .sana-parts .sana-part-card {
+        min-width: 0 !important;
+        min-height: 190px !important;
+        height: 100% !important;
+        padding: 10px !important;
+        border-radius: 16px !important;
+        box-sizing: border-box !important;
+    }
+
+    .sana-home .sana-parts .sana-part-card__media {
+        height: 104px !important;
+        border-radius: 12px !important;
+    }
+
+    .sana-home .sana-parts .sana-part-card h3 {
+        margin: 9px 2px 0 !important;
+        font-size: 13px !important;
+        line-height: 1.45 !important;
+        overflow-wrap: normal !important;
+    }
+
+    .sana-home .sana-parts .sana-part-card span {
+        margin: 4px 2px 0 !important;
+        font-size: 10.5px !important;
+        line-height: 1.6 !important;
+    }
+
 }
 
