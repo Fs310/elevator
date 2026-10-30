@@ -2640,39 +2640,119 @@
 
 }
 
-/* Elevator parts categories — single horizontal track with three visible cards. */
-.sana-home .sana-parts__grid {
-    display: grid !important;
-    grid-template-columns: none !important;
-    grid-auto-flow: column !important;
-    grid-auto-columns: calc((100% - 24px) / 3) !important;
-    gap: 12px !important;
-    width: 100% !important;
-    min-width: 0 !important;
-    padding: 0 0 12px !important;
-    box-sizing: border-box !important;
-    overflow-x: auto !important;
-    overflow-y: hidden !important;
-    direction: rtl !important;
-    overscroll-behavior-x: contain !important;
-    scroll-snap-type: x mandatory !important;
-    scroll-padding-inline: 0 !important;
-    -webkit-overflow-scrolling: touch !important;
+/* Parts shop tablet/mobile layout: copy first, one horizontal card row second. */
+@media (max-width: 991.98px) {
+    .sana-home .sana-parts__layout {
+        display: grid !important;
+        grid-template-columns: minmax(0, 1fr) !important;
+        align-items: start !important;
+        gap: 20px !important;
+        min-width: 0 !important;
+    }
+
+    .sana-home .sana-parts__copy {
+        order: 0 !important;
+        width: 100% !important;
+        max-width: 100% !important;
+        min-width: 0 !important;
+    }
+
+    .sana-home .sana-parts__grid {
+        order: 1 !important;
+        display: grid !important;
+        grid-template-columns: none !important;
+        grid-auto-flow: column !important;
+        grid-auto-columns: calc((100% - 24px) / 3) !important;
+        gap: 12px !important;
+        align-items: stretch !important;
+        width: 100% !important;
+        min-width: 0 !important;
+        padding: 0 0 12px !important;
+        box-sizing: border-box !important;
+        overflow-x: auto !important;
+        overflow-y: hidden !important;
+        direction: rtl !important;
+        overscroll-behavior-x: contain !important;
+        scroll-snap-type: x mandatory !important;
+        scroll-padding-inline: 0 !important;
+        -webkit-overflow-scrolling: touch !important;
+    }
+
+    .sana-home .sana-parts__grid > .sana-part-card {
+        width: auto !important;
+        min-width: 0 !important;
+        max-width: none !important;
+        min-height: clamp(152px, 21vw, 190px) !important;
+        height: auto !important;
+        padding: 9px 8px 10px !important;
+        box-sizing: border-box !important;
+        scroll-snap-align: start !important;
+    }
+
+    .sana-home .sana-parts .sana-part-card__media {
+        height: clamp(62px, 10vw, 96px) !important;
+        border-radius: 11px !important;
+    }
+
+    .sana-home .sana-parts .sana-part-card h3 {
+        margin: 7px 2px 0 !important;
+        font-size: clamp(11px, 1.65vw, 13px) !important;
+        line-height: 1.4 !important;
+        overflow-wrap: normal !important;
+        word-break: normal !important;
+    }
+
+    .sana-home .sana-parts .sana-part-card > span {
+        display: block !important;
+        margin: 4px 2px 0 !important;
+        font-size: clamp(9px, 1.25vw, 10.5px) !important;
+        line-height: 1.5 !important;
+    }
+
+    .sana-home .sana-parts__grid::-webkit-scrollbar {
+        height: 5px;
+    }
+
+    .sana-home .sana-parts__grid::-webkit-scrollbar-thumb {
+        background: rgba(14, 46, 101, .22);
+        border-radius: 999px;
+    }
 }
 
-.sana-home .sana-parts__grid > .sana-part-card {
-    width: auto !important;
-    min-width: 0 !important;
-    max-width: none !important;
-    box-sizing: border-box !important;
-    scroll-snap-align: start !important;
-}
+/* Compact parts-section copy on narrow phones. */
+@media (max-width: 575.98px) {
+    .sana-home .sana-parts {
+        padding-block: 38px !important;
+    }
 
-.sana-home .sana-parts__grid::-webkit-scrollbar {
-    height: 5px;
-}
+    .sana-home .sana-parts__layout {
+        margin-inline: 0 !important;
+        gap: 17px !important;
+    }
 
-.sana-home .sana-parts__grid::-webkit-scrollbar-thumb {
-    background: rgba(14, 46, 101, .22);
-    border-radius: 999px;
+    .sana-home .sana-parts__copy .sana-kicker {
+        font-size: 9.5px !important;
+        line-height: 1.4 !important;
+        margin-bottom: 7px !important;
+    }
+
+    .sana-home .sana-parts__copy h2 {
+        font-size: 24px !important;
+        line-height: 1.3 !important;
+        letter-spacing: -.025em !important;
+    }
+
+    .sana-home .sana-parts__copy p {
+        margin-top: 8px !important;
+        font-size: 12px !important;
+        line-height: 1.8 !important;
+    }
+
+    .sana-home .sana-parts__copy .sana-btn {
+        min-height: 37px !important;
+        margin-top: 12px !important;
+        padding: 8px 13px !important;
+        font-size: 11px !important;
+        line-height: 1.45 !important;
+    }
 }
