@@ -2639,3 +2639,40 @@
     }
 
 }
+
+/* Elevator parts categories — single horizontal track with three visible cards. */
+.sana-home .sana-parts__grid {
+    display: grid !important;
+    grid-template-columns: none !important;
+    grid-auto-flow: column !important;
+    grid-auto-columns: calc((100% - 24px) / 3) !important;
+    gap: 12px !important;
+    width: 100% !important;
+    min-width: 0 !important;
+    padding: 0 0 12px !important;
+    box-sizing: border-box !important;
+    overflow-x: auto !important;
+    overflow-y: hidden !important;
+    direction: rtl !important;
+    overscroll-behavior-x: contain !important;
+    scroll-snap-type: x mandatory !important;
+    scroll-padding-inline: 0 !important;
+    -webkit-overflow-scrolling: touch !important;
+}
+
+.sana-home .sana-parts__grid > .sana-part-card {
+    width: auto !important;
+    min-width: 0 !important;
+    max-width: none !important;
+    box-sizing: border-box !important;
+    scroll-snap-align: start !important;
+}
+
+.sana-home .sana-parts__grid::-webkit-scrollbar {
+    height: 5px;
+}
+
+.sana-home .sana-parts__grid::-webkit-scrollbar-thumb {
+    background: rgba(14, 46, 101, .22);
+    border-radius: 999px;
+}
