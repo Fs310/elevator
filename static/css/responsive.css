@@ -2526,11 +2526,11 @@
     }
 
     .sana-home .sana-showroom__all {
-        align-self: flex-end !important;
+        align-self: flex-start !important;
         width: fit-content !important;
         max-width: 100% !important;
         min-width: 0 !important;
-        margin: 9px 0 0 auto !important;
+        margin: 9px auto 0 0 !important;
         padding: 0 0 4px !important;
         font-size: 11px !important;
         line-height: 1.55 !important;
