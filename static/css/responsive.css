@@ -3111,7 +3111,7 @@
     .footer_section .footer-brand__copy {
         width: 100% !important;
         max-width: 100% !important;
-        font-size: 8.2px !important;
+        font-size: 7px !important;
         line-height: 1.65 !important;
         overflow-wrap: break-word !important;
         word-break: normal !important;
@@ -3134,7 +3134,7 @@
     .footer_section .footer-grid nav a,
     .footer_section .footer_contact-list a,
     .footer_section .footer_contact-list span {
-        font-size: 8.5px !important;
+        font-size: 7px !important;
         line-height: 1.65 !important;
         overflow-wrap: break-word !important;
         word-break: normal !important;
@@ -3154,10 +3154,11 @@
 
     .footer_section .footer_contact-list .icon {
         display: flex !important;
-        align-items: flex-start !important;
+        align-items: baseline !important;
         gap: 3px !important;
         min-width: 0 !important;
         margin: 0 !important;
+
     }
 
     .footer_section .footer_contact-list i {
@@ -3170,7 +3171,7 @@
     .footer_section .footer_contact-list .icon a,
     .footer_section .footer_contact-list .icon span {
         min-width: 0 !important;
-        font-size: 8.2px !important;
+        font-size: 7px !important;
         line-height: 1.6 !important;
         overflow-wrap: anywhere !important;
     }
