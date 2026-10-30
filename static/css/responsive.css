@@ -2409,6 +2409,7 @@
         font-size: 26px !important;
         line-height: 1.3 !important;
         letter-spacing: -.03em !important;
+        text-wrap: balance !important;
         overflow-wrap: normal !important;
     }
 
