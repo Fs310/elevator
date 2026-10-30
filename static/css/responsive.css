@@ -2164,8 +2164,8 @@
 
 
 /* Mobile hero and four-card tuning — below 576px. */
-@media (max-width: 575.98px)
-    
+@media (max-width: 575.98px) {
+
     /* Shared section heading typography — below 576px. */
     .sana-home .sana-section-heading h2 {
         font-size: 24px !important;
@@ -2175,7 +2175,7 @@
     .sana-home .sana-section-heading p {
         font-size: 12px !important;
         line-height: 1.8 !important;
-    } {
+    }
 
     .header_section {
         padding: 3px 0 !important;
