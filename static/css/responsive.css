@@ -2848,7 +2848,7 @@
     .sana-home .sana-maintenance__inner {
         display: grid !important;
         grid-template-columns: minmax(0, 1fr) !important;
-        grid-template-rows: auto 230px !important;
+        grid-template-rows: 230px auto !important;
         width: 100% !important;
         min-height: 0 !important;
         align-items: stretch !important;
@@ -2856,6 +2856,7 @@
     }
 
     .sana-home .sana-maintenance__copy {
+        grid-row: 2 !important;
         width: 100% !important;
         min-width: 0 !important;
         padding: 25px 18px 22px !important;
@@ -2903,6 +2904,7 @@
     }
 
     .sana-home .sana-maintenance__visual {
+        grid-row: 1 !important;
         width: 100% !important;
         min-width: 0 !important;
         min-height: 230px !important;
