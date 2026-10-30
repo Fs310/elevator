@@ -3060,7 +3060,7 @@
     .footer_section {
         width: 100% !important;
         max-width: 100% !important;
-        padding: 0 7px 8px !important;
+        padding: 0 9px 10px !important;
         box-sizing: border-box !important;
         overflow-x: clip !important;
     }
@@ -3076,8 +3076,8 @@
     .footer_section .footer-grid {
         display: grid !important;
         grid-template-columns: repeat(4, minmax(0, 1fr)) !important;
-        gap: 5px !important;
-        padding: 22px 2px 16px !important;
+        gap: 7px !important;
+        padding: 24px 3px 18px !important;
         align-items: start !important;
         width: 100% !important;
         box-sizing: border-box !important;
@@ -3097,57 +3097,58 @@
         width: 100% !important;
         max-width: 100% !important;
         align-items: flex-start !important;
-        gap: 5px !important;
+        gap: 6px !important;
         min-width: 0 !important;
     }
 
     .footer_section .footer-brand img {
-        width: 62px !important;
+        width: 72px !important;
         max-width: 100% !important;
-        max-height: 34px !important;
+        max-height: 40px !important;
         object-fit: contain !important;
     }
 
     .footer_section .footer-brand__copy {
         width: 100% !important;
         max-width: 100% !important;
-        font-size: 7.5px !important;
-        line-height: 1.55 !important;
-        overflow-wrap: anywhere !important;
+        font-size: 8.2px !important;
+        line-height: 1.65 !important;
+        overflow-wrap: break-word !important;
+        word-break: normal !important;
     }
 
     .footer_section .footer-reg {
         margin-top: 2px !important;
-        font-size: 7px !important;
+        font-size: 7.5px !important;
         line-height: 1.45 !important;
         overflow-wrap: anywhere !important;
     }
 
     .footer_section .footer-grid h4 {
-        margin: 0 0 6px !important;
-        font-size: 9px !important;
-        line-height: 1.4 !important;
+        margin: 0 0 7px !important;
+        font-size: 9.5px !important;
+        line-height: 1.45 !important;
         overflow-wrap: anywhere !important;
     }
 
     .footer_section .footer-grid nav a,
     .footer_section .footer_contact-list a,
     .footer_section .footer_contact-list span {
-        font-size: 7.8px !important;
-        line-height: 1.6 !important;
-        overflow-wrap: anywhere !important;
+        font-size: 8.5px !important;
+        line-height: 1.65 !important;
+        overflow-wrap: break-word !important;
         word-break: normal !important;
     }
 
     .footer_section .footer-grid li {
-        margin-top: 2px !important;
-        margin-bottom: 2px !important;
+        margin-top: 3px !important;
+        margin-bottom: 3px !important;
     }
 
     .footer_section .footer_contact-list {
         display: grid !important;
         grid-template-columns: minmax(0, 1fr) !important;
-        gap: 5px !important;
+        gap: 6px !important;
         min-width: 0 !important;
     }
 
@@ -3160,44 +3161,44 @@
     }
 
     .footer_section .footer_contact-list i {
-        flex: 0 0 9px !important;
-        width: 9px !important;
-        font-size: 8px !important;
+        flex: 0 0 10px !important;
+        width: 10px !important;
+        font-size: 9px !important;
         margin-top: 2px !important;
     }
 
     .footer_section .footer_contact-list .icon a,
     .footer_section .footer_contact-list .icon span {
         min-width: 0 !important;
-        font-size: 7.6px !important;
-        line-height: 1.55 !important;
+        font-size: 8.2px !important;
+        line-height: 1.6 !important;
         overflow-wrap: anywhere !important;
     }
 
     .footer_section .footer-socials {
         display: flex !important;
         flex-wrap: nowrap !important;
-        gap: 3px !important;
-        margin-top: 7px !important;
+        gap: 4px !important;
+        margin-top: 8px !important;
     }
 
     .footer_section .footer-socials a {
-        width: 20px !important;
-        height: 20px !important;
-        flex: 0 0 20px !important;
-        border-radius: 6px !important;
-        font-size: 10px !important;
+        width: 23px !important;
+        height: 23px !important;
+        flex: 0 0 23px !important;
+        border-radius: 7px !important;
+        font-size: 11px !important;
     }
 
     .footer_section .footer-bottom {
-        margin-top: 5px !important;
-        padding: 10px 0 12px !important;
+        margin-top: 6px !important;
+        padding: 11px 0 13px !important;
     }
 
     .footer_section .footer-bottom small {
         display: block !important;
-        font-size: 8px !important;
-        line-height: 1.6 !important;
-        overflow-wrap: anywhere !important;
+        font-size: 8.2px !important;
+        line-height: 1.65 !important;
+        overflow-wrap: break-word !important;
     }
 }
