@@ -2162,12 +2162,17 @@
 
 }
 
-
-/* Mobile hero and four-card tuning — below 576px. */
+/* Mobile — below 576px. */
 @media (max-width: 575.98px) {
 
     /* Shared section heading typography — below 576px. */
+    .sana-section-heading {
+
+        margin: auto 10px 17px!important;
+    }
+
     .sana-home .sana-section-heading h2 {
+
         font-size: 24px !important;
         line-height: 1.3 !important;
     }
@@ -2219,7 +2224,6 @@
     .sana-container {
         width: calc(100% - 25px) !important;
     }
-
 
 
     .sana-home .sana-hero,
@@ -2356,6 +2360,7 @@
     .sana-home .sana-stats__grid .sana-stat {
         min-width: 0 !important;
         padding: 12px 3px !important;
+        border: 1px solid rgba(255, 255, 255, .08)!important;
     }
 
     .sana-home .sana-stats__grid .sana-stat > strong {
@@ -2380,10 +2385,10 @@
         line-height: 1.55 !important;
         overflow-wrap: normal !important;
     }
-    
+
     /* Complete solutions section typography and spacing — below 576px. */
     .sana-home .sana-solutions {
-        padding-block: 44px !important;
+        padding-block: 38px !important;
     }
 
     .sana-home .sana-solutions .sana-section-heading {
@@ -2478,7 +2483,7 @@
         overflow-wrap: normal !important;
     }
 
-    
+
     /* Showroom two-column typography and layout — below 576px. */
     .sana-home .sana-showroom {
         padding-block: 38px !important;
@@ -2547,7 +2552,7 @@
         grid-template-areas: "visual" "detail" !important;
     }
 
-    /* Keep the category controls in the DOM for the carousel script, but hide their column. */
+
     .sana-home .sana-showroom__controls {
         display: none !important;
     }
@@ -2638,8 +2643,11 @@
         font-size: 10px !important;
     }
 
+    .sana-home .sana-projects {
+        padding: 38px 0 !important;
 
-    /* Match the projects kicker to the mobile heading scale. */
+    }
+
     .sana-home .sana-projects .sana-section-heading .sana-kicker {
         gap: 7px !important;
         margin-bottom: 7px !important;
@@ -2651,6 +2659,13 @@
     .sana-home .sana-projects .sana-section-heading .sana-kicker::before {
         width: 20px !important;
         height: 2px !important;
+    }
+
+    .sana-section-heading__link {
+
+        padding: 0 0 4px !important;
+        font-size: 11px !important;
+
     }
 
     /* Project cards — compact mobile typography and horizontal carousel. */
@@ -2695,7 +2710,7 @@
         flex: 1 1 auto !important;
         flex-direction: column !important;
         min-width: 0 !important;
-        min-height: 132px !important;
+        min-height: 112px !important;
         padding: 11px 8px 13px !important;
         box-sizing: border-box !important;
     }
@@ -2739,6 +2754,9 @@
 
 
     /* Magazine kicker matches the mobile projects-section typography. */
+    .sana-home .sana-magazine{
+        padding-block: 38px!important;
+    }
     .sana-home .sana-magazine .sana-section-heading .sana-kicker {
         gap: 7px !important;
         margin-bottom: 7px !important;
@@ -2794,11 +2812,12 @@
         min-width: 0 !important;
         padding: 10px 8px 11px !important;
         box-sizing: border-box !important;
+        gap: 10px;
     }
 
     .sana-home .sana-article-card__body h3 {
         margin: 0 !important;
-        font-size: 13px !important;
+        font-size: 12px !important;
         line-height: 1.5 !important;
         overflow-wrap: anywhere !important;
     }
@@ -2873,10 +2892,11 @@
     .sana-home .sana-maintenance__copy h2 {
         max-width: 100% !important;
         margin: 0 !important;
-        font-size: 25px !important;
+        font-size: 24px !important;
         line-height: 1.25 !important;
         letter-spacing: -.025em !important;
         overflow-wrap: normal !important;
+        text-wrap: balance !important;
     }
 
     .sana-home .sana-maintenance__copy p {
@@ -2893,7 +2913,7 @@
     }
 
     .sana-home .sana-maintenance__copy .sana-btn {
-        min-height: 38px !important;
+        min-height: 37px !important;
         margin-top: 0 !important;
         padding: 8px 12px !important;
         gap: 6px !important;
@@ -2921,10 +2941,6 @@
         line-height: .85 !important;
     }
 
-}
-
-/* Parts shop tablet/mobile layout: copy first, one horizontal card row second. */
-@media (max-width: 991.98px) {
     .sana-home .sana-parts__layout {
         display: grid !important;
         grid-template-columns: minmax(0, 1fr) !important;
@@ -2953,7 +2969,7 @@
         display: grid !important;
         grid-template-columns: none !important;
         grid-auto-flow: column !important;
-        grid-auto-columns: calc((100% - 24px) / 3) !important;
+        grid-auto-columns: calc((100% - 24px) / 2.1) !important;
         gap: 12px !important;
         align-items: stretch !important;
         width: 100% !important;
@@ -2973,15 +2989,15 @@
         width: auto !important;
         min-width: 0 !important;
         max-width: none !important;
-        min-height: clamp(152px, 21vw, 190px) !important;
+        min-height: 120px !important;
         height: auto !important;
-        padding: 9px 8px 10px !important;
+        padding: 7px 6px 8px !important;
         box-sizing: border-box !important;
         scroll-snap-align: start !important;
     }
 
     .sana-home .sana-parts .sana-part-card__media {
-        height: clamp(62px, 10vw, 96px) !important;
+        height: clamp(70px, 18vw, 104px) !important;
         border-radius: 11px !important;
     }
 
@@ -2994,10 +3010,7 @@
     }
 
     .sana-home .sana-parts .sana-part-card > span {
-        display: block !important;
-        margin: 4px 2px 0 !important;
-        font-size: clamp(9px, 1.25vw, 10.5px) !important;
-        line-height: 1.5 !important;
+        display: none !important;
     }
 
     .sana-home .sana-parts__grid::-webkit-scrollbar {
@@ -3008,10 +3021,7 @@
         background: rgba(14, 46, 101, .22);
         border-radius: 999px;
     }
-}
 
-/* Compact parts-section copy on narrow phones. */
-@media (max-width: 575.98px) {
     .sana-home .sana-parts {
         padding-block: 38px !important;
     }
@@ -3046,10 +3056,7 @@
         font-size: 11px !important;
         line-height: 1.45 !important;
     }
-}
 
-/* Compact four-column footer — below 576px. */
-@media (max-width: 575.98px) {
     .footer_section {
         width: 100% !important;
         max-width: 100% !important;
@@ -3169,7 +3176,7 @@
 
     .footer_section .footer-socials {
         display: flex !important;
-        flex-wrap: wrap !important;
+        flex-wrap: nowrap !important;
         gap: 3px !important;
         margin-top: 7px !important;
     }

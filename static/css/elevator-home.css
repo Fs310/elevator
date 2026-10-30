@@ -149,6 +149,7 @@ body {
 
 .sana-section-heading {
     display: flex;
+    flex-direction: column;
     align-items: end;
     justify-content: space-between;
     gap: 4px;
@@ -1244,7 +1245,7 @@ margin: 10px 0 0;
 
 .footer-brand img {
     object-fit: contain;
-    object-position: right center;
+    object-position: center;
     width: 190px;
     max-height: 88px;
 }
