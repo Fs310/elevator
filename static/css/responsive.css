@@ -2737,6 +2737,97 @@
         border-radius: 999px;
     }
 
+
+    /* Magazine kicker matches the mobile projects-section typography. */
+    .sana-home .sana-magazine .sana-section-heading .sana-kicker {
+        gap: 7px !important;
+        margin-bottom: 7px !important;
+        font-size: 9px !important;
+        line-height: 1.4 !important;
+        letter-spacing: .1em !important;
+    }
+
+    .sana-home .sana-magazine .sana-section-heading .sana-kicker::before {
+        width: 20px !important;
+        height: 2px !important;
+    }
+
+    /* Magazine cards — same mobile carousel sizing as projects. */
+    .sana-home .sana-magazine__grid {
+        display: grid !important;
+        grid-template-columns: none !important;
+        grid-template-rows: minmax(0, 1fr) !important;
+        grid-auto-flow: column !important;
+        grid-auto-columns: calc((100% - 24px) / 2.5) !important;
+        gap: 12px !important;
+        align-items: stretch !important;
+        width: 100% !important;
+        min-width: 0 !important;
+        padding: 0 2px 12px !important;
+        overflow-x: auto !important;
+        overflow-y: hidden !important;
+        direction: rtl !important;
+        overscroll-behavior-x: contain !important;
+        scroll-snap-type: x mandatory !important;
+        scroll-padding-inline: 2px !important;
+        -webkit-overflow-scrolling: touch !important;
+    }
+
+    .sana-home .sana-article-card {
+        width: auto !important;
+        min-width: 0 !important;
+        max-width: none !important;
+        height: 100% !important;
+        border-radius: 15px !important;
+        scroll-snap-align: start !important;
+    }
+
+    .sana-home .sana-article-card__media {
+        height: 130px !important;
+        flex: 0 0 auto !important;
+    }
+
+    .sana-home .sana-article-card__body {
+        display: flex !important;
+        flex: 1 1 auto !important;
+        flex-direction: column !important;
+        min-width: 0 !important;
+        padding: 10px 8px 11px !important;
+        box-sizing: border-box !important;
+    }
+
+    .sana-home .sana-article-card__body h3 {
+        margin: 0 !important;
+        font-size: 13px !important;
+        line-height: 1.5 !important;
+        overflow-wrap: anywhere !important;
+    }
+
+    .sana-home .sana-article-card__body > p {
+        display: none !important;
+    }
+
+    .sana-home .sana-article-card__meta {
+        display: flex !important;
+        flex-direction: column !important;
+        align-items: flex-start !important;
+        gap: 5px !important;
+        margin-top: auto !important;
+        padding-top: 10px !important;
+        font-size: 9.5px !important;
+        line-height: 1.6 !important;
+        flex-wrap: nowrap !important;
+    }
+
+    .sana-home .sana-magazine__grid::-webkit-scrollbar {
+        height: 5px;
+    }
+
+    .sana-home .sana-magazine__grid::-webkit-scrollbar-thumb {
+        background: rgba(14, 46, 101, .22);
+        border-radius: 999px;
+    }
+
 }
 
 /* Parts shop tablet/mobile layout: copy first, one horizontal card row second. */
