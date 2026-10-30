@@ -2539,10 +2539,10 @@
     .sana-home .sana-showroom__frame {
         width: 100% !important;
         min-width: 0 !important;
-        min-height: 400px !important;
-        grid-template-columns: minmax(0, .92fr) minmax(0, 1.08fr) !important;
-        grid-template-rows: minmax(400px, auto) !important;
-        grid-template-areas: "visual detail" !important;
+        min-height: 0 !important;
+        grid-template-columns: minmax(0, 1fr) !important;
+        grid-template-rows: 240px auto !important;
+        grid-template-areas: "visual" "detail" !important;
     }
 
     /* Keep the category controls in the DOM for the carousel script, but hide their column. */
@@ -2552,8 +2552,10 @@
 
     .sana-home .sana-showroom__visual {
         grid-area: visual !important;
+        width: 100% !important;
         min-width: 0 !important;
-        min-height: 400px !important;
+        min-height: 240px !important;
+        height: 240px !important;
     }
 
     .sana-home .sana-showroom__slide img {
@@ -2587,7 +2589,9 @@
     .sana-home .sana-showroom__detail {
         grid-area: detail !important;
         min-width: 0 !important;
-        padding: 15px 9px 12px !important;
+        padding: 18px 15px 16px !important;
+        border-inline-start: 0 !important;
+        border-top: 1px solid rgba(255, 255, 255, .09) !important;
     }
 
     .sana-home .sana-showroom__panel-kicker {
