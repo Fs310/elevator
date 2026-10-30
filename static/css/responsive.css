@@ -2638,6 +2638,91 @@
         font-size: 10px !important;
     }
 
+
+    /* Project cards — compact mobile typography and horizontal carousel. */
+    .sana-home .sana-projects__grid {
+        display: grid !important;
+        grid-template-columns: none !important;
+        grid-template-rows: minmax(0, 1fr) !important;
+        grid-auto-flow: column !important;
+        grid-auto-columns: calc((100% - 24px) / 3) !important;
+        gap: 12px !important;
+        align-items: stretch !important;
+        width: 100% !important;
+        min-width: 0 !important;
+        padding: 0 2px 12px !important;
+        overflow-x: auto !important;
+        overflow-y: hidden !important;
+        direction: rtl !important;
+        overscroll-behavior-x: contain !important;
+        scroll-snap-type: x mandatory !important;
+        scroll-padding-inline: 2px !important;
+        -webkit-overflow-scrolling: touch !important;
+    }
+
+    .sana-home .sana-project-card {
+        width: auto !important;
+        min-width: 0 !important;
+        max-width: none !important;
+        height: 100% !important;
+        display: flex !important;
+        flex-direction: column !important;
+        border-radius: 15px !important;
+        scroll-snap-align: start !important;
+    }
+
+    .sana-home .sana-project-card__media {
+        height: clamp(200px, 70vw, 250px) !important;
+        flex: 0 0 auto !important;
+    }
+
+    .sana-home .sana-project-card__body {
+        display: flex !important;
+        flex: 1 1 auto !important;
+        flex-direction: column !important;
+        min-width: 0 !important;
+        min-height: 132px !important;
+        padding: 11px 8px 13px !important;
+        box-sizing: border-box !important;
+    }
+
+    /* Hide only the project title and short description inside each card. */
+    .sana-home .sana-project-card__body > h3,
+    .sana-home .sana-project-card__body > p {
+        display: none !important;
+    }
+
+    .sana-home .sana-project-card__meta {
+        display: flex !important;
+        flex-direction: column !important;
+        align-items: flex-start !important;
+        gap: 4px !important;
+        min-width: 0 !important;
+        font-size: 10px !important;
+        line-height: 1.7 !important;
+        overflow-wrap: anywhere !important;
+    }
+
+    .sana-home .sana-project-card__link {
+        width: fit-content !important;
+        max-width: 100% !important;
+        margin-top: auto !important;
+        padding-top: 11px !important;
+        gap: 5px !important;
+        font-size: 10.5px !important;
+        line-height: 1.6 !important;
+        white-space: normal !important;
+    }
+
+    .sana-home .sana-projects__grid::-webkit-scrollbar {
+        height: 5px;
+    }
+
+    .sana-home .sana-projects__grid::-webkit-scrollbar-thumb {
+        background: rgba(14, 46, 101, .22);
+        border-radius: 999px;
+    }
+
 }
 
 /* Parts shop tablet/mobile layout: copy first, one horizontal card row second. */
