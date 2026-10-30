@@ -2639,6 +2639,20 @@
     }
 
 
+    /* Match the projects kicker to the mobile heading scale. */
+    .sana-home .sana-projects .sana-section-heading .sana-kicker {
+        gap: 7px !important;
+        margin-bottom: 7px !important;
+        font-size: 9px !important;
+        line-height: 1.4 !important;
+        letter-spacing: .1em !important;
+    }
+
+    .sana-home .sana-projects .sana-section-heading .sana-kicker::before {
+        width: 20px !important;
+        height: 2px !important;
+    }
+
     /* Project cards — compact mobile typography and horizontal carousel. */
     .sana-home .sana-projects__grid {
         display: grid !important;
