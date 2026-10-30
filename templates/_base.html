@@ -47,9 +47,11 @@
                 <div class="collapse navbar-collapse nav-coll justify-content-center" id="navbarSupportedContent">
                     <ul class="navbar-nav">
                         <li class="nav-item"><a class="nav-link" href="{% url 'home:homes' %}">خانه</a></li>
-                        <li class="nav-item"><a class="nav-link" href="{% url 'elevator_packages:list' %}">آسانسورها</a></li>
+                        <li class="nav-item"><a class="nav-link" href="{% url 'elevator_packages:list' %}">آسانسورها</a>
+                        </li>
                         <li class="nav-item"><a class="nav-link" href="{% url 'products:list' %}">فروش قطعات</a></li>
-                        <li class="nav-item"><a class="nav-link" href="{% url 'projects:list' %}">پروژه‌های اجراشده</a></li>
+                        <li class="nav-item"><a class="nav-link" href="{% url 'projects:list' %}">پروژه‌های اجراشده</a>
+                        </li>
                         <li class="nav-item"><a class="nav-link" href="{% url 'home:new' %}">مجله تخصصی</a></li>
                         <li class="nav-item"><a class="nav-link" href="{% url 'home:about' %}">درباره ما</a></li>
                         <li class="nav-item"><a class="nav-link" href="{% url 'home:contact' %}">تماس با ما</a></li>
@@ -59,20 +61,31 @@
                                 <a class="nav-link dropdown-toggle" href="#" role="button" data-bs-toggle="dropdown"
                                    aria-expanded="false" aria-label="منوی ادمین">کاربر (ادمین)</a>
                                 <ul class="dropdown-menu">
-                                    <li class="admin-menu-item" >
+                                    <li class="admin-menu-item">
                                         <a type="button" class="dropdown-item admin-menu-toggle"
-                                                aria-expanded="false" href="#">
+                                           aria-expanded="false" href="#">
                                             مدیریت سایت
                                             <i class="bi bi-chevron-left" aria-hidden="true"></i>
                                         </a>
                                         <ul class="admin-submenu">
-                                            <li><a class="dropdown-item" href="{% url 'admin:projects_project_changelist' %}">پروژه‌ها</a></li>
-                                            <li><a class="dropdown-item" href="{% url 'admin:elevator_packages_elevatorpackage_changelist' %}">انواع آسانسور</a></li>
-                                            <li><a class="dropdown-item" href="{% url 'admin:maintenance_visitrequest_changelist' %}">درخواست‌ها</a></li>
-                                            <li><a class="dropdown-item" href="{% url 'admin:maintenance_maintenancecontract_changelist' %}">قراردادهای نگهداری</a></li>
-                                            <li><a class="dropdown-item" href="{% url 'admin:products_product_changelist' %}">قطعات</a></li>
-                                            <li><a class="dropdown-item" href="{% url 'admin:products_order_changelist' %}">سفارش‌ها</a></li>
-                                            <li><a class="dropdown-item" href="{% url 'admin:billing_invoice_changelist' %}">فاکتورها</a></li>
+                                            <li><a class="dropdown-item"
+                                                   href="{% url 'admin:projects_project_changelist' %}">پروژه‌ها</a>
+                                            </li>
+                                            <li><a class="dropdown-item"
+                                                   href="{% url 'admin:elevator_packages_elevatorpackage_changelist' %}">انواع
+                                                آسانسور</a></li>
+                                            <li><a class="dropdown-item"
+                                                   href="{% url 'admin:maintenance_visitrequest_changelist' %}">درخواست‌ها</a>
+                                            </li>
+                                            <li><a class="dropdown-item"
+                                                   href="{% url 'admin:maintenance_maintenancecontract_changelist' %}">قراردادهای
+                                                نگهداری</a></li>
+                                            <li><a class="dropdown-item"
+                                                   href="{% url 'admin:products_product_changelist' %}">قطعات</a></li>
+                                            <li><a class="dropdown-item"
+                                                   href="{% url 'admin:products_order_changelist' %}">سفارش‌ها</a></li>
+                                            <li><a class="dropdown-item"
+                                                   href="{% url 'admin:billing_invoice_changelist' %}">فاکتورها</a></li>
                                         </ul>
                                     </li>
                                     <li><a class="dropdown-item" href="{% url 'admin:index' %}">پنل مدیریت</a></li>
@@ -84,14 +97,16 @@
                                 <a class="nav-link dropdown-toggle" href="#" role="button" data-bs-toggle="dropdown"
                                    aria-expanded="false" aria-label="منوی کاربری">حساب کاربری</a>
                                 <ul class="dropdown-menu">
-                                    <li><a class="dropdown-item" href="{% url 'accounts:profile' %}">اطلاعات شخصی</a></li>
+                                    <li><a class="dropdown-item" href="{% url 'accounts:profile' %}">اطلاعات شخصی</a>
+                                    </li>
                                     <li><a class="dropdown-item" href="{% url 'products:cart' %}">سبد خرید</a></li>
                                     <li><a class="dropdown-item" href="{% url 'accounts:logout_user' %}">خروج</a></li>
                                 </ul>
                             </li>
                         {% else %}
                             <li class="nav-item">
-                                <a class="nav-link" href="{% url 'accounts:login' %}" aria-label="ورود یا ایجاد حساب کاربری">
+                                <a class="nav-link" href="{% url 'accounts:login' %}"
+                                   aria-label="ورود یا ایجاد حساب کاربری">
                                     ورود / ایجاد حساب
                                 </a>
                             </li>
@@ -123,15 +138,9 @@
             <section>
                 <a class="footer-brand" href="{% url 'home:homes' %}" aria-label="سانا صنعت">
                     <img src="{% static 'img/sana-sanat-logo.svg' %}" alt="سانا صنعت">
-                    <span class="footer-brand__copy">طراحی، نصب، نوسازی و سرویس آسانسور؛ همراه با تأمین قطعات تخصصی و راهکارهای نگهداری.</span>
+                    <span class="footer-brand__copy">طراحی، نصب، نوسازی و سرویس آسانسور؛ همراه با تأمین قطعات تخصصی </span>
                     <span class="footer-reg">شماره ثبت: ۴۶۴۹۸</span>
                 </a>
-                <div class="footer-socials" aria-label="شبکه‌های اجتماعی">
-                    <a href="#" aria-label="اینستاگرام سانا صنعت"><i class="bi bi-instagram"></i></a>
-                    <a href="#" aria-label="لینکدین سانا صنعت"><i class="bi bi-linkedin"></i></a>
-                    <a href="#" aria-label="تلگرام سانا صنعت"><i class="bi bi-telegram"></i></a>
-                    <a href="#" aria-label="واتساپ سانا صنعت"><i class="bi bi-whatsapp"></i></a>
-                </div>
             </section>
 
             <nav aria-label="خدمات">
@@ -165,7 +174,12 @@
                 </address>
             </section>
         </div>
-
+        <div class="footer-socials" aria-label="شبکه‌های اجتماعی">
+            <a href="#" aria-label="اینستاگرام سانا صنعت"><i class="bi bi-instagram"></i></a>
+            <a href="#" aria-label="لینکدین سانا صنعت"><i class="bi bi-linkedin"></i></a>
+            <a href="#" aria-label="تلگرام سانا صنعت"><i class="bi bi-telegram"></i></a>
+            <a href="#" aria-label="واتساپ سانا صنعت"><i class="bi bi-whatsapp"></i></a>
+        </div>
         <div class="footer-bottom">
             <small>© تمامی حقوق این وب‌سایت برای سانا صنعت محفوظ است.</small>
         </div>

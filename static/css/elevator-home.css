@@ -1303,8 +1303,10 @@ margin: 10px 0 0;
 
 .footer-socials {
     display: flex;
+    justify-content: center;
     gap: 8px;
-    margin-top: 20px;
+    margin-top: 0;
+    margin-bottom: 24px;
 }
 
 .footer-socials a {

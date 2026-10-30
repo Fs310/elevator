@@ -3097,7 +3097,7 @@
         width: 100% !important;
         max-width: 100% !important;
         align-items: flex-start !important;
-        gap: 6px !important;
+        gap: 2px !important;
         min-width: 0 !important;
     }
 
@@ -3118,8 +3118,8 @@
     }
 
     .footer_section .footer-reg {
-        margin-top: 2px !important;
-        font-size: 7.5px !important;
+        margin-top: 0 !important;
+        font-size: 9px !important;
         line-height: 1.45 !important;
         overflow-wrap: anywhere !important;
     }
@@ -3148,7 +3148,7 @@
     .footer_section .footer_contact-list {
         display: grid !important;
         grid-template-columns: minmax(0, 1fr) !important;
-        gap: 6px !important;
+        gap: 2px !important;
         min-width: 0 !important;
     }
 
@@ -3177,10 +3177,7 @@
     }
 
     .footer_section .footer-socials {
-        display: flex !important;
-        flex-wrap: nowrap !important;
         gap: 4px !important;
-        margin-top: 8px !important;
     }
 
     .footer_section .footer-socials a {
