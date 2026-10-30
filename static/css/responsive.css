@@ -2657,6 +2657,14 @@
         min-width: 0 !important;
     }
 
+    /* Keep the store CTA anchored to the physical left edge, including narrow phones. */
+    .sana-home .sana-parts__copy .sana-btn {
+        display: flex !important;
+        width: fit-content !important;
+        max-width: 100% !important;
+        margin: 14px auto 0 0 !important;
+    }
+
     .sana-home .sana-parts__grid {
         order: 1 !important;
         display: grid !important;
