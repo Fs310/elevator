@@ -1953,7 +1953,30 @@
     /* Maintenance typography and spacing — 576–767px. */
     .sana-maintenance__inner {
         width: min(600px, calc(100% - 28px)) !important;
+        grid-template-columns: minmax(0, 1fr) !important;
+        grid-template-rows: auto 260px !important;
+        min-height: 0 !important;
+        align-items: stretch !important;
+    }
 
+    /* Stack maintenance copy first and the visual in a separate second row. */
+    .sana-home .sana-maintenance__copy {
+        width: 100% !important;
+        min-width: 0 !important;
+        padding: 30px 22px 24px !important;
+        box-sizing: border-box !important;
+    }
+
+    .sana-home .sana-maintenance__visual {
+        width: 100% !important;
+        min-width: 0 !important;
+        min-height: 260px !important;
+        height: 260px !important;
+    }
+
+    .sana-home .sana-maintenance__visual::before {
+        inset: 9% 13% 12% 13% !important;
+        transform: scale(1.02) !important;
     }
 
     .sana-home .sana-maintenance__copy {
