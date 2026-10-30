@@ -2659,7 +2659,7 @@
         grid-template-columns: none !important;
         grid-template-rows: minmax(0, 1fr) !important;
         grid-auto-flow: column !important;
-        grid-auto-columns: calc((100% - 24px) / 3) !important;
+        grid-auto-columns: calc((100% - 24px) / 2.5) !important;
         gap: 12px !important;
         align-items: stretch !important;
         width: 100% !important;
@@ -2686,7 +2686,7 @@
     }
 
     .sana-home .sana-project-card__media {
-        height: clamp(200px, 70vw, 250px) !important;
+        height: 130px !important;
         flex: 0 0 auto !important;
     }
 
