@@ -2809,14 +2809,25 @@
 
     .sana-home .sana-article-card__meta {
         display: flex !important;
-        flex-direction: column !important;
-        align-items: flex-start !important;
-        gap: 5px !important;
+        flex-direction: row !important;
+        justify-content: space-between !important;
+        align-items: center !important;
+        gap: 4px !important;
         margin-top: auto !important;
         padding-top: 10px !important;
-        font-size: 9.5px !important;
-        line-height: 1.6 !important;
+        font-size: 8.5px !important;
+        line-height: 1.4 !important;
         flex-wrap: nowrap !important;
+        white-space: nowrap !important;
+    }
+
+    .sana-home .sana-article-card__meta > span,
+    .sana-home .sana-article-card__meta > time {
+        display: inline-flex !important;
+        align-items: center !important;
+        gap: 3px !important;
+        min-width: 0 !important;
+        white-space: nowrap !important;
     }
 
     .sana-home .sana-magazine__grid::-webkit-scrollbar {
