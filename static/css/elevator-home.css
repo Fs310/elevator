@@ -497,7 +497,6 @@ body {
 
 .sana-showroom {
     position: relative;
-    padding: 72px 0;
     color: #fff;
     background: radial-gradient(circle at 20% 15%, rgba(245, 196, 0, .05), transparent 25%),
     linear-gradient(135deg, #080d12 0%, #101820 54%, #070b10 100%);
@@ -534,7 +533,6 @@ body {
 
 .sana-showroom__intro {
     grid-area: intro;
-    max-width: 720px;
 }
 
 .sana-showroom__intro .sana-kicker {
@@ -543,19 +541,10 @@ body {
 }
 
 .sana-showroom__intro h2 {
-    margin: 0;
     color: #fff;
-    font-size: 38px;
-    line-height: 1.2;
-    letter-spacing: -.035em;
 }
 
-.sana-showroom__intro > p {
-    margin: 14px 0 0;
-    color: rgba(255, 255, 255, .62);
-    font-size: 13px;
-    line-height: 2;
-}
+
 
 
 .sana-showroom__controls {
@@ -798,6 +787,7 @@ body {
     margin: 14px 0 0;
     color: var(--sana-muted);
     line-height: 2;
+    font-size: 16px;
 }
 
 .sana-parts__copy .sana-btn {
@@ -1226,14 +1216,14 @@ body {
     display: inline-flex;
     align-items: flex-start;
     flex-direction: column;
-    gap: 14px;
+    gap: 10px;
     color: #fff;
     text-decoration: none;
 }
 
 .footer-brand img {
     object-fit: contain;
-    object-position: center;
+    object-position: right center;
     width: 190px;
     max-height: 88px;
 }
@@ -1244,9 +1234,8 @@ body {
 }
 
 .footer-reg {
-    margin-top: 8px;
+    margin-top: 0;
     color: var(--sana-yellow);
-    font-size: 11px;
 }
 
 .footer_section ul {
