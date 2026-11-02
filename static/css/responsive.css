@@ -8,6 +8,10 @@
         margin-bottom: 30px !important;
     }
 
+    .sana-section-heading__copy {
+        max-width: 600px;
+    }
+
     .sana-home .sana-section-heading h2 {
         font-size: 36px !important;
     }
@@ -146,20 +150,29 @@
         margin-bottom: 26px !important;
     }
 
-    .sana-home .sana-section-heading h2 {
-        font-size: 34px !important;
-        line-height: 1.16!important;
-    }
-
-    .sana-home .sana-section-heading p {
-        font-size: 14px !important;
-        margin-top: 10px!important;
+    .sana-section-heading__copy {
+        max-width: 500px;
     }
 
     .sana-home .sana-section-heading .sana-kicker {
         font-size: 11px !important;
         margin-bottom: 8px !important;
     }
+
+    .sana-home .sana-section-heading h2 {
+        font-size: 34px !important;
+        line-height: 1.16 !important;
+    }
+
+    .sana-home .sana-section-heading p {
+        font-size: 14px !important;
+        margin-top: 10px !important;
+    }
+
+    .sana-section-heading__link {
+        font-size: 13px !important;
+    }
+
 
     .sana-hero__media .sana-hero__media-img1 {
         object-fit: cover !important;
@@ -185,7 +198,7 @@
         font-size: 14px !important;
         line-height: 1.85 !important;
         margin-top: 18px !important;
-        max-width: 530px !important;
+        max-width: 490px !important;
     }
 
     .sana-hero .sana-actions {
@@ -455,6 +468,7 @@
 /* Header refinements — 768–991px. */
 @media (min-width: 768px) and (max-width: 991.98px) {
     /* Reduce the overall header bar height while retaining the existing layout. */
+
     .sana-section {
         padding: 55px 0 !important;
     }
@@ -463,19 +477,27 @@
         margin-bottom: 24px !important;
     }
 
+    .sana-section-heading__copy {
+        max-width: 350px;
+    }
+
     .sana-home .sana-section-heading h2 {
         font-size: 31px !important;
-        line-height: 1.1!important;
+        line-height: 1.1 !important;
     }
 
     .sana-home .sana-section-heading p {
         font-size: 13px !important;
-        margin-top: 8px!important;
+        margin-top: 8px !important;
     }
 
     .sana-home .sana-section-heading .sana-kicker {
         font-size: 10px !important;
         margin-bottom: 8px !important;
+    }
+
+    .sana-section-heading__link {
+        font-size: 12px!important;
     }
 
     .header_section {
@@ -608,9 +630,6 @@
 
 
     /* Tablet typography — solutions section. */
-
-
-
     .sana-home .sana-solutions .sana-solution-card::after {
         font-size: 34px !important;
     }
@@ -644,7 +663,6 @@
 
 
     /* Tablet layout and typography — showroom section. */
-
     .sana-home .sana-showroom__intro > p {
         margin-top: 10px !important;
         font-size: 12px !important;
@@ -819,7 +837,6 @@
 
 
     /* Tablet layout and typography — projects section. */
-
     .sana-home .sana-projects .sana-section-heading__link {
         flex: 0 0 auto !important;
         align-self: flex-end !important;
@@ -874,8 +891,6 @@
 
 
     /* Tablet layout and typography — magazine section. */
-
-
     .sana-home .sana-magazine .sana-section-heading__link {
         flex: 0 0 auto !important;
         align-self: flex-end !important;
@@ -925,7 +940,7 @@
 
 
     /* Tablet typography and spacing — maintenance CTA section. */
-       .sana-home .sana-maintenance__inner {
+    .sana-home .sana-maintenance__inner {
         width: 100% !important;
         grid-template-columns: minmax(0, 1.1fr) minmax(0, .9fr) !important;
         min-height: 340px !important;
@@ -1078,6 +1093,7 @@
 
 /* Compact navigation — 576–767px. */
 @media (min-width: 576px) and (max-width: 767.98px) {
+
     .sana-container {
         width: min(600px, calc(100% - 10px)) !important;
     }
@@ -1360,14 +1376,7 @@
         flex-direction: column !important;
         justify-content: flex-start !important;
         gap: 0 !important;
-        mmargin-bottom: 24px !important;
-    }
-
-    .sana-home .sana-showroom__intro {
-        width: 100% !important;
-        max-width: 100% !important;
-        min-width: 0 !important;
-        align-items: flex-start !important;
+        margin-bottom: 24px !important;
     }
 
     .sana-home .sana-showroom__intro .sana-kicker {

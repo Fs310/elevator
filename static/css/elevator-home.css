@@ -149,14 +149,14 @@ body {
 
 .sana-section-heading {
     display: flex;
-    align-items: flex-end;
     justify-content: space-between;
+    align-items: flex-end;
     gap: 4px;
     margin: auto 10px 34px;
 }
 
 .sana-section-heading__copy {
-    max-width: 720px;
+    max-width: 820px;
 }
 
 .sana-kicker {
@@ -167,7 +167,7 @@ body {
     color: var(--sana-yellow);
     font-size: 12px;
     font-weight: 800;
-    letter-spacing: .16em;
+    letter-spacing: .2em;
     text-transform: uppercase;
 }
 
@@ -522,8 +522,7 @@ body {
     z-index: 1;
     display: grid;
     grid-template-columns: .9fr 1.55fr .9fr;
-    grid-template-rows: auto;
-    grid-template-areas:         "intro intro intro"        "controls visual detail";
+    grid-template-areas: "controls visual detail";
     overflow: hidden;
     background: #0a1016;
     border: 1px solid rgba(255, 255, 255, .1);
@@ -531,20 +530,9 @@ body {
     direction: ltr;
 }
 
-.sana-showroom__intro {
-    grid-area: intro;
-}
-
-.sana-showroom__intro .sana-kicker {
-    margin-bottom: 12px;
-    font-size: 10px;
-}
-
 .sana-showroom__intro h2 {
     color: #fff;
 }
-
-
 
 
 .sana-showroom__controls {
@@ -561,14 +549,6 @@ body {
 #showroom-section .sana-section-heading__link {
     color: var(--sana-white);
 
-}
-
-
-.sana-showroom__titer {
-    margin: 10px 0 0;
-    color: #fff;
-    font-size: 32px;
-    line-height: 1.25;
 }
 
 .sana-showroom__menu {
