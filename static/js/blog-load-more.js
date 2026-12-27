@@ -5,102 +5,47 @@ document.addEventListener("DOMContentLoaded", () => {
     if (!button || !container) return;
 
     let loading = false;
-    let nextPage = Number(button.dataset.page);
-    let hasNext = Boolean(button.dataset.page);
+    let nextPage = Number.parseInt(button.dataset.page, 10);
+    let hasNext = Number.isInteger(nextPage) && nextPage > 0;
 
-    // تعداد آیتمی که در هر کلیک اضافه می‌شود، متناسب با breakpoint.
-    const getBatchSize = () => {
-        const width = window.innerWidth;
-
-        if (width >= 992) return 8;
-        if (width >= 768) return 6;
-        if (width >= 576) return 6;
-        if (width < 576) return 4;
-        return 4;
+    // متن عادی دکمه
+    const updateButtonText = () => {
+        button.innerHTML = `
+            <span>نمایش مقالات بیشتر</span>
+            <i class="bi bi-chevron-down" aria-hidden="true"></i>
+        `;
     };
 
-    const getCards = () =>
-        Array.from(
-            container.querySelectorAll(".service-card, .blog-card, .news-card, .article-card, .card")
-        );
-
-    const showCard = (card, index = 0, animate = false) => {
+    // نمایش کارت‌های جدید
+    const showCard = (card, index = 0) => {
         card.hidden = false;
         card.style.removeProperty("display");
 
-        if (animate) {
-            card.classList.add("fade-card");
-            card.style.animationDelay = `${index * 100}ms`;
-        }
+        card.classList.add("fade-card");
+        card.style.animationDelay = `${index * 100}ms`;
     };
 
-    const hideCard = (card) => {
-        card.hidden = true;
-        card.style.setProperty("display", "none", "important");
-    };
-
-    const getHiddenCards = () =>
-        getCards().filter((card) => card.hidden);
-
-    const updateButtonText = () => {
-        button.innerHTML =
-            '<span>نمایش مقالات بیشتر</span>' +
-            '<i class="bi bi-chevron-down" aria-hidden="true"></i>';
-    };
-
-    // صفحه اول: تعداد اولیه بر اساس breakpoint.
-    const prepareInitialCards = () => {
-        const cards = getCards();
-        const batchSize = getBatchSize();
-
-        cards.forEach((card, index) => {
-            if (index < batchSize) {
-                showCard(card);
-            } else {
-                hideCard(card);
-            }
-        });
-    };
-
-    const revealHiddenCards = (count) => {
-        const hiddenCards = getHiddenCards();
-        const cardsToShow = hiddenCards.slice(0, count);
-
-        cardsToShow.forEach((card, index) => {
-            showCard(card, index, true);
-        });
-
-        return cardsToShow.length;
-    };
-
-    const updateAfterResize = () => {
-        const cards = getCards();
-        const target = getBatchSize();
-        const visibleCount = cards.filter((card) => !card.hidden).length;
-
-        // در بزرگ‌تر شدن viewport، کارت‌های موجود را تا batch فعلی آشکار کن.
-        if (target > visibleCount) {
-            cards
-                .filter((card) => card.hidden)
-                .slice(0, target - visibleCount)
-                .forEach((card, index) => showCard(card, index, true));
-        }
-    };
-
+    // مدیریت وضعیت دکمه
     const syncButton = () => {
-        const hasHidden = getHiddenCards().length > 0;
-
-        if (hasHidden || hasNext) {
+        if (hasNext) {
             button.disabled = false;
+            button.style.display = "";
             updateButtonText();
         } else {
             button.remove();
         }
     };
 
+    // دریافت مقالات صفحه بعد
     const fetchNextPage = async (page) => {
-        const response = await fetch(`?page=${page}`, {
-            headers: { "X-Requested-With": "XMLHttpRequest" }
+        const url = new URL(window.location.href);
+        url.searchParams.set("page", page);
+
+        const response = await fetch(url.toString(), {
+            method: "GET",
+            headers: {
+                "X-Requested-With": "XMLHttpRequest"
+            }
         });
 
         if (!response.ok) {
@@ -108,11 +53,29 @@ document.addEventListener("DOMContentLoaded", () => {
         }
 
         const data = await response.json();
+
+        if (typeof data.html !== "string") {
+            throw new Error("Invalid response: HTML not found");
+        }
+
         const temp = document.createElement("div");
         temp.innerHTML = data.html;
 
-        const newCards = [...temp.children];
-        newCards.forEach((card) => container.appendChild(card));
+        // دریافت کارت‌ها از Partial
+        const newCards = [
+            ...temp.querySelectorAll(".blog-card")
+        ];
+
+        if (newCards.length === 0) {
+            if (data.has_next) {
+                throw new Error("No blog cards found in response");
+            }
+
+            return {
+                cards: [],
+                hasNext: false
+            };
+        }
 
         return {
             cards: newCards,
@@ -120,60 +83,56 @@ document.addEventListener("DOMContentLoaded", () => {
         };
     };
 
-    prepareInitialCards();
-    syncButton();
-    window.addEventListener("resize", updateAfterResize);
+    // وضعیت اولیه
+    if (!hasNext) {
+        button.remove();
+        return;
+    }
 
+    syncButton();
+
+    // کلیک روی نمایش بیشتر
     button.addEventListener("click", async () => {
-        if (loading) return;
+        if (loading || !hasNext) return;
 
         loading = true;
         button.disabled = true;
-        button.innerHTML =
-            '<span class="spinner-border spinner-border-sm" aria-hidden="true"></span>' +
-            '<span>در حال بارگذاری...</span>';
+
+        button.innerHTML = `
+            <span class="spinner-border spinner-border-sm"
+                  aria-hidden="true"></span>
+            <span>در حال بارگذاری...</span>
+        `;
 
         try {
-            const batchSize = getBatchSize();
-            let remaining = batchSize;
+            const result = await fetchNextPage(nextPage);
 
-            // هر کلیک همیشه به اندازه batch فعلی کارت اضافه می‌کند.
-            // ابتدا از کارت‌های مخفی همین صفحه استفاده می‌شود.
-            remaining -= revealHiddenCards(remaining);
+            // اضافه کردن کارت‌های جدید به انتهای لیست
+            result.cards.forEach((card, index) => {
+                container.appendChild(card);
+                showCard(card, index);
+            });
 
-            // اگر کارت مخفی کافی نبود، برای تکمیل batch همان کلیک صفحه بعد را می‌گیریم.
-            while (remaining > 0 && hasNext) {
-                const result = await fetchNextPage(nextPage);
+            // بروزرسانی وضعیت صفحه بعد
+            hasNext = result.hasNext;
 
-                const visibleCount = Math.min(remaining, result.cards.length);
-
-                result.cards.slice(0, visibleCount).forEach((card, index) => {
-                    showCard(card, index, true);
-                });
-
-                result.cards.slice(visibleCount).forEach((card) => {
-                    hideCard(card);
-                });
-
-                remaining -= visibleCount;
-                hasNext = result.hasNext;
-
-                if (hasNext) {
-                    nextPage += 1;
-                    button.dataset.page = String(nextPage);
-                } else {
-                    delete button.dataset.page;
-                }
-
-                // اگر صفحه بعد چیزی برای نمایش نداشت، حلقه تمام می‌شود.
-                if (!result.cards.length) break;
+            if (hasNext) {
+                nextPage += 1;
+                button.dataset.page = String(nextPage);
             }
 
             syncButton();
+
         } catch (error) {
             console.error("Load More Error:", error);
+
             button.disabled = false;
-            updateButtonText();
+            button.innerHTML = `
+                <span>خطا در بارگذاری؛ تلاش مجدد</span>
+                <i class="bi bi-arrow-clockwise"
+                   aria-hidden="true"></i>
+            `;
+
         } finally {
             loading = false;
         }

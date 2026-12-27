@@ -4,9 +4,14 @@
 {% block body %}
 <section class="sana-commerce-page">
   <div class="sana-commerce-container">
+     <nav class="sana-content-breadcrumb" aria-label="مسیر صفحه">
+       <a href="{% url 'home:homes' %}">خانه</a>
+       <span>‹</span><a href="{% url 'products:list' %}">فروش قطعات</a>
+       <span>‹</span><span>{{product.category.name}}</span></nav>
     <div class="sana-product-detail">
       <div class="sana-product-detail__media">
-        {% if product.image %}<img src="{{ product.image.url }}" alt="{{ product.name }}" loading="eager">{% else %}<span class="sana-product-detail__fallback"><i class="bi bi-box-seam"></i></span>{% endif %}
+        {% if product.image %}
+        <img src="{{ product.image.url }}" alt="{{ product.name }}" loading="eager">{% else %}<span class="sana-product-detail__fallback"><i class="bi bi-box-seam"></i></span>{% endif %}
       </div>
       <div class="sana-product-detail__body">
         <span class="sana-product-detail__category">{{ product.category.name }}</span>

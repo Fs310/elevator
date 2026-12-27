@@ -42,6 +42,15 @@ class VisitRequestForm(forms.ModelForm):
             'request_type': forms.RadioSelect,
         }
 
+    def __init__(self, *args, **kwargs):
+        super().__init__(*args, **kwargs)
+
+        self.fields['request_type'].choices = [
+            (value, label)
+            for value, label in self.fields['request_type'].choices
+            if value not in ('', None)
+        ]
+
     def clean_mobile(self):
         mobile = normalize_phone(self.cleaned_data['mobile'])
 

@@ -2,30 +2,45 @@
 {% block title %}تماس با سانا صنعت{% endblock %}
 {% block body %}
 <section class="sana-content-page">
-  <div class="sana-content-container">
-    <nav class="sana-content-breadcrumb" aria-label="مسیر صفحه"><a href="{% url 'home:homes' %}">خانه</a><span>‹</span><span>تماس با ما</span></nav>
-    <div class="sana-contact-grid">
-      <section class="sana-contact-card">
-        <span class="sana-commerce-kicker">CONTACT</span><h1>با سانا صنعت در ارتباط باشید</h1>
-        <p>برای مشاوره پروژه، نوسازی، قرارداد سرویس و نگهداری یا خرید قطعات، اطلاعات خود را ارسال کنید.</p>
-        <form class="sana-contact-form">
-          <div><label for="name">نام و نام خانوادگی</label><input id="name" name="name" autocomplete="name"></div>
-          <div><label for="phone">شماره تماس</label><input id="phone" name="phone" type="tel" autocomplete="tel" dir="ltr"></div>
-          <div><label for="message">پیام</label><textarea id="message" name="message"></textarea></div>
-          <button type="submit"><i class="bi bi-send"></i> ارسال پیام</button>
-        </form>
-      </section>
-      <aside class="sana-contact-card">
-        <span class="sana-commerce-kicker">SANA SANAT</span><h2>اطلاعات تماس</h2>
-        <p>برای هماهنگی مستقیم با مجموعه از راه‌های زیر استفاده کنید.</p>
-        <div class="sana-contact-list">
-          <a class="sana-contact-item" href="tel:09353593735"><i class="bi bi-phone"></i><span><strong>موبایل</strong><span dir="ltr">۰۹۳۵۳۵۹۳۷۳۵</span></span></a>
-          <div class="sana-contact-item"><i class="bi bi-geo-alt"></i><span><strong>آدرس</strong><span>مشهد</span></span></div>
-          <a class="sana-contact-item" href="mailto:info@example.com"><i class="bi bi-envelope"></i><span><strong>ایمیل</strong><span>info@example.com</span></span></a>
-          <a class="sana-contact-item" href="{% url 'maintenance:visit_request' %}"><i class="bi bi-calendar-check"></i><span><strong>درخواست بازدید</strong><span>ثبت آنلاین درخواست و هماهنگی تماس</span></span></a>
+    <nav class="sana-content-breadcrumb" aria-label="مسیر صفحه"><a
+            href="{% url 'home:homes' %}">خانه</a><span>‹</span><span>تماس با ما</span></nav>
+
+    <div class="sana-content-container">
+        <div class="sana-contact-grid">
+            <section class="sana-contact-card">
+                <div class="sana-contact-title">
+                    <span class="sana-commerce-kicker">CONTACT</span>
+                    <h1>با سانا صنعت در ارتباط باشید</h1>
+                    <p>برای مشاوره پروژه، نوسازی، قرارداد سرویس و نگهداری یا خرید قطعات، اطلاعات خود را ارسال کنید.</p>
+                </div>
+                <form class="sana-contact-form">
+                    <div class="name-input"><label for="name">نام و نام خانوادگی</label><input id="name" name="name" autocomplete="name">
+                    </div>
+                    <div class="phone-input"><label for="phone">شماره تماس</label><input id="phone" name="phone" type="tel"
+                                                                     autocomplete="tel" dir="ltr"></div>
+                    <div class="message-input"><label for="message">پیام</label><textarea id="message" name="message"></textarea></div>
+                    <button type="submit"><i class="bi bi-send"></i> ارسال پیام</button>
+                </form>
+            </section>
+            <aside class="sana-contact-card">
+                <div class="sana-contact-title">
+                    <span class="sana-commerce-kicker">SANA SANAT</span>
+                    <h2>اطلاعات تماس</h2>
+                    <p>برای هماهنگی مستقیم با مجموعه از راه‌های زیر استفاده کنید.</p>
+                </div>
+                <div class="sana-contact-list">
+                    <a class="sana-contact-item" href="tel:09152184527"><i
+                            class="bi bi-phone"></i><span><strong>موبایل</strong><span
+                            dir="ltr">09152184527</span></span></a>
+                    <div class="sana-contact-item"><i class="bi bi-geo-alt"></i><span><strong>آدرس</strong><span>مشهد - بین معلم 45 و 43 - پلاک 633</span></span>
+                    </div>
+                    <a class="sana-contact-item" href="mailto:info@example.com"><i
+                            class="bi bi-envelope"></i><span><strong>ایمیل</strong><span>info@sana_sanat.com</span></span></a>
+                    <a class="sana-contact-item" href="{% url 'maintenance:visit_request' %}"><i
+                            class="bi bi-calendar-check"></i><span><strong>درخواست بازدید</strong><span>ثبت آنلاین درخواست و هماهنگی تماس</span></span></a>
+                </div>
+            </aside>
         </div>
-      </aside>
     </div>
-  </div>
 </section>
 {% endblock %}

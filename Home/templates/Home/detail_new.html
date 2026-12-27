@@ -3,24 +3,45 @@
 {% block title %}{{ new.sub_titer }} | مجله تخصصی سانا صنعت{% endblock %}
 {% block body %}
 <section class="sana-content-page">
-  <div class="sana-content-container">
-    <nav class="sana-content-breadcrumb" aria-label="مسیر صفحه"><a href="{% url 'home:homes' %}">خانه</a><a href="{% url 'home:new' %}">مجله تخصصی</a><span>‹</span><span>{{ new.sub_titer }}</span></nav>
-    <div class="sana-article-layout">
-      <aside class="sana-article-side">
-        <div class="sana-article-side__card"><h2>مقالات مرتبط</h2>{% for item in related_articles %}<a href="{% url 'home:detail_new' item.slug %}"><span>{{ item.sub_titer }}</span><i class="bi bi-arrow-left"></i></a>{% empty %}<p>مقاله مرتبطی وجود ندارد.</p>{% endfor %}</div>
-        <div class="sana-article-side__card"><h2>آرشیو</h2>{% for item in all_articles %}<a href="{% url 'home:detail_new' item.slug %}"><span>{{ item.sub_titer }}</span><i class="bi bi-arrow-left"></i></a>{% endfor %}</div>
-      </aside>
-      <article class="sana-article">
-        {% if new.sub_img %}<div class="sana-article__image"><img src="{{ new.sub_img.url }}" alt="{{ new.sub_titer }}"></div>{% endif %}
-        <div class="sana-article__body">
-          <h1>{{ new.sub_titer }}</h1>
-          <div class="sana-article__meta"><span><i class="bi bi-building"></i> تیم سانا صنعت</span><span><i class="bi bi-calendar3"></i> {{ new.sub_update_date|to_jalali:"%Y/%m/%d" }}</span><span><i class="bi bi-clock"></i> {{ new.reading_time }} دقیقه</span></div>
-          {% if first_line %}<div class="sana-article__text">{{ first_line|linebreaks }}</div>{% endif %}
-          {% if new.sub_summary %}<div class="sana-article__note"><i class="bi bi-lightbulb"></i><div><h2>نکته مهم</h2><p>{{ new.sub_summary }}</p></div></div>{% endif %}
-          {% if remaining_description %}<div class="sana-article__text">{{ remaining_description|linebreaks }}</div>{% endif %}
+    <nav class="sana-content-breadcrumb" aria-label="مسیر صفحه"><a href="{% url 'home:homes' %}">خانه</a><span>‹</span><a
+            href="{% url 'home:new' %}">مجله تخصصی</a><span>‹</span><span>{{ new.sub_titer }}</span></nav>
+
+    <div class="sana-content-container">
+        <div class="sana-article-layout">
+            <aside class="sana-article-side">
+                <div class="sana-article-side__card blog"><h2>مقالات مرتبط</h2>{% for item in related_articles %}<a
+                        href="{% url 'home:detail_new' item.slug %}"><span>{{ item.sub_titer }}</span><i
+                        class="bi bi-arrow-left"></i></a>{% empty %}<p>مقاله مرتبطی وجود ندارد.</p>{% endfor %}
+                </div>
+                <div class="sana-article-side__card archive"><h2>آرشیو</h2>{% for item in all_articles %}<a
+                        href="{% url 'home:detail_new' item.slug %}"><span>{{ item.sub_titer }}</span><i
+                        class="bi bi-arrow-left"></i></a>{% endfor %}
+                </div>
+            </aside>
+            <article class="sana-article">
+                {% if new.sub_img %}
+                <div class="sana-article__image"><img src="{{ new.sub_img.url }}" alt="{{ new.sub_titer }}"></div>
+                {% endif %}
+                <div class="sana-article__body">
+                    <h1>{{ new.sub_titer }}</h1>
+                    <div class="sana-article__meta"><span><i class="bi bi-building"></i> تیم سانا صنعت</span><span><i
+                            class="bi bi-calendar3"></i> {{ new.sub_update_date|to_jalali:"%Y/%m/%d" }}</span><span><i
+                            class="bi bi-clock"></i> {{ new.reading_time }} دقیقه</span></div>
+                    {% if first_line %}
+                    <div class="sana-article__text">{{ first_line|linebreaks }}</div>
+                    {% endif %}
+                    {% if new.sub_summary %}
+                    <div class="sana-article__note"><i class="bi bi-lightbulb"></i>
+                        <div><h3>نکته مهم</h3>
+                            <p>{{ new.sub_summary }}</p></div>
+                    </div>
+                    {% endif %}
+                    {% if remaining_description %}
+                    <div class="sana-article__text">{{ remaining_description|linebreaks }}</div>
+                    {% endif %}
+                </div>
+            </article>
         </div>
-      </article>
     </div>
-  </div>
 </section>
 {% endblock %}

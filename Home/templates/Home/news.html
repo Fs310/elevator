@@ -3,24 +3,45 @@
 {% load jalali_tags %}
 {% block title %}مجله تخصصی سانا صنعت{% endblock %}
 {% block body %}
-<header class="sana-blog-hero">
-  <div class="sana-blog-hero__content"><span class="sana-kicker">SPECIALIST MAGAZINE</span><h1>مجله تخصصی سانا صنعت</h1><p>دانش فنی، راهنماهای انتخاب و تجربه‌های اجرایی صنعت آسانسور.</p></div>
-</header>
-<section class="sana-content-page">
-  <div class="sana-content-container">
-    <nav class="sana-content-breadcrumb" aria-label="مسیر صفحه"><a href="{% url 'home:homes' %}">خانه</a><span>‹</span><span>مجله تخصصی</span></nav>
-    <div class="sana-blog-grid" id="articles-container">
-      {% for item in sub_news %}
-        <a class="sana-blog-card" href="{% url 'home:detail_new' item.slug %}">
-          <div class="sana-blog-card__media">{% if item.sub_img %}<img src="{{ item.sub_img.url }}" alt="{{ item.sub_titer }}" loading="lazy">{% endif %}</div>
-          <div class="sana-blog-card__body"><h2>{{ item.sub_titer }}</h2><p>{{ item.sub_summary }}</p><div class="sana-blog-card__meta"><span>{{ item.reading_time }} دقیقه مطالعه</span><time>{{ item.sub_update_date|to_jalali:"%Y/%m/%d" }}</time></div></div>
-        </a>
-      {% empty %}
-        <div class="sana-product-empty"><i class="bi bi-journal-x"></i><h2>هنوز مقاله‌ای منتشر نشده است.</h2><p>به‌زودی مطالب تخصصی آسانسور در این بخش قرار می‌گیرند.</p></div>
-      {% endfor %}
-    </div>
-    {% if page_obj.has_next %}<div style="display:flex;justify-content:center;margin-top:28px"><button type="button" class="sana-commerce-btn sana-commerce-btn--dark" id="load-more-btn" data-page="{{ page_obj.next_page_number }}" style="max-width:240px">نمایش مقالات بیشتر <i class="bi bi-chevron-down"></i></button></div>{% endif %}
-  </div>
-</section>
+<main class="sana-blog">
+    <header class="sana-blog-hero">
+        <div class="sana-blog-hero__content">
+            <span class="sana-kicker">SPECIALIST MAGAZINE</span>
+            <h1>مجله تخصصی سانا صنعت</h1>
+            <p>دانش فنی، راهنماهای انتخاب و تجربه‌های اجرایی صنعت آسانسور.</p>
+        </div>
+    </header>
+
+
+    <nav class="sana-content-breadcrumb" aria-label="مسیر صفحه"><a
+            href="{% url 'home:homes' %}">خانه</a><span>‹</span><span>مجله تخصصی</span>
+    </nav>
+    <section class="sana-content-page">
+        <div class="sana-content-container">
+
+            <div class="sana-blog-grid" id="articles-container">
+                {% include 'Home/partials/news_cards.html' %}
+                {% if not page_obj %}
+                <div class="sana-product-empty"><i class="bi bi-journal-x"></i>
+                    <h2>هنوز مقاله‌ای منتشر نشده است.</h2>
+                    <p>به‌زودی مطالب تخصصی آسانسور در این بخش قرار می‌گیرند.</p>
+                </div>
+                {% endif %}
+            </div>
+
+            {% if page_obj.has_next %}
+            <div class="load-more-wrapper">
+                <button type="button" id="load-more-btn" class="load-more-btn"
+                        data-page="{{ page_obj.next_page_number }}">
+                    <span>نمایش بیشتر</span>
+                    <i class="bi bi-chevron-down" aria-hidden="true"></i>
+                </button>
+            </div>
+            {% endif %}
+        </div>
+    </section>
+</main>
 {% endblock %}
-{% block script %}<script src="{% static 'js/blog-load-more.js' %}"></script>{% endblock %}
+{% block script %}
+<script src="{% static 'js/blog-load-more.js' %}"></script>
+{% endblock %}

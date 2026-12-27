@@ -2,28 +2,53 @@
 {% block title %}درباره سانا صنعت | آسانسور{% endblock %}
 {% block body %}
 <section class="sana-content-page">
-  <div class="sana-content-container">
-    <nav class="sana-content-breadcrumb" aria-label="مسیر صفحه"><a href="{% url 'home:homes' %}">خانه</a><span>‹</span><span>درباره ما</span></nav>
-    <div class="sana-about-hero">
-      <div class="sana-about-hero__copy">
-        <span class="sana-kicker">ABOUT SANA SANAT</span>
-        <h1>مهندسی حرکت،<br>با نگاه معماری.</h1>
-        <p>سانا صنعت در حوزه طراحی، نصب، نوسازی، سرویس و نگهداری آسانسور فعالیت می‌کند و تلاش دارد راهکار فنی را با کیفیت اجرا و زبان معماری ساختمان هم‌راستا کند.</p>
-        <a class="sana-btn sana-btn--primary" href="{% url 'maintenance:visit_request' %}">درخواست بازدید و مشاوره <i class="bi bi-arrow-left"></i></a>
-      </div>
-      <div class="sana-about-hero__visual" aria-hidden="true"></div>
-    </div>
+    <nav class="sana-content-breadcrumb" aria-label="مسیر صفحه"><a
+            href="{% url 'home:homes' %}">خانه</a><span>‹</span><span>درباره ما</span></nav>
+    <div class="sana-content-container">
+        <div class="sana-about-hero">
+            <div class="sana-hero__copy">
+                <span class="sana-kicker">ABOUT SANA SANAT</span>
+                <h1 class="sana-titer">مهندسی حرکت،<br>با نگاه معماری.</h1>
+                <p class="sana-text">سانا صنعت در حوزه طراحی، نصب، نوسازی، سرویس و نگهداری آسانسور فعالیت می‌کند و تلاش
+                    دارد راهکار فنی را
+                    با کیفیت اجرا و زبان معماری ساختمان هم‌راستا کند.</p>
+                <a class="sana-btn sana-btn--primary" href="{% url 'maintenance:visit_request' %}">درخواست بازدید و
+                    مشاوره <i class="bi bi-arrow-left"></i></a>
+            </div>
+            <div class="sana-about-hero__visual" aria-hidden="true"></div>
+        </div>
 
-    <div class="sana-about-values">
-      <article class="sana-about-value"><i class="bi bi-rulers"></i><h2>طراحی متناسب</h2><p>انتخاب راهکار متناسب با معماری، کاربری و محدودیت‌های پروژه.</p></article>
-      <article class="sana-about-value"><i class="bi bi-shield-check"></i><h2>کیفیت و ایمنی</h2><p>تمرکز بر اجرای دقیق، تجهیزات مناسب و نگهداری اصولی.</p></article>
-      <article class="sana-about-value"><i class="bi bi-headset"></i><h2>همراهی پس از اجرا</h2><p>سرویس و نگهداری برای پروژه‌های خودمان و آسانسورهای سایر شرکت‌ها.</p></article>
-    </div>
+        <div class="sana-about-values">
+            <article class="sana-about-value">
+                <i class="bi bi-rulers"></i>
+                <div class="sana-about-value__copy">
+                    <h3>طراحی متناسب</h3>
+                    <p>ارائه راهکار متناسب با معماری، کاربری و محدودیت‌های پروژه.</p>
+                </div>
 
-    <div class="sana-about-story">
-      <aside class="sana-about-story__side"><strong>۴۶۴۹۸</strong><span>شماره ثبت شرکت</span><strong style="margin-top:28px">SANA</strong><span>راهکارهای آسانسور و قطعات تخصصی</span></aside>
-      <div class="sana-about-story__copy"><h2>از پروژه جدید تا سال‌های بهره‌برداری</h2><p>مدل کاری سانا صنعت فقط به نصب یک آسانسور محدود نمی‌شود. از مرحله بررسی پروژه و انتخاب سیستم تا اجرا، تأمین قطعات و قرارداد سرویس و نگهداری، زنجیره‌ای یکپارچه برای همراهی با کارفرما در نظر گرفته‌ایم.</p><p>در فروشگاه قطعات نیز محصولات تخصصی برای استفاده مستقیم توسط تکنسین‌ها، پیمانکاران و مالکان آسانسور ارائه می‌شود.</p></div>
+            </article>
+            <article class="sana-about-value"><i class="bi bi-shield-check"></i>
+                <div class="sana-about-value__copy">
+                    <h3>کیفیت و ایمنی</h3>
+                    <p>تمرکز بر اجرای دقیق، تجهیزات مناسب و نگهداری اصولی.</p>
+                </div>
+            </article>
+            <article class="sana-about-value"><i class="bi bi-headset"></i>
+                <div class="sana-about-value__copy">
+                    <h3>همراهی پس از اجرا</h3>
+                    <p>قرارداد های سرویس و نگهداری برای کلیه پروژه های اجرا شد.</p>
+                </div>
+            </article>
+        </div>
+
+        <div class="sana-about-story__copy">
+            <h2>از پروژه جدید تا سال‌های بهره‌برداری</h2>
+            <p>مدل کاری سانا صنعت فقط به نصب یک آسانسور محدود نمی‌شود. از مرحله بررسی پروژه و انتخاب سیستم تا اجرا،
+                تأمین قطعات و قرارداد سرویس و نگهداری، زنجیره‌ای یکپارچه برای همراهی با کارفرما در نظر
+                گرفته‌ایم.</p>
+            <p>در فروشگاه قطعات نیز محصولات تخصصی برای استفاده مستقیم توسط تکنسین‌ها، پیمانکاران و مالکان آسانسور
+                ارائه می‌شود.</p>
+        </div>
     </div>
-  </div>
 </section>
 {% endblock %}

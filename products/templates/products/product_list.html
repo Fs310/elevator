@@ -2,48 +2,63 @@
 {% load humanize %}
 {% block title %}فروش قطعات آسانسور | سانا صنعت{% endblock %}
 {% block body %}
-<section class="sana-commerce-page">
-  <div class="sana-commerce-container">
-    <div class="sana-commerce-hero">
-      <div class="sana-commerce-hero__copy">
-        <span class="sana-commerce-kicker">ELEVATOR PARTS STORE</span>
-        <h1>فروش قطعات آسانسور</h1>
-        <p>قطعات تخصصی آسانسور با مشخصات، کد کالا، قیمت و موجودی؛ برای خرید مستقیم و سریع.</p>
-      </div>
-      <a class="sana-commerce-cart-link" href="{% url 'products:cart' %}">
-        <i class="bi bi-bag"></i> سبد خرید <span>{{ request.session.cart|length|default:"۰" }}</span>
-      </a>
-    </div>
 
-    <nav class="sana-commerce-filters" aria-label="دسته‌بندی قطعات">
-      <a class="sana-commerce-filter {% if not request.GET.category %}is-active{% endif %}" href="{% url 'products:list' %}">همه قطعات</a>
-      {% for category in categories %}
-        <a class="sana-commerce-filter {% if request.GET.category == category.slug %}is-active{% endif %}" href="?category={{ category.slug }}">{{ category.name }}</a>
-      {% endfor %}
-    </nav>
+<main class="elevator-page__main">
+    <header class="sana-commerce-hero">
+        <div class="sana-blog-hero__content">
+            <span class="sana-kicker">ELEVATOR PARTS STORE</span>
+            <h1>فروش قطعات آسانسور</h1>
+            <p>قطعات تخصصی آسانسور با مشخصات، کد کالا، قیمت و موجودی؛ برای خرید مستقیم و سریع.</p>
+        </div>
+        <a class="sana-commerce-cart-link" href="{% url 'products:cart' %}">
+            <i class="bi bi-bag"></i> سبد خرید <span>{{ request.session.cart|length|default:"۰" }}</span>
+        </a>
+    </header>
+    <nav class="sana-content-breadcrumb" aria-label="مسیر صفحه">
+        <a href="{% url 'home:homes' %}">خانه</a><span>‹</span><span>فروش قطعات</span></nav>
+    <section class="sana-commerce-page">
+        <div class="sana-commerce-container">
+            <nav class="sana-commerce-filters" aria-label="دسته‌بندی قطعات">
+                <a class="sana-commerce-filter {% if not request.GET.category %}is-active{% endif %}"
+                   href="{% url 'products:list' %}">همه قطعات</a>
+                {% for category in categories %}
+                <a class="sana-commerce-filter {% if request.GET.category == category.slug %}is-active{% endif %}"
+                   href="?category={{ category.slug }}">{{ category.name }}</a>
+                {% endfor %}
+            </nav>
 
-    {% if products %}
-      <div class="sana-product-grid">
-        {% for product in products %}
-          <a class="sana-product-card" href="{% url 'products:detail' product.slug %}">
-            <div class="sana-product-card__media">
-              {% if product.image %}<img src="{{ product.image.url }}" alt="{{ product.name }}" loading="lazy">{% else %}<span class="sana-product-card__placeholder"><i class="bi bi-box-seam"></i></span>{% endif %}
+            {% if products %}
+            <div class="sana-product-grid">
+                {% for product in products %}
+                <a class="sana-product-card" href="{% url 'products:detail' product.slug %}">
+                    <div class="sana-product-card__media">
+                        {% if product.image %}
+                        <img src="{{ product.image.url }}" alt="{{ product.name }}" loading="lazy">
+                        {% else %}
+                        <span class="sana-product-card__placeholder"><i class="bi bi-box-seam"></i></span>
+                        {% endif %}
+                    </div>
+                    <div class="sana-product-card__body">
+                        <span class="sana-product-card__category">{{ product.category.name }}</span>
+                        <h2>{{ product.name }}</h2>
+                        <p class="sana-product-card__desc">{{ product.short_description|default:"قطعه تخصصی آسانسور" }}</p>
+                        <div class="sana-product-card__bottom">
+                            <div class="sana-product-price"><strong>
+                                {{ product.price|intcomma }}</strong><span>تومان</span>
+                            </div>
+                            <span class="sana-product-card__arrow"><i class="bi bi-arrow-left"></i></span>
+                        </div>
+                    </div>
+                </a>
+                {% endfor %}
             </div>
-            <div class="sana-product-card__body">
-              <span class="sana-product-card__category">{{ product.category.name }}</span>
-              <h2>{{ product.name }}</h2>
-              <p class="sana-product-card__desc">{{ product.short_description|default:"قطعه تخصصی آسانسور" }}</p>
-              <div class="sana-product-card__bottom">
-                <div class="sana-product-price"><strong>{{ product.price|intcomma }}</strong><span>تومان</span></div>
-                <span class="sana-product-card__arrow"><i class="bi bi-arrow-left"></i></span>
-              </div>
+            {% else %}
+            <div class="sana-product-empty"><i class="bi bi-box-seam"></i>
+                <h2>محصولی برای نمایش وجود ندارد.</h2>
+                <p>به‌زودی قطعات جدید در فروشگاه سانا صنعت اضافه می‌شوند.</p>
             </div>
-          </a>
-        {% endfor %}
-      </div>
-    {% else %}
-      <div class="sana-product-empty"><i class="bi bi-box-seam"></i><h2>محصولی برای نمایش وجود ندارد.</h2><p>به‌زودی قطعات جدید در فروشگاه سانا صنعت اضافه می‌شوند.</p></div>
-    {% endif %}
-  </div>
-</section>
+            {% endif %}
+        </div>
+    </section>
+</main>
 {% endblock %}

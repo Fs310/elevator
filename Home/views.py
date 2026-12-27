@@ -23,17 +23,13 @@ def home(request):
     projects = Project.objects.filter(
         is_active=True,
         is_own_project=True,
-    ).order_by( '-is_featured','-completion_date', '-created_at')[:3]
+    ).order_by('-is_featured', '-completion_date', '-created_at')[:3]
 
     news = Sub_news.objects.filter(
         is_published=True
     ).order_by('-sub_update_date')[:3]
 
-    showroom_items = ElevatorCategory.objects.filter(
-        category_type='usage',
-        is_active=True,
-        is_featured=True,
-    ).prefetch_related('features').order_by('sort_order', 'title')[:6]
+    showroom_items = ElevatorCategory.objects.filter( category_type='usage',is_active=True, is_featured=True,).prefetch_related('features').order_by('sort_order', 'title')[:6]
 
     return render(request, 'Home/home.html', {
         'packages': packages,
@@ -45,21 +41,10 @@ def home(request):
 
 
 def new(request):
-    sub_news = Sub_news.objects.filter(is_published=True)
+    sub_news = Sub_news.objects.all()
 
-    width = int(request.GET.get("width", 1920))
-
-    if width >= 1400:
-        per_page = 8
-    elif width >= 992:
-        per_page = 6
-    elif width >= 768:
-        per_page = 4
-    else:
-        per_page = 4
-
-    paginator = Paginator(sub_news, per_page)
-    page_obj = paginator.get_page(request.GET.get('page'))
+    paginator = Paginator(sub_news, 6)
+    page_obj = paginator.get_page(request.GET.get('page', 1))
 
     if request.headers.get("x-requested-with") == "XMLHttpRequest":
         html = render_to_string(
@@ -72,10 +57,9 @@ def new(request):
             "has_next": page_obj.has_next()
         })
 
-    return render(request, 'Home/news.html', {
-        'sub_news': page_obj,
-        'page_obj': page_obj,
-    })
+    return render(request, 'Home/news.html',
+                  {'page_obj': page_obj},
+                  )
 
 
 def detail_new(request, slug):

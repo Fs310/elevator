@@ -4,14 +4,16 @@
 
 {% block body %}
 <section class="visit-request-page">
+    <nav class="sana-content-breadcrumb" aria-label="مسیر صفحه"><a
+                href="{% url 'home:homes' %}">خانه</a><span>‹</span><span>درخواست بازدید و مشاوره</span></nav>
     <div class="container">
+
         <div class="visit-request-card">
             <div class="visit-request-card__content">
-                <span class="visit-request-eyebrow">ارتباط با کارشناسان</span>
+                <span class="sana-kicker">Contact the Experts</span>
                 <h1>درخواست بازدید و مشاوره</h1>
                 <p>
-                    اطلاعات تماس خود را ثبت کنید تا کارشناس شرکت با شما تماس بگیرد و
-                    جزئیات پروژه یا سرویس و نگهداری را با شما هماهنگ کند.
+                    اطلاعات تماس خود را ثبت کنید تا کارشناسان سانا صنعت جهت هماهنگی با شما تماس بگیرند.
                 </p>
 
                 <div class="visit-request-points">
@@ -35,32 +37,42 @@
                     {% csrf_token %}
 
                     {% if form.non_field_errors %}
-                        <div class="visit-form-errors">
-                            {{ form.non_field_errors }}
-                        </div>
+                    <div class="visit-form-errors">
+                        {{ form.non_field_errors }}
+                    </div>
                     {% endif %}
 
-                    <div class="visit-form-field">
+                    <div class="visit-form-field famil">
                         <label for="{{ form.full_name.id_for_label }}">{{ form.full_name.label }}</label>
                         {{ form.full_name }}
                         {% for error in form.full_name.errors %}
-                            <small>{{ error }}</small>
+                        <small>{{ error }}</small>
                         {% endfor %}
                     </div>
 
-                    <div class="visit-form-field">
+                    <div class="visit-form-field tel">
                         <label for="{{ form.mobile.id_for_label }}">{{ form.mobile.label }}</label>
                         {{ form.mobile }}
                         {% for error in form.mobile.errors %}
-                            <small>{{ error }}</small>
+                        <small>{{ error }}</small>
                         {% endfor %}
                     </div>
-
                     <fieldset class="visit-form-field visit-form-choice">
-                        <legend>{{ form.request_type.label }}</legend>
-                        {{ form.request_type }}
+                        <legend class="legend-form">{{ form.request_type.label }}</legend>
+
+                        <div class="visit-choice-list">
+                            {% for radio in form.request_type %}
+                            {% if radio.data.value %}
+                            <label class="visit-choice" for="{{ radio.id_for_label }}">
+                                {{ radio.tag }}
+                                <span>{{ radio.choice_label }}</span>
+                            </label>
+                            {% endif %}
+                            {% endfor %}
+                        </div>
+
                         {% for error in form.request_type.errors %}
-                            <small>{{ error }}</small>
+                        <small class="visit-form-error">{{ error }}</small>
                         {% endfor %}
                     </fieldset>
 
