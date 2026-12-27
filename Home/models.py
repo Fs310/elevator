@@ -12,7 +12,7 @@ class Sub_news(models.Model):
     sub_update_date = models.DateTimeField(auto_now=True, verbose_name='تاریخ ویرایش')
     is_published = models.BooleanField(default=False)
     reading_time = models.PositiveSmallIntegerField(default=5, verbose_name='زمان مطالعه (دقیقه)')
-    views = models.CharField(null=True, blank=True, verbose_name='تعداد مشاهده')
+    views = models.CharField(max_length=20, null=True, blank=True, verbose_name='تعداد مشاهده')
     sub_img = models.ImageField(upload_to='blog', null=True, blank=True, verbose_name='تصویر مقاله')
     sub_img_thumb = models.ImageField(
         upload_to='blog/thumbs',
