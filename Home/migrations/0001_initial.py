@@ -26,7 +26,7 @@ class Migration(migrations.Migration):
                 ('sub_update_date', models.DateTimeField(auto_now=True, verbose_name='تاریخ ویرایش')),
                 ('is_published', models.BooleanField(default=False)),
                 ('reading_time', models.PositiveSmallIntegerField(default=5, verbose_name='زمان مطالعه (دقیقه)')),
-                ('views', models.CharField(blank=True, null=True, verbose_name='تعداد مشاهده')),
+                ('views', models.CharField(blank=True, max_length=25, null=True, verbose_name='تعداد مشاهده')),
                 ('sub_img', models.ImageField(blank=True, null=True, upload_to='blog', verbose_name='تصویر مقاله')),
                 ('sub_img_thumb', models.ImageField(blank=True, editable=False, null=True, upload_to='blog/thumbs', verbose_name='تصویر 16:9')),
             ],
