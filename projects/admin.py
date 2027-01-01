@@ -12,9 +12,9 @@ class ProjectAdmin(admin.ModelAdmin):
     list_display = (
         'title', 'client', 'project_type', 'elevator_type',
         'elevator_count', 'completion_date', 'is_own_project',
-        'is_featured', 'is_active',
+        'is_featured',
     )
-    list_filter = ('project_type', 'elevator_type', 'is_own_project', 'is_featured', 'is_active')
+    list_filter = ('project_type', 'elevator_type', 'is_own_project', 'is_featured')
     search_fields = (
         'title', 'location', 'client__Cname', 'client__tel',
         'elevator_type', 'drive_system', 'door_type',

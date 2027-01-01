@@ -21,7 +21,6 @@ def home(request):
     ).order_by('name')[:6]
 
     projects = Project.objects.filter(
-        is_active=True,
         is_own_project=True,
     ).order_by('-is_featured', '-completion_date', '-created_at')[:3]
 
