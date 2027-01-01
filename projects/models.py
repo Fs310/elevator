@@ -20,13 +20,10 @@ class Project(models.Model):
     )
     title = models.CharField(max_length=150, verbose_name='عنوان پروژه')
     slug = models.SlugField(max_length=180, unique=True, allow_unicode=True, blank=True)
-    short_description = models.TextField(max_length=300, blank=True, verbose_name='شرح کوتاه')
     description = models.TextField(blank=True, verbose_name='شرح پروژه')
     location = models.CharField(max_length=250, blank=True, verbose_name='موقعیت پروژه')
-    full_address = models.TextField(blank=True, verbose_name='آدرس کامل')
     public_location = models.CharField(max_length=250, blank=True, verbose_name='موقعیت قابل نمایش')
     source_row_number = models.PositiveIntegerField(null=True, blank=True, unique=True, verbose_name='ردیف منبع')
-    source_request_date = models.CharField(max_length=10, blank=True, verbose_name='تاریخ درخواست منبع')
     construction_year = models.PositiveSmallIntegerField(null=True, blank=True, verbose_name='سال ساخت')
     project_type = models.CharField(
         max_length=20,
@@ -44,7 +41,6 @@ class Project(models.Model):
     completion_date = models.DateField(null=True, blank=True, verbose_name='تاریخ اجرا')
     is_own_project = models.BooleanField(default=True, verbose_name='اجراشده توسط شرکت')
     is_featured = models.BooleanField(default=False, verbose_name='پروژه شاخص')
-    is_active = models.BooleanField(default=True, verbose_name='فعال')
     main_image = models.ImageField(upload_to='projects', null=True, blank=True, verbose_name='تصویر اصلی')
     created_at = models.DateTimeField(auto_now_add=True, verbose_name='تاریخ ایجاد')
     updated_at = models.DateTimeField(auto_now=True, verbose_name='آخرین ویرایش')
